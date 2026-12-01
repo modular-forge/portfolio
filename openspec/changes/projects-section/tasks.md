@@ -4,7 +4,7 @@
 
 - [x] 1.1 Add the project types (`src/app/projects/project.ts`) and `projects.data.spec.ts` first (unique lowercase slugs, `YYYY-MM` dates, both languages non-empty in every text, published projects with at least one link, no `code` link for the private slugs `dianto` and `cash-flow`); verify it fails without data
 - [x] 1.2 Add `projects.data.ts` with anvil, ci-web and Dianto in that order, texts drafted from design.md decision 7 and the projects' public READMEs (no hosting or home-server detail in ci-web); show the drafted texts to the owner and verify the data spec passes
-- [ ] 1.3 Add status and kind labels (`project-labels.ts`, `$localize`) with a spec, extract and translate them, and verify `npm run i18n:check` passes
+- [x] 1.3 Add status and kind labels (`project-labels.ts`, `$localize`) with a spec, extract and translate them, and verify `npm run i18n:check` passes
 
 ## 2. Technology logos, covers and store badges
 
@@ -14,8 +14,8 @@
 
 ## 3. Home section
 
-- [ ] 3.1 Add `ProjectCard` with a spec first (status label, name as `h3`, summary in the locale, technologies, store badges, detail link, code link only when present and naming GitHub) and its styles from the design notes (surface, hairline border, 16:10 cover, both themes); verify the spec passes
-- [ ] 3.2 Add `ProjectsSection` (`h2` "Projects", introduction, cards in data order, `id="projects"`) and place it in `Home` below the hero; link "the projects I've built" in the introduction with `routerLink="/"` `fragment="projects"`; enable anchor scrolling in `provideRouter`; extract and translate; verify the home and section specs pass
+- [x] 3.1 Add `ProjectCard` with a spec first (status label, name as `h3`, summary in the locale, technologies, store badges, detail link, code link only when present and naming GitHub) and its styles from the design notes (surface, hairline border, 16:10 cover, both themes); verify the spec passes
+- [x] 3.2 Add `ProjectsSection` (`h2` "Projects", introduction, cards in data order, `id="projects"`) and place it in `Home` below the hero; link "the projects I've built" in the introduction with `routerLink="/"` `fragment="projects"`; enable anchor scrolling in `provideRouter`; extract and translate; verify the home and section specs pass
 
 ## 4. Detail page
 

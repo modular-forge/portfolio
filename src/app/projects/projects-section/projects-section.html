@@ -1,0 +1,19 @@
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <header class="section-heading">
+    <h2
+      id="projects-title"
+      i18n="projects section|Heading of the home page section that lists the projects"
+    >
+      Projects
+    </h2>
+    <p class="section-intro" i18n="projects section|Introduction under the projects heading">
+      Products of my own, published or on their way.
+    </p>
+  </header>
+
+  <ul class="cards">
+    @for (project of projects; track project.slug) {
+      <li><app-project-card [project]="project" /></li>
+    }
+  </ul>
+</section>

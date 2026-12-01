@@ -1,0 +1,24 @@
+import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { injectLocalized } from '../localized';
+import { Project } from '../project';
+import { statusLabel } from '../project-labels';
+import { ProjectCover } from '../project-cover/project-cover';
+import { StoreBadges } from '../store-badges/store-badges';
+import { TechnologyBadge } from '../technology-badge/technology-badge';
+
+/** One project on the home page: cover, status, name, summary, technologies and links. */
+@Component({
+  selector: 'app-project-card',
+  imports: [RouterLink, ProjectCover, StoreBadges, TechnologyBadge],
+  templateUrl: './project-card.html',
+  styleUrl: './project-card.scss',
+})
+export class ProjectCard {
+  readonly project = input.required<Project>();
+
+  private readonly localized = injectLocalized();
+
+  protected readonly summary = computed(() => this.localized(this.project().summary));
+  protected readonly status = computed(() => statusLabel(this.project().status));
+}

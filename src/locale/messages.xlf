@@ -2,6 +2,30 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="1083474081158870863" datatype="html">
+        <source>Web app</source>
+        <note priority="1" from="description">Kind of project shown on its detail page</note>
+        <note priority="1" from="meaning">project kind</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1141449831252290915" datatype="html">
+        <source>Download on the App Store</source>
+        <note priority="1" from="description">Text of the official App Store badge, as Apple words it</note>
+        <note priority="1" from="meaning">store badge</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/store-badges/store-badges.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1223589316006262426" datatype="html">
+        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, how I&apos;ve worked on real cases and how to reach me. </source>
+        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
+        <note priority="1" from="meaning">home introduction</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1474151630352224915" datatype="html">
         <source>Contact from modular-forge.dev</source>
         <note priority="1" from="description">Subject pre-filled when a visitor writes from the site</note>
@@ -10,12 +34,20 @@
           <context context-type="sourcefile">src/app/layout/site-footer/site-footer.ts</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2491202010483727465" datatype="html">
-        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are the projects I&apos;ve built, how I&apos;ve worked on real cases and how to reach me. </source>
-        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
-        <note priority="1" from="meaning">home introduction</note>
+      <trans-unit id="2119037747800780175" datatype="html">
+        <source>Developer tool</source>
+        <note priority="1" from="description">Kind of project shown on its detail page</note>
+        <note priority="1" from="meaning">project kind</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.html</context>
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2680447592097587136" datatype="html">
+        <source>Published</source>
+        <note priority="1" from="description">Label of a project that is released</note>
+        <note priority="1" from="meaning">project status</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4087982804883613494" datatype="html">
@@ -26,12 +58,28 @@
           <context context-type="sourcefile">src/app/home/home.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4159235800156349391" datatype="html">
+        <source>Mobile app</source>
+        <note priority="1" from="description">Kind of project shown on its detail page</note>
+        <note priority="1" from="meaning">project kind</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4441881854348414563" datatype="html">
         <source>Jesús García Pérez smiling, outdoors among trees</source>
         <note priority="1" from="description">Description of the owner&apos;s photo on the home page</note>
         <note priority="1" from="meaning">portrait alt</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4778224814967072918" datatype="html">
+        <source>Project website <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <note priority="1" from="description">Link from a project card to the project&apos;s own website; the hidden part is the project name</note>
+        <note priority="1" from="meaning">project card</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-card/project-card.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4837571477708630159" datatype="html">
@@ -50,6 +98,14 @@
           <context context-type="sourcefile">src/app/i18n/page-metadata.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5491709010249132643" datatype="html">
+        <source>View project <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <note priority="1" from="description">Link from a project card to its detail page; the hidden part is the project name</note>
+        <note priority="1" from="meaning">project card</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-card/project-card.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="5533698838664972109" datatype="html">
         <source>Jesús García Pérez · Angular developer</source>
         <note priority="1" from="description">Title of the home page shown in the browser tab</note>
@@ -66,12 +122,60 @@
           <context context-type="sourcefile">src/app/layout/theme-toggle/theme-toggle.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5937882670962808236" datatype="html">
+        <source> Projects </source>
+        <note priority="1" from="description">Heading of the home page section that lists the projects</note>
+        <note priority="1" from="meaning">projects section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6016971630038677424" datatype="html">
+        <source> Products of my own, published or on their way. </source>
+        <note priority="1" from="description">Introduction under the projects heading</note>
+        <note priority="1" from="meaning">projects section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="608051366414474727" datatype="html">
+        <source>Source code on GitHub <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <note priority="1" from="description">Link from a project card to its public repository; the hidden part is the project name</note>
+        <note priority="1" from="meaning">project card</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-card/project-card.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6782179569610319291" datatype="html">
         <source> Orihuela, Spain · remote or hybrid </source>
         <note priority="1" from="description">Location and work mode above the home page heading</note>
         <note priority="1" from="meaning">home eyebrow</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6906303425521026581" datatype="html">
+        <source>Get it on Google Play</source>
+        <note priority="1" from="description">Text of the official Google Play badge, as Google words it</note>
+        <note priority="1" from="meaning">store badge</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/store-badges/store-badges.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6911838236402019461" datatype="html">
+        <source>Archived</source>
+        <note priority="1" from="description">Label of a project that is no longer maintained</note>
+        <note priority="1" from="meaning">project status</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7387975101777574433" datatype="html">
+        <source>In development</source>
+        <note priority="1" from="description">Label of a project that is still being built</note>
+        <note priority="1" from="meaning">project status</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7626180032351093562" datatype="html">

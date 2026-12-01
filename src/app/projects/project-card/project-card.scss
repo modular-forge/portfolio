@@ -1,0 +1,58 @@
+:host {
+  --cover-ratio: 16 / 10;
+  --badge-height: 2.5rem;
+
+  display: block;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  block-size: 100%;
+  padding: var(--space-5);
+  border: var(--hairline) solid var(--color-ink);
+  background: var(--color-surface);
+}
+
+.status {
+  align-self: start;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: var(--hairline) solid var(--color-ink);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &.published {
+    background: var(--color-tag-bg);
+    color: var(--color-tag-ink);
+  }
+}
+
+h3,
+.summary {
+  margin: 0;
+}
+
+.summary {
+  color: var(--color-ink-soft);
+}
+
+.technologies,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links {
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: auto;
+}

@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Home } from './home';
 
 async function render(): Promise<HTMLElement> {
+  TestBed.configureTestingModule({ providers: [provideRouter([])] });
   const fixture = TestBed.createComponent(Home);
   await fixture.whenStable();
   return fixture.nativeElement as HTMLElement;
@@ -42,6 +44,19 @@ describe('Home', () => {
     expect(lead?.querySelector('strong')?.textContent).toBe('Jesús García Pérez');
     expect(lead?.textContent).toContain("I'm Jesús García Pérez");
     expect(lead?.textContent).toContain('remotely or hybrid near Orihuela');
+  });
+
+  it('links the projects it mentions to the projects section', async () => {
+    const link = (await render()).querySelector<HTMLAnchorElement>('.lead a')!;
+
+    expect(link.textContent.trim()).toBe("the projects I've built");
+    expect(link.getAttribute('href')).toBe('/#projects');
+  });
+
+  it('shows the projects section after the hero', async () => {
+    const home = await render();
+
+    expect(home.querySelector('.hero + app-projects-section #projects')).not.toBeNull();
   });
 
   it('shows the portrait with a description that names the owner', async () => {
