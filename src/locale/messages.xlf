@@ -34,6 +34,14 @@
           <context context-type="sourcefile">src/app/layout/site-footer/site-footer.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1710065368681298036" datatype="html">
+        <source>See all projects</source>
+        <note priority="1" from="description">Link from the not-found page to the list of projects</note>
+        <note priority="1" from="meaning">project not found</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2119037747800780175" datatype="html">
         <source>Developer tool</source>
         <note priority="1" from="description">Kind of project shown on its detail page</note>
@@ -42,12 +50,68 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2119155835658829468" datatype="html">
+        <source>Other projects</source>
+        <note priority="1" from="description">Name of the navigation to the previous and next projects</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2126095114636516000" datatype="html">
+        <source> About the project </source>
+        <note priority="1" from="description">Heading of the long description of a project</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2517306109905737785" datatype="html">
+        <source>Source code on GitHub</source>
+        <note priority="1" from="description">Link to the public repository of the project</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2586039231209113460" datatype="html">
+        <source>Project not found · <x id="owner" equiv-text="OWNER_NAME"/></source>
+        <note priority="1" from="description">Browser tab title of a project page whose address matches no project</note>
+        <note priority="1" from="meaning">project not found title</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project.resolvers.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2621284045906099451" datatype="html">
+        <source> Links </source>
+        <note priority="1" from="description">Label above the list of links of a project</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2680447592097587136" datatype="html">
         <source>Published</source>
         <note priority="1" from="description">Label of a project that is released</note>
         <note priority="1" from="meaning">project status</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3132569670707803646" datatype="html">
+        <source> Project not found </source>
+        <note priority="1" from="description">Heading of a project page whose address matches no project</note>
+        <note priority="1" from="meaning">project not found</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3850547546132936250" datatype="html">
+        <source> There is no project at this address. It may have been renamed or the link may be mistyped. </source>
+        <note priority="1" from="description">Explanation on a project page whose address matches no project</note>
+        <note priority="1" from="meaning">project not found</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4087982804883613494" datatype="html">
@@ -146,6 +210,14 @@
           <context context-type="sourcefile">src/app/projects/project-card/project-card.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6408670500607067814" datatype="html">
+        <source>Next project: <x id="INTERPOLATION" equiv-text="{{ next.name }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <note priority="1" from="description">Link to the next project in the list; the name follows</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6782179569610319291" datatype="html">
         <source> Orihuela, Spain · remote or hybrid </source>
         <note priority="1" from="description">Location and work mode above the home page heading</note>
@@ -170,6 +242,14 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7214126935132241634" datatype="html">
+        <source>Project website</source>
+        <note priority="1" from="description">Link to the website of the project</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7387975101777574433" datatype="html">
         <source>In development</source>
         <note priority="1" from="description">Label of a project that is still being built</note>
@@ -184,6 +264,30 @@
         <note priority="1" from="meaning">language switcher</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7850308616418944672" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> All projects</source>
+        <note priority="1" from="description">Link from a project page back to the list of projects</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7925303497673951861" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Previous project: <x id="INTERPOLATION" equiv-text="{{ previous.name }}"/></source>
+        <note priority="1" from="description">Link to the previous project in the list; the name follows</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8537166629456009668" datatype="html">
+        <source> Technologies </source>
+        <note priority="1" from="description">Label above the list of technologies of a project</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8672367778508994683" datatype="html">

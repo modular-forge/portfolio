@@ -1,4 +1,9 @@
 import { Routes } from '@angular/router';
+import {
+  projectDescriptionResolver,
+  projectResolver,
+  projectTitleResolver,
+} from './projects/project.resolvers';
 
 /** Route `data.title` and `data.description` feed the page metadata (`PageMetadata`). */
 export const routes: Routes = [
@@ -8,6 +13,16 @@ export const routes: Routes = [
     data: {
       title: $localize`:home page title|Title of the home page shown in the browser tab:Jesús García Pérez · Angular developer`,
       description: $localize`:home page description|Meta description of the home page for search engines:Jesús García Pérez, software engineer who builds hybrid mobile apps with Angular and Ionic and full-stack web apps. Projects and contact.`,
+    },
+  },
+  {
+    path: 'projects/:slug',
+    loadComponent: () =>
+      import('./projects/project-detail/project-detail').then((m) => m.ProjectDetail),
+    resolve: {
+      project: projectResolver,
+      title: projectTitleResolver,
+      description: projectDescriptionResolver,
     },
   },
 ];
