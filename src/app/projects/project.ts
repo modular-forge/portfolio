@@ -35,7 +35,14 @@ export interface ProjectLinks {
  * is no screenshot, or a screenshot under `public/projects/` with its description.
  */
 export type ProjectCover =
-  { readonly detail: string } | { readonly image: `projects/${string}`; readonly alt: Localized };
+  | { readonly detail: string }
+  | {
+      readonly image: `projects/${string}`;
+      readonly alt: Localized;
+      /** Intrinsic size in pixels, to reserve the space before the image loads. */
+      readonly width: number;
+      readonly height: number;
+    };
 
 /** One entry of the projects list (`projects.data.ts`). */
 export interface Project {

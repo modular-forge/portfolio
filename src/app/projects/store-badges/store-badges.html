@@ -1,0 +1,17 @@
+@if (badges().length > 0) {
+  <ul class="badges">
+    @for (badge of badges(); track badge.href) {
+      <li>
+        <a [href]="badge.href">
+          <img
+            [src]="badge.src"
+            [alt]="badge.alt"
+            [width]="badge.width"
+            [height]="badge.height"
+            loading="lazy"
+          />
+        </a>
+      </li>
+    }
+  </ul>
+}

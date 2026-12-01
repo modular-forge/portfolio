@@ -110,7 +110,10 @@ build's language (`public/badges/google-play-{en,es}.png`, `app-store-{en,es}.sv
 "Get it on Google Play" / "Disponible en Google Play" and "Download on the App Store" /
 "Descárgalo en el App Store" and the same height (48 px on the detail page, 40 px on cards).
 With neither link it renders nothing. The files are downloaded once from Google's badge page and
-Apple's marketing tools, unmodified, and the guidelines' clear space and minimum size are kept.
+Apple's marketing toolbox. The artwork is unmodified; only the transparent margin of the Google Play
+PNGs is trimmed, because the English and Spanish files come with different margins and the badges
+must line up at the same height. The guidelines' clear space and minimum size are kept by the gap
+between badges and the 40 px minimum height.
 Because no listed project has a store link, its spec uses a fixture project to prove the badges
 appear, and the build is checked to contain no badge markup.
 
@@ -136,9 +139,12 @@ focusable="false"><path [attr.d]="path" fill="currentColor"/></svg>` followed by
 
 `ProjectCover` renders, for `{ detail }`, a box with the aspect ratio of its context (16:10 on the
 card, 21:9 on the detail page) showing the name in Fraunces and the detail in JetBrains Mono, on
-`--color-surface` with a hairline border. It is `aria-hidden="true"` because the name is the
+`--color-bg` with a hairline border: the canvas sets the cover in the page colour inside the
+`--color-surface` card, so it reads as an inset. It is `aria-hidden="true"` because the name is the
 heading right next to it. For `{ image, alt }` it renders an `<img>` with `width`/`height`,
-`loading="lazy"` on the home page and the localized `alt`.
+`loading="lazy"` on the home page and the localized `alt`. Covers and badges use a plain `<img>`,
+not `NgOptimizedImage`: without an image CDN loader it builds no `srcset`, the files are optimised
+once, and the App Store badges are SVG.
 
 ### 7. Copy
 

@@ -1,0 +1,14 @@
+@if (image(); as shot) {
+  <img
+    [src]="shot.image"
+    [alt]="shot.alt"
+    [width]="shot.width"
+    [height]="shot.height"
+    [attr.loading]="loading()"
+  />
+} @else {
+  <div class="typographic" aria-hidden="true">
+    <span class="name">{{ name() }}</span>
+    <span class="detail">{{ detail() }}</span>
+  </div>
+}

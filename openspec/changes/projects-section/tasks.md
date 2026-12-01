@@ -8,9 +8,9 @@
 
 ## 2. Technology logos, covers and store badges
 
-- [ ] 2.1 Add `technology.ts` with name and SVG path data from Simple Icons 16.38.1 (CC0) for every technology the data uses, and `TechnologyBadge` (decorative inline SVG with `currentColor`, visible name) with a spec checking the name is announced once and the SVG is hidden; verify it passes
-- [ ] 2.2 Add `ProjectCover` (typographic cover for `{ detail }`, `<img>` with `width`/`height` and localized `alt` for `{ image }`) with a spec for both variants; verify it passes
-- [ ] 2.3 Download the official Google Play and App Store badges in English and Spanish into `public/badges/` (unmodified); add `StoreBadges` with a spec first using fixture links (one badge per store link, localized `alt`, link to the store, nothing without store links); verify it passes
+- [x] 2.1 Add `technology.ts` with name and SVG path data from Simple Icons 16.38.1 (CC0) for every technology the data uses, and `TechnologyBadge` (decorative inline SVG with `currentColor`, visible name) with a spec checking the name is announced once and the SVG is hidden; verify it passes
+- [x] 2.2 Add `ProjectCover` (typographic cover for `{ detail }`, `<img>` with `width`/`height` and localized `alt` for `{ image }`) with a spec for both variants; verify it passes
+- [x] 2.3 Download the official Google Play and App Store badges in English and Spanish into `public/badges/` (unmodified); add `StoreBadges` with a spec first using fixture links (one badge per store link, localized `alt`, link to the store, nothing without store links); verify it passes
 
 ## 3. Home section
 
