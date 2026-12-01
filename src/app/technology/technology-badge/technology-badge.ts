@@ -1,6 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { TechnologyId } from '../project';
-import { technology as technologyDetails } from '../technology';
+import { TechnologyId, technology as technologyDetails } from '../technology';
 
 /** A technology's name with its logo; the logo is decorative, the name identifies it. */
 @Component({

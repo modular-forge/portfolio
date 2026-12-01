@@ -42,7 +42,7 @@ describe('ProjectCard', () => {
 
     expect(card.querySelector('app-project-cover')).not.toBeNull();
     const names = Array.from(card.querySelectorAll('.technologies li'), (item) => text(item));
-    expect(names).toEqual(['TypeScript', 'Node.js', 'Angular', 'Claude']);
+    expect(names).toEqual(['TypeScript', 'Node.js', 'Angular', 'Claude Code']);
   });
 
   it('links to the detail page with the project name in the link', async () => {

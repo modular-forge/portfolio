@@ -7,7 +7,7 @@ import { kindLabel, statusLabel } from '../project-labels';
 import { ProjectCover } from '../project-cover/project-cover';
 import { PROJECTS } from '../projects.data';
 import { StoreBadges } from '../store-badges/store-badges';
-import { TechnologyBadge } from '../technology-badge/technology-badge';
+import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
 
 /**
  * Detail page of one project (`projects/:slug`). The project comes from `projectResolver` through

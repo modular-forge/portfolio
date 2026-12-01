@@ -1,3 +1,5 @@
+import { TechnologyId } from '../technology/technology';
+
 /** A visible text in every language the site is built in. */
 export interface Localized {
   readonly en: string;
@@ -9,17 +11,6 @@ export type ProjectStatus = 'published' | 'in-development' | 'archived';
 
 /** What kind of product a project is; shown in the detail page's meta row. */
 export type ProjectKind = 'mobile-app' | 'web-app' | 'developer-tool';
-
-/** Technologies a project can list; each one has a name and a logo in `technology.ts`. */
-export type TechnologyId =
-  | 'angular'
-  | 'typescript'
-  | 'nodejs'
-  | 'github-actions'
-  | 'ionic'
-  | 'capacitor'
-  | 'supabase'
-  | 'claude';
 
 /** A project's public links. The formats are checked by the compiler. */
 export interface ProjectLinks {
