@@ -2,8 +2,8 @@
 
 ## 1. Experience data
 
-- [ ] 1.1 Add the experience types (`src/app/experience/experience.ts`) and `experience.data.spec.ts` first (both languages non-empty in every text, two cases in order, client described as occupational health in both languages, positions most recent first with `to` after `from`); verify it fails without data
-- [ ] 1.2 Add `experience.data.ts` with the two cases, the day-to-day items and the three positions, drafted from design.md decision 4 and the owner's CV only; show the texts to the owner and verify the data spec passes
+- [x] 1.1 Add the experience types (`src/app/experience/experience.ts`) and `experience.data.spec.ts` first (both languages non-empty in every text, two cases in order, client described as occupational health in both languages, positions most recent first with `to` after `from`); verify it fails without data
+- [x] 1.2 Add `experience.data.ts` with the two cases, the day-to-day items and the three positions, drafted from design.md decision 4 and the owner's CV only; show the texts to the owner and verify the data spec passes
 
 ## 2. Experience section
 
