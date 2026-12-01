@@ -1,9 +1,37 @@
-// Link look and :focus-visible come from the global styles; this only sizes the target.
-.switch {
+// Two cells framed together; the current one is filled. Each cell is a 44 px touch target.
+.switcher {
+  display: flex;
+  border: var(--hairline) solid var(--color-ink);
+}
+
+.cell {
   display: inline-flex;
   align-items: center;
-  min-block-size: 1.5rem;
+  justify-content: center;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding-inline: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+// The link is a control, not running text: no underline, a fill on hover and focus.
+a.cell {
+  padding-block: 0;
+  background: none;
+  color: var(--color-ink);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+}
+
+.current {
+  background: var(--color-ink);
+  color: var(--color-bg);
 }

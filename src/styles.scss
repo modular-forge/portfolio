@@ -132,7 +132,10 @@
   // Block padding of the header: 16 px on phones up to 28 px on desktop.
   --header-block: clamp(1rem, 0.786rem + 1.071vw, 1.75rem);
   --measure: 38em;
+  --target-size: 2.75rem; // minimum touch target, 44 px
+  --icon-size: 1.125rem;
   --border: 1.5px;
+  --hairline: 1px; // frames and rules of the shell controls, as in the design
 
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -215,6 +218,12 @@ kbd,
 samp,
 time {
   font-family: var(--font-mono);
+}
+
+// Without JavaScript the theme toggle could not work, so it is not shown (theme-init.js sets
+// html.js before the first paint).
+html:not(.js) app-theme-toggle {
+  display: none;
 }
 
 ::selection {

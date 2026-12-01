@@ -1,8 +1,27 @@
 <nav
+  class="switcher"
   i18n-aria-label="language switcher|Accessible name of the language switcher region"
   aria-label="Language"
 >
-  <a class="switch" [href]="href()" [attr.hreflang]="target" [attr.lang]="target">{{
-    targetName
-  }}</a>
+  @for (cell of cells(); track cell.locale) {
+    @if (cell.href; as href) {
+      <!-- The name in the link's own language, so it is pronounced in that language. -->
+      <a
+        class="cell"
+        [href]="href"
+        [attr.hreflang]="cell.locale"
+        [attr.lang]="cell.locale"
+        [attr.aria-label]="cell.name"
+        >{{ cell.code }}</a
+      >
+    } @else {
+      <span
+        class="cell current"
+        aria-current="true"
+        [attr.lang]="cell.locale"
+        [attr.aria-label]="cell.name"
+        >{{ cell.code }}</span
+      >
+    }
+  }
 </nav>
