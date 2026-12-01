@@ -1,0 +1,15 @@
+import { kindLabel, statusLabel } from './project-labels';
+
+describe('project labels', () => {
+  it('names every status', () => {
+    expect(statusLabel('published')).toBe('Published');
+    expect(statusLabel('in-development')).toBe('In development');
+    expect(statusLabel('archived')).toBe('Archived');
+  });
+
+  it('names every kind', () => {
+    expect(kindLabel('mobile-app')).toBe('Mobile app');
+    expect(kindLabel('web-app')).toBe('Web app');
+    expect(kindLabel('developer-tool')).toBe('Developer tool');
+  });
+});

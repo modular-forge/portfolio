@@ -2,8 +2,8 @@
 
 ## 1. Data
 
-- [ ] 1.1 Add the project types (`src/app/projects/project.ts`) and `projects.data.spec.ts` first (unique lowercase slugs, `YYYY-MM` dates, both languages non-empty in every text, published projects with at least one link, no `code` link for the private slugs `dianto` and `cash-flow`); verify it fails without data
-- [ ] 1.2 Add `projects.data.ts` with anvil, ci-web and Dianto in that order, texts drafted from design.md decision 7 and the projects' public READMEs (no hosting or home-server detail in ci-web); show the drafted texts to the owner and verify the data spec passes
+- [x] 1.1 Add the project types (`src/app/projects/project.ts`) and `projects.data.spec.ts` first (unique lowercase slugs, `YYYY-MM` dates, both languages non-empty in every text, published projects with at least one link, no `code` link for the private slugs `dianto` and `cash-flow`); verify it fails without data
+- [x] 1.2 Add `projects.data.ts` with anvil, ci-web and Dianto in that order, texts drafted from design.md decision 7 and the projects' public READMEs (no hosting or home-server detail in ci-web); show the drafted texts to the owner and verify the data spec passes
 - [ ] 1.3 Add status and kind labels (`project-labels.ts`, `$localize`) with a spec, extract and translate them, and verify `npm run i18n:check` passes
 
 ## 2. Technology logos, covers and store badges
