@@ -49,7 +49,16 @@ from the desktop breakpoint: left "Studies" (`h3` + `ol` like the timeline) and 
 group). `Home` places it between experience and projects; `SECTION_LINKS` gets `education`
 between them, and its existing spec checks the order.
 
-### 3. Copy
+### 3. Profile links in the footer
+
+`src/app/contact/contact.ts` gets `LINKEDIN_URL` (the profile URL from the CV, percent-encoded as
+there) and `GITHUB_URL` (`https://github.com/modular-forge`), next to the address, as typed
+`https://` constants. `SiteFooter` renders, after the address, "LinkedIn" and "GitHub" as plain
+links (no `target`, so they open in the same tab like every other external link of the site).
+The visible names are brand names, so they are not translated. PF-8's contact section reuses the
+same constants.
+
+### 4. Copy
 
 From the CV: studies and languages as in the proposal. Group titles "Front end and mobile" /
 "Frontend y móvil", "Back end" / "Backend", "Data and cloud" / "Datos y cloud", "Generative AI" /

@@ -23,3 +23,26 @@ page: they open the home page of the current language at that section.
 
 - **WHEN** a visitor on `/es/projects/anvil` activates "Experiencia" in the navigation
 - **THEN** the browser shows the experience section of `/es/`
+
+### Requirement: Shared footer
+
+Every page SHALL end with a footer that shows `© <year> modular-forge`, where the year is the year
+the site was built, the contact address `contacto@modular-forge.dev` as visible link text that
+opens the visitor's mail client, and links to the owner's LinkedIn profile and to the GitHub
+organisation `modular-forge`, each naming where it goes.
+
+#### Scenario: Writing from the footer
+
+- **WHEN** a visitor activates the address in the footer
+- **THEN** the mail client opens a message to `contacto@modular-forge.dev`
+
+#### Scenario: Copying the address
+
+- **WHEN** a visitor selects the address in the footer
+- **THEN** the selected text is the full address, ready to paste
+
+#### Scenario: Profiles
+
+- **WHEN** a visitor reads the footer on any page
+- **THEN** it has a link named "LinkedIn" to the owner's profile and a link named "GitHub" to
+  `https://github.com/modular-forge`
