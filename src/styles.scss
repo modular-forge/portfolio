@@ -110,6 +110,7 @@
   --text-lead: clamp(1.1875rem, 1.071rem + 0.476vw, 1.5rem);
   --text-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
   --text-label: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
+  --text-brand: clamp(1.375rem, 1.304rem + 0.357vw, 1.625rem);
   --leading-tight: 1.05;
   --leading-body: 1.6;
 
@@ -124,6 +125,12 @@
   --space-8: 4.5rem;
   --space-9: 7.5rem;
   --content-max: 75rem;
+
+  // Side padding of every page: 20 px on a 320 px phone up to 48 px from about 1200 px wide.
+  --page-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+
+  // Block padding of the header: 16 px on phones up to 28 px on desktop.
+  --header-block: clamp(1rem, 0.786rem + 1.071vw, 1.75rem);
   --measure: 38em;
   --border: 1.5px;
 
