@@ -21,7 +21,8 @@ link returns to.
 
 The home page SHALL open with an eyebrow giving location and work mode, one page heading stating
 what the owner builds, and a paragraph that introduces the owner by full name, states the
-specialisation and the kind of job sought, in the page's language.
+specialisation and the kind of job sought, in the page's language. The paragraph's mention of the
+projects SHALL link to the projects section of the same language.
 
 #### Scenario: English hero copy
 
@@ -41,6 +42,11 @@ specialisation and the kind of job sought, in the page's language.
 
 - **WHEN** a visitor reads the introduction paragraph in either language
 - **THEN** it says the owner is looking for a team to join, remotely or hybrid near Orihuela
+
+#### Scenario: Projects linked from the introduction
+
+- **WHEN** a visitor on `/es/` activates "proyectos que he creado" in the introduction
+- **THEN** the browser scrolls to the projects section of `/es/`
 
 ### Requirement: Heading reads as one sentence
 
