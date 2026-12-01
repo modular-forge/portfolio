@@ -90,8 +90,10 @@ licences. Text SHALL stay readable with system fallback fonts while the fonts lo
 
 #### Scenario: Licences are published
 
-- **WHEN** someone browses the published font folder
-- **THEN** each font family has its SIL Open Font License file next to its font files
+- **WHEN** someone browses the published site in either language
+- **THEN** each font family's SIL Open Font License file is published under that language's
+  `fonts/<family>/` folder, and the published fonts README names the served font file of each
+  family and the licence that covers it
 
 ### Requirement: Link emphasis
 
