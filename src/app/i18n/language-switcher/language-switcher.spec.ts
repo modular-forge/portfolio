@@ -40,7 +40,8 @@ describe('LanguageSwitcher', () => {
     expect(link?.getAttribute('href')).toBe('/es/projects/dianto');
     expect(link?.getAttribute('hreflang')).toBe('es');
     expect(link?.getAttribute('lang')).toBe('es');
-    expect(link?.textContent.trim()).toBe('Español');
+    expect(link?.textContent.trim()).toBe('ES');
+    expect(link?.getAttribute('aria-label')).toBe('Español');
   });
 
   it('links a Spanish page to the same page in English', async () => {
@@ -50,15 +51,46 @@ describe('LanguageSwitcher', () => {
     expect(link?.getAttribute('href')).toBe('/en/');
     expect(link?.getAttribute('hreflang')).toBe('en');
     expect(link?.getAttribute('lang')).toBe('en');
-    expect(link?.textContent.trim()).toBe('English');
+    expect(link?.textContent.trim()).toBe('EN');
+    expect(link?.getAttribute('aria-label')).toBe('English');
   });
 
-  it('places the link in a named navigation region', async () => {
+  it('shows both languages in the order ES, EN', async () => {
+    const page = await render('en', '/');
+    const cells = [...page.querySelectorAll('.cell')].map((cell) => cell.textContent.trim());
+
+    expect(cells).toEqual(['ES', 'EN']);
+  });
+
+  it('marks the current language as current and does not link it', async () => {
+    const page = await render('es', '/');
+    const current = page.querySelector('[aria-current]');
+
+    expect(current?.textContent.trim()).toBe('ES');
+    expect(current?.getAttribute('aria-current')).toBe('true');
+    expect(current?.getAttribute('lang')).toBe('es');
+    expect(current?.getAttribute('aria-label')).toBe('Español');
+    expect(current?.tagName).not.toBe('A');
+    expect(page.querySelectorAll('a')).toHaveLength(1);
+  });
+
+  it('places the cells in a named navigation region', async () => {
     const page = await render('en', '/');
     const nav = page.querySelector('nav');
 
     expect(nav?.getAttribute('aria-label')).toBe('Language');
     expect(nav?.querySelector('a')).not.toBeNull();
+  });
+
+  it('stores nothing on the device', async () => {
+    localStorage.clear();
+    const page = await render('en', '/');
+    const link = page.querySelector('a')!;
+    link.addEventListener('click', (event) => event.preventDefault());
+    link.click();
+
+    expect(localStorage).toHaveLength(0);
+    expect(document.cookie).toBe('');
   });
 
   it('starts from the browser location before the first navigation ends', async () => {

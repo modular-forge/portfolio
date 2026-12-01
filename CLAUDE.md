@@ -45,8 +45,8 @@ Published at https://modular-forge.dev.
 ## Commands
 
 ```bash
-npm start              # dev server in English, localhost only (never add --host)
-npm run start:es       # dev server in Spanish, served at / (not /es/), localhost only
+npm start              # production build served like the hosting: /en/, /es/, language switcher works (localhost only)
+npm run dev            # dev server with live reload, English only at / (never add --host)
 npm run check          # format:check + lint + lint:styles + deps:validate + knip + i18n:check (pre-push hook)
 npm run test:ci        # unit tests with coverage thresholds
 npm run build          # production build (prerender): dist/portfolio/browser/en/ and .../es/; runs i18n:check first
@@ -184,14 +184,19 @@ src/
 └── app/
     ├── app.ts / app.html / app.scss   # shell: header, main, footer
     ├── app.config.ts, app.config.server.ts
-    ├── app.routes.ts                  # client routes (lazy)
+    ├── app.routes.ts                  # client routes (lazy); data.title/description per page
     ├── app.routes.server.ts           # prerender configuration
+    ├── layout/                        # site header, site footer, theme toggle
+    ├── home/                          # home page (hero)
     ├── i18n/                          # locales, page metadata, language switcher
-    ├── projects/                      # planned: projects section
-    └── contact/                       # planned: contact block
+    ├── contact/                       # contact address and mailto helper
+    └── projects/                      # planned: projects section
 public/                            # static assets copied as they are (project images in public/projects/)
+├── theme-init.js                  # applies the stored theme before the first paint (loaded in <head>)
+└── portrait/                      # home page portrait (WebP, no metadata)
 scripts/
-└── check-translations.mjs         # i18n:check: fails on untranslated units
+├── check-translations.mjs         # i18n:check: fails on untranslated units
+└── serve-dist.mjs                 # npm start: serves the production build on localhost
 ```
 
 ## Agents
@@ -242,7 +247,7 @@ scripts/
 - CI writes `version.json` into the build output to check each deployment: never create
   `public/version.json`.
 - The installed Vite has advisories that affect only the dev server (fixed when Angular ships
-  Vite ≥ 8.3.3): keep `npm start` on localhost.
+  Vite ≥ 8.3.3): keep `npm run dev` on localhost.
 
 ### Session notes
 

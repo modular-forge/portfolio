@@ -5,5 +5,6 @@
   "ignoreDependencies": ["@angular-eslint/builder"],
   // Claude Code runs the hook (.claude/hooks/lint.mjs); nothing imports it. knip also scans dot
   // folders and would report it as an unused file.
-  "ignoreFiles": [".claude/hooks/*.mjs"],
+  // public/theme-init.js is loaded by src/index.html with a <script src>, which knip does not follow.
+  "ignoreFiles": [".claude/hooks/*.mjs", "public/theme-init.js"],
 }

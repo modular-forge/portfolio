@@ -1,0 +1,78 @@
+// Hero: one column on phones; text | portrait from the desktop breakpoint, as in the design canvas.
+:host {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-gutter) var(--space-8);
+
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(0, 1fr) var(--portrait-width);
+    gap: var(--space-8);
+    align-items: end;
+    padding-block: var(--space-8) var(--space-9);
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.italic {
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.lead {
+  max-inline-size: 34em;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+
+  strong {
+    color: var(--color-ink);
+  }
+}
+
+// The frame sits behind the photo, offset down and to the right; the margin keeps it on screen.
+.portrait {
+  position: relative;
+  isolation: isolate;
+  max-inline-size: var(--portrait-width);
+  margin-inline-end: var(--frame-offset);
+
+  &::after {
+    position: absolute;
+    inset: var(--frame-offset) calc(-1 * var(--frame-offset)) calc(-1 * var(--frame-offset))
+      var(--frame-offset);
+    z-index: -1;
+    border: var(--hairline) solid var(--color-accent);
+    content: '';
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    border: var(--hairline) solid var(--color-ink);
+    background: var(--color-surface);
+    object-fit: cover;
+  }
+}

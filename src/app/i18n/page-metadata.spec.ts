@@ -24,6 +24,22 @@ describe('PageMetadata', () => {
         provideRouter([
           { path: '', component: Blank },
           { path: 'projects/:slug', component: Blank },
+          {
+            path: 'work',
+            data: { description: 'Work description' },
+            children: [{ path: '', component: Blank, data: { title: 'Work title' } }],
+          },
+          {
+            path: 'about',
+            data: { title: 'Section title' },
+            children: [
+              {
+                path: '',
+                component: Blank,
+                data: { title: 'About title', description: 'About description' },
+              },
+            ],
+          },
         ]),
         { provide: LOCALE_ID, useValue: localeId },
       ],
@@ -50,6 +66,34 @@ describe('PageMetadata', () => {
     expect(description?.getAttribute('content')).toBe(
       'Portfolio of modular-forge: the products and apps I have built for the web, Android and iOS, and how to get in touch.',
     );
+  });
+
+  it('uses the title and description of the deepest route that sets them', async () => {
+    setup().start();
+    await router.navigateByUrl('/about');
+
+    expect(TestBed.inject(Title).getTitle()).toBe('About title');
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
+      'About description',
+    );
+  });
+
+  it('takes the title and the description from different routes when each sets one', async () => {
+    setup().start();
+    await router.navigateByUrl('/work');
+
+    expect(TestBed.inject(Title).getTitle()).toBe('Work title');
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
+      'Work description',
+    );
+  });
+
+  it('goes back to the site texts on a route without its own', async () => {
+    setup().start();
+    await router.navigateByUrl('/about');
+    await router.navigateByUrl('/');
+
+    expect(TestBed.inject(Title).getTitle()).toBe('modular-forge · Portfolio');
   });
 
   it('links the page in each language and the root as x-default', async () => {

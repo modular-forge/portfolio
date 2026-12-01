@@ -1,10 +1,10 @@
-// Minimal shell header until the home page (PF-4) designs the real one. It sets its own theme
-// colours because the Angular placeholder below forces a light, white background.
-.site-header {
+// Shell: header, the routed page and footer. The footer stays at the bottom on short pages.
+:host {
   display: flex;
-  justify-content: flex-end;
-  padding: var(--space-3) var(--space-4);
-  border-block-end: var(--border) solid var(--color-rule);
-  background: var(--color-bg);
-  color: var(--color-ink);
+  flex-direction: column;
+  min-block-size: 100dvb;
+}
+
+main {
+  flex: 1;
 }

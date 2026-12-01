@@ -1,0 +1,61 @@
+import { TestBed } from '@angular/core/testing';
+import { Home } from './home';
+
+async function render(): Promise<HTMLElement> {
+  const fixture = TestBed.createComponent(Home);
+  await fixture.whenStable();
+  return fixture.nativeElement as HTMLElement;
+}
+
+describe('Home', () => {
+  it('opens with the eyebrow giving location and work mode', async () => {
+    const eyebrow = (await render()).querySelector('.eyebrow');
+    expect(eyebrow?.textContent.trim()).toBe('Orihuela, Spain · remote or hybrid');
+  });
+
+  it('has one level-one heading that reads as one sentence', async () => {
+    const headings = (await render()).querySelectorAll('h1');
+    expect(headings).toHaveLength(1);
+    expect(headings[0].querySelector('.visually-hidden')).not.toBeNull();
+
+    // What assistive technology reads: the visible words are aria-hidden.
+    const spoken = [...headings[0].childNodes]
+      .filter((node) => !(node instanceof HTMLElement && node.getAttribute('aria-hidden')))
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+    expect(spoken).toBe('I build mobile and full-stack apps with Angular, from idea to store.');
+  });
+
+  it('shows the heading word by word, with the closing words in italics', async () => {
+    const words = [...(await render()).querySelectorAll('h1 [aria-hidden] .word')];
+    expect(words.map((word) => word.textContent.trim()).join(' ')).toBe(
+      'I build mobile and full-stack apps with Angular, from idea to store.',
+    );
+    const italic = words.filter((word) => word.classList.contains('italic'));
+    expect(italic.map((word) => word.textContent.trim())).toEqual(['from', 'idea', 'to', 'store.']);
+    expect(words[3].getAttribute('style')).toContain('--rise-index: 3');
+  });
+
+  it('introduces the owner by name and says what job is sought', async () => {
+    const lead = (await render()).querySelector('.lead');
+    expect(lead?.querySelector('strong')?.textContent).toBe('Jesús García Pérez');
+    expect(lead?.textContent).toContain("I'm Jesús García Pérez");
+    expect(lead?.textContent).toContain('remotely or hybrid near Orihuela');
+  });
+
+  it('shows the portrait with a description that names the owner', async () => {
+    const img = (await render()).querySelector('img');
+    expect(img?.getAttribute('alt')).toContain('Jesús García Pérez');
+    expect(img?.getAttribute('src')).toBe('portrait/jesus-garcia-perez-584.webp');
+    expect(img?.getAttribute('srcset')).toContain('portrait/jesus-garcia-perez-336.webp 336w');
+    // Space reserved before the image loads (4:5).
+    expect(img?.getAttribute('width')).toBe('584');
+    expect(img?.getAttribute('height')).toBe('730');
+    expect(img?.getAttribute('fetchpriority')).toBe('high');
+    // Desktop column (340 px minus the frame offset), capped portrait on tablets, full width on phones.
+    expect(img?.getAttribute('sizes')).toBe(
+      '(min-width: 64rem) 326px, (min-width: 25rem) 340px, calc(100vw - 54px)',
+    );
+  });
+});

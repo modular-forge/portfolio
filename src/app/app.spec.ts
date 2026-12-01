@@ -1,32 +1,27 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
+async function render(): Promise<HTMLElement> {
+  TestBed.configureTestingModule({ imports: [App], providers: [provideRouter([])] });
+  const fixture = TestBed.createComponent(App);
+  await fixture.whenStable();
+  return fixture.nativeElement as HTMLElement;
+}
+
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+  it('frames the page with one banner, one main and one content-info landmark', async () => {
+    const page = await render();
+    expect(page.querySelectorAll('header')).toHaveLength(1);
+    expect(page.querySelectorAll('main')).toHaveLength(1);
+    expect(page.querySelectorAll('footer')).toHaveLength(1);
+    // Header and footer are landmarks only outside main and sectioning elements.
+    expect(page.querySelectorAll('main header, main footer, section header')).toHaveLength(0);
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  // No LOCALE_ID is provided, so the default (en-US) applies and the switcher offers Spanish.
-  it('shows the language switcher in the page header', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const link = compiled.querySelector('header nav[aria-label="Language"] a');
-    expect(link?.textContent.trim()).toBe('Español');
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio');
+  it('shows no framework placeholder content', async () => {
+    const page = await render();
+    expect(page.querySelector('h1')).toBeNull();
+    expect(page.textContent).not.toContain('Hello');
   });
 });

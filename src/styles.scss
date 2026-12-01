@@ -110,6 +110,7 @@
   --text-lead: clamp(1.1875rem, 1.071rem + 0.476vw, 1.5rem);
   --text-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
   --text-label: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
+  --text-brand: clamp(1.375rem, 1.304rem + 0.357vw, 1.625rem);
   --leading-tight: 1.05;
   --leading-body: 1.6;
 
@@ -124,8 +125,19 @@
   --space-8: 4.5rem;
   --space-9: 7.5rem;
   --content-max: 75rem;
+
+  // Side padding of every page: 20 px on a 320 px phone up to 48 px from about 1200 px wide.
+  --page-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+
+  // Block padding of the header: 16 px on phones up to 28 px on desktop.
+  --header-block: clamp(1rem, 0.786rem + 1.071vw, 1.75rem);
   --measure: 38em;
+  --target-size: 2.75rem; // minimum touch target, 44 px
+  --icon-size: 1.125rem;
+  --portrait-width: 21.25rem; // hero photo on desktop, 340 px
+  --frame-offset: 0.875rem; // offset of the decorative frame behind photos, 14 px
   --border: 1.5px;
+  --hairline: 1px; // frames and rules of the shell controls, as in the design
 
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -208,6 +220,25 @@ kbd,
 samp,
 time {
   font-family: var(--font-mono);
+}
+
+// Text for assistive technology and search engines only.
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Without JavaScript the theme toggle could not work, so it is not shown (theme-init.js sets
+// html.js before the first paint).
+html:not(.js) app-theme-toggle {
+  display: none;
 }
 
 ::selection {
