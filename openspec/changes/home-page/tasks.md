@@ -9,13 +9,13 @@
 
 ## 2. Language switcher
 
-- [ ] 2.1 Update the switcher spec first (two cells in order `ES | EN`, current one not a link and marked `aria-current`, link with visible code, accessible name in its own language, `lang`/`hreflang`), then the template and styles (44 × 44 cells, selected cell inverted, both themes); verify the switcher spec passes and nothing is written to cookies or storage
+- [x] 2.1 Update the switcher spec first (two cells in order `ES | EN`, current one not a link and marked `aria-current`, link with visible code, accessible name in its own language, `lang`/`hreflang`), then the template and styles (44 × 44 cells, selected cell inverted, both themes); verify the switcher spec passes and nothing is written to cookies or storage
 
 ## 3. Theme toggle
 
-- [ ] 3.1 Add `public/theme-init.js` (reads `localStorage.theme`, sets `data-theme` for `light`/`dark`, adds `class="js"`, all storage access in `try/catch`) and load it with a blocking `<script src>` in `<head>` of `src/index.html`; verify after `npm run build` that each locale's `index.html` references its own `theme-init.js` and no inline script exists
-- [ ] 3.2 Add `ThemeToggle` (`src/app/layout/theme-toggle/`) with spec-first tests: initial state from `data-theme` or the system preference, click switches `data-theme` and stores the value, localized accessible name, moon/sun icon, storage errors swallowed; hide it without `html.js`; verify the spec passes
-- [ ] 3.3 Wire the toggle into the header and check in a real browser (both locales, both system schemes): no flash of the other theme on reload after choosing, the choice survives `/en/` → `/es/`, keyboard toggling keeps a visible focus ring
+- [x] 3.1 Add `public/theme-init.js` (reads `localStorage.theme`, sets `data-theme` for `light`/`dark`, adds `class="js"`, all storage access in `try/catch`) and load it with a blocking `<script src>` in `<head>` of `src/index.html`; verify after `npm run build` that each locale's `index.html` references its own `theme-init.js` and no inline script exists
+- [x] 3.2 Add `ThemeToggle` (`src/app/layout/theme-toggle/`) with spec-first tests: initial state from `data-theme` or the system preference, click switches `data-theme` and stores the value, localized accessible name, moon/sun icon, storage errors swallowed; hide it without `html.js`; verify the spec passes
+- [ ] 3.3 Wire the toggle into the header and check in a real browser (both locales, both system schemes): no flash of the other theme on reload after choosing, the choice survives `/en/` → `/es/`, keyboard toggling keeps a visible focus ring, the toggle is hidden with JavaScript disabled
 
 ## 4. Hero
 

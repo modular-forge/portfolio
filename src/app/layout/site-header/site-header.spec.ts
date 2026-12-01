@@ -25,6 +25,14 @@ describe('SiteHeader', () => {
     expect(header.querySelector('nav[aria-label="Language"]')).not.toBeNull();
   });
 
+  it('shows the theme toggle after the language switcher', async () => {
+    const controls = [...(await render()).querySelectorAll('.controls > *')];
+    expect(controls.map((control) => control.tagName.toLowerCase())).toEqual([
+      'app-language-switcher',
+      'app-theme-toggle',
+    ]);
+  });
+
   it('links to no section while none exists', async () => {
     const links = [...(await render()).querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links.some((href) => href?.includes('#'))).toBe(false);

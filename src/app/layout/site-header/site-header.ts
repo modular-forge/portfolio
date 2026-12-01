@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageSwitcher } from '../../i18n/language-switcher/language-switcher';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 /**
  * Header of every page: the brand, linking home, and the site-wide controls. The section
@@ -8,7 +9,7 @@ import { LanguageSwitcher } from '../../i18n/language-switcher/language-switcher
  */
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, LanguageSwitcher],
+  imports: [RouterLink, LanguageSwitcher, ThemeToggle],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
 })

@@ -20,6 +20,15 @@
           <context context-type="sourcefile">src/app/i18n/page-metadata.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5700298478493457576" datatype="html">
+        <source>Switch to dark theme</source>
+        <target state="translated">Cambiar al tema oscuro</target>
+        <note priority="1" from="description">Accessible name of the theme button in the light theme</note>
+        <note priority="1" from="meaning">theme toggle</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/theme-toggle/theme-toggle.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7626180032351093562" datatype="html">
         <source>Language</source>
         <target state="translated">Idioma</target>
@@ -27,6 +36,15 @@
         <note priority="1" from="meaning">language switcher</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="886084593669381059" datatype="html">
+        <source>Switch to light theme</source>
+        <target state="translated">Cambiar al tema claro</target>
+        <note priority="1" from="description">Accessible name of the theme button in the dark theme</note>
+        <note priority="1" from="meaning">theme toggle</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/theme-toggle/theme-toggle.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9201512850469830354" datatype="html">
