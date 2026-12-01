@@ -13,10 +13,10 @@
 
 ## 3. Section navigation
 
-- [ ] 3.1 Add `SECTION_LINKS` with a spec checking that every fragment is an `id` on the rendered home page, in page order
-- [ ] 3.2 Add `SectionNav` with a spec first (named `nav`, links to `/#experience` and `/#projects`, menu button with `aria-expanded`/`aria-controls` toggling the list, Escape closes and returns focus to the button, following a link closes the menu, theme toggle inside the list) and its styles (panel below `48rem`, inline row from `48rem`, 44 px targets, list visible without `html.js`); verify the spec passes
-- [ ] 3.3 Put `SectionNav` in `SiteHeader` (brand, navigation, language switcher; theme toggle now inside the navigation); update the header and app specs; extract and translate; verify they pass
-- [ ] 3.4 Owner's browser check with `npm start` on `/es/` and `/en/` at 320, 390, 768 and 1440 px in both themes: header on one row, menu opens and closes (button, link, Escape) with keyboard and pointer, section links work from a project page, experience section readable, no horizontal scroll
+- [x] 3.1 Add `SECTION_LINKS` with a spec checking that every fragment is an `id` on the rendered home page, in page order
+- [x] 3.2 Add `SectionNav` with a spec first (named `nav`, links to `/#experience` and `/#projects`, menu button with `aria-expanded`/`aria-controls` toggling the list, Escape closes and returns focus to the button, following a link closes the menu, theme toggle inside the list) and its styles (panel below `48rem`, inline row from `48rem`, 44 px targets, list visible without `html.js`); verify the spec passes
+- [x] 3.3 Put `SectionNav` in `SiteHeader` (brand, navigation, language switcher; theme toggle now inside the navigation); update the header and app specs; extract and translate; verify they pass
+- [x] 3.4 Owner's browser check with `npm start` on `/es/` and `/en/` at 320, 390, 768 and 1440 px in both themes: header on one row, menu opens and closes (button, link, Escape) with keyboard and pointer, section links work from a project page, experience section readable, no horizontal scroll
 
 ## 4. Docs and verification
 

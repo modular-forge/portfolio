@@ -119,6 +119,15 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2792329694786259555" datatype="html">
+        <source>Menu</source>
+        <target state="translated">Menú</target>
+        <note priority="1" from="description">Visible text of the button that opens the header menu on phones</note>
+        <note priority="1" from="meaning">section navigation</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/section-nav/section-nav.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3132569670707803646" datatype="html">
         <source> Project not found </source>
         <target state="translated">Proyecto no encontrado</target>
@@ -126,6 +135,24 @@
         <note priority="1" from="meaning">project not found</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3529136224996597384" datatype="html">
+        <source>Sections</source>
+        <target state="translated">Secciones</target>
+        <note priority="1" from="description">Name of the header navigation to the home page sections</note>
+        <note priority="1" from="meaning">section navigation</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/section-nav/section-nav.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3546449164238216969" datatype="html">
+        <source>Projects</source>
+        <target state="translated">Proyectos</target>
+        <note priority="1" from="description">Header link to the projects section of the home page</note>
+        <note priority="1" from="meaning">section navigation</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/section-nav/section-links.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3850547546132936250" datatype="html">
@@ -189,6 +216,15 @@
         <note priority="1" from="meaning">page description</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/page-metadata.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5383384284337866371" datatype="html">
+        <source>Experience</source>
+        <target state="translated">Experiencia</target>
+        <note priority="1" from="description">Header link to the experience section of the home page</note>
+        <note priority="1" from="meaning">section navigation</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/section-nav/section-links.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5491709010249132643" datatype="html">

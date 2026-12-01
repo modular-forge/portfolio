@@ -70,8 +70,11 @@ possible without writing the name into the public repository, so the owner revie
 - `SectionNav` (`src/app/layout/section-nav/`): `<nav aria-label="Sections">` with a menu button
   (`type="button"`, `aria-expanded`, `aria-controls`, visible text "Menu" plus a decorative icon)
   and the list (`<ul id>`), which contains the links and, as its last item, the theme toggle.
-  - Open state is a signal. The list is `hidden` while closed on narrow screens; Escape (keydown
-    on the nav) and following a link close it; Escape returns focus to the button.
+  - Open state is a signal. The list is hidden while closed on narrow screens; Escape, following
+    a link, moving focus out of the navigation and clicking outside it close it; Escape returns
+    focus to the button. It does not close on window resize: on phones `resize` fires when the
+    address bar shows or hides, which would close the menu under the visitor's finger. If the
+    window grows past the breakpoint with the menu open, the open state is simply not shown.
   - Without JavaScript (`html:not(.js)`), the button is hidden and the list is shown as a wrapped
     row under the brand, so links stay reachable; the theme toggle is hidden there anyway.
 - Layout by a container-independent breakpoint: below `48rem` the button shows and the list is a

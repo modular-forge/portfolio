@@ -25,16 +25,23 @@ describe('SiteHeader', () => {
     expect(header.querySelector('nav[aria-label="Language"]')).not.toBeNull();
   });
 
-  it('shows the theme toggle after the language switcher', async () => {
+  it('shows the section navigation, then the language switcher', async () => {
     const controls = [...(await render()).querySelectorAll('.controls > *')];
     expect(controls.map((control) => control.tagName.toLowerCase())).toEqual([
+      'app-section-nav',
       'app-language-switcher',
-      'app-theme-toggle',
     ]);
   });
 
-  it('links to no section while none exists', async () => {
-    const links = [...(await render()).querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    expect(links.some((href) => href?.includes('#'))).toBe(false);
+  it('keeps the theme toggle in the banner, inside the section navigation', async () => {
+    const header = (await render()).querySelector('header')!;
+    expect(header.querySelector('nav[aria-label="Sections"] app-theme-toggle')).not.toBeNull();
+  });
+
+  it('links only to the sections that exist on the home page', async () => {
+    const links = [...(await render()).querySelectorAll('a')]
+      .map((a) => a.getAttribute('href'))
+      .filter((href) => href?.includes('#'));
+    expect(links).toEqual(['/#experience', '/#projects']);
   });
 });
