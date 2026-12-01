@@ -20,8 +20,8 @@
 
 ## 4. Docs and verification
 
-- [ ] 4.1 Update CLAUDE.md's project structure (`experience/`, `layout/section-nav/`) and `.claude/rules` if a rule changes; verify `npm run format:check` passes
-- [ ] 4.2 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 4.1 Update CLAUDE.md's project structure (`experience/`, `layout/section-nav/`) and `.claude/rules` if a rule changes; verify `npm run format:check` passes
+- [x] 4.2 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 
