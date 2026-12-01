@@ -241,6 +241,32 @@ html:not(.js) app-theme-toggle {
   display: none;
 }
 
+// Phone layout of the header's section navigation (SectionNav), only with JavaScript: a menu
+// button opens the list as a panel under the header. Without JavaScript the list stays a row.
+@media (width < 48rem) {
+  html.js app-section-nav {
+    .menu-button {
+      display: inline-flex;
+    }
+
+    .menu {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      z-index: 1;
+      flex-direction: column;
+      align-items: stretch;
+      padding: var(--space-4) var(--page-gutter);
+      border-block: var(--hairline) solid var(--color-ink);
+      background: var(--color-bg);
+    }
+
+    .menu:not(.open) {
+      display: none;
+    }
+  }
+}
+
 ::selection {
   background: var(--color-peach);
   color: var(--color-indigo);
@@ -335,4 +361,42 @@ b {
   to {
     background-size: 100% 0.48em;
   }
+}
+
+// Home page sections (experience, projects…), shared pattern from the canvas: top rule, then the
+// heading and its introduction, side by side from the desktop breakpoint. Each section component
+// puts `.home-section` on its <section> and keeps only its own content styles.
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-block: var(--space-8);
+  border-block-start: var(--hairline) solid var(--color-rule);
+
+  @media (width >= 64rem) {
+    padding-block: var(--space-9);
+  }
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  @media (width >= 64rem) {
+    display: grid;
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 47.5rem);
+    gap: var(--space-8);
+    align-items: end;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.section-intro {
+  margin: 0;
+  font-size: var(--text-lead);
+  color: var(--color-ink-soft);
 }

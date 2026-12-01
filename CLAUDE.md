@@ -186,8 +186,9 @@ src/
     ├── app.config.ts, app.config.server.ts
     ├── app.routes.ts                  # client routes (lazy); data.title/description per page
     ├── app.routes.server.ts           # prerender configuration
-    ├── layout/                        # site header, site footer, theme toggle
-    ├── home/                          # home page (hero)
+    ├── layout/                        # site header, section navigation, site footer, theme toggle
+    ├── home/                          # home page (hero, then the sections)
+    ├── experience/                    # experience data and home section
     ├── i18n/                          # locales, page metadata, language switcher
     ├── contact/                       # contact address and mailto helper
     └── projects/                      # projects data, home section, detail page
@@ -211,6 +212,16 @@ scripts/
 | `docs`          | README, CLAUDE.md, `.claude/` files, TSDoc                             |
 
 ## Project specifics
+
+### Home sections
+
+- Each section of the home page (experience, projects, and later education and contact) is a
+  component placed in `Home` in page order, whose `<section>` has an `id`, `aria-labelledby` its
+  `h2` and the global classes `.home-section`, `.section-heading` and `.section-intro`
+  (`styles.scss`). Its texts live in a typed data file in both languages.
+- A new section adds its entry to `SECTION_LINKS` (`src/app/layout/section-nav/section-links.ts`);
+  the header navigation links only to the sections listed there, and its spec checks each one
+  exists on the home page, in order.
 
 ### Projects section
 

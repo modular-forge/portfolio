@@ -53,10 +53,20 @@ describe('Home', () => {
     expect(link.getAttribute('href')).toBe('/#projects');
   });
 
-  it('shows the projects section after the hero', async () => {
+  it('links the real cases it mentions to the experience section', async () => {
+    const link = (await render()).querySelectorAll<HTMLAnchorElement>('.lead a')[1];
+
+    expect(link.textContent.trim()).toBe("how I've worked on real cases");
+    expect(link.getAttribute('href')).toBe('/#experience');
+  });
+
+  it('shows the experience section after the hero, then the projects section', async () => {
     const home = await render();
 
-    expect(home.querySelector('.hero + app-projects-section #projects')).not.toBeNull();
+    expect(home.querySelector('.hero + app-experience-section #experience')).not.toBeNull();
+    expect(
+      home.querySelector('app-experience-section + app-projects-section #projects'),
+    ).not.toBeNull();
   });
 
   it('shows the portrait with a description that names the owner', async () => {

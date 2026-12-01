@@ -1,0 +1,82 @@
+<section id="experience" class="home-section" aria-labelledby="experience-title">
+  <header class="section-heading">
+    <h2
+      id="experience-title"
+      i18n="experience section|Heading of the home page section about the owner's work experience"
+    >
+      Experience
+    </h2>
+    <p class="section-intro" i18n="experience section|Introduction under the experience heading">
+      Real cases: the context, the problem, what I did and the result.
+    </p>
+  </header>
+
+  @for (item of cases; track item.title) {
+    <article class="case">
+      <p class="case-eyebrow">{{ item.employer }} · {{ item.client }}</p>
+      <h3>{{ item.title }}</h3>
+      <dl class="parts">
+        <div>
+          <dt i18n="experience case|Label of the part that sets the scene of a real case">
+            Context
+          </dt>
+          <dd>{{ item.context }}</dd>
+        </div>
+        <div>
+          <dt i18n="experience case|Label of the part that states the problem of a real case">
+            Problem
+          </dt>
+          <dd>{{ item.problem }}</dd>
+        </div>
+        <div>
+          <dt i18n="experience case|Label of the part that says what the owner did in a real case">
+            What I did
+          </dt>
+          <dd>{{ item.action }}</dd>
+        </div>
+        <div>
+          <dt i18n="experience case|Label of the part that states the outcome of a real case">
+            Result
+          </dt>
+          <dd>{{ item.result }}</dd>
+        </div>
+      </dl>
+    </article>
+  }
+
+  <div class="later">
+    <div class="day-to-day">
+      <h3 i18n="experience section|Heading of the list of the owner's daily responsibilities">
+        Day to day
+      </h3>
+      <!-- role="list": Safari drops list semantics from lists styled with list-style: none. -->
+      <ul role="list">
+        @for (item of dayToDay; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="timeline">
+      <h3 i18n="experience section|Heading of the list of the owner's positions">Career</h3>
+      <ol role="list">
+        @for (position of positions; track $index) {
+          <li>
+            <span class="years">
+              <time [attr.datetime]="position.from">{{ position.from }}</time>
+              @if (position.to === null) {
+                {{ ' ' }}<span aria-hidden="true">—</span>{{ ' ' }}
+                <span i18n="experience timeline|End of the current position's years">now</span>
+              } @else if (position.to !== position.from) {
+                {{ ' ' }}<span aria-hidden="true">—</span>{{ ' ' }}
+                <time [attr.datetime]="position.to">{{ position.to }}</time>
+              }
+            </span>
+            <!-- Explicit space: the template drops the whitespace between the two spans. -->
+            {{ ' ' }}<span class="role">{{ position.role }} · {{ position.employer }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
