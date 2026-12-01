@@ -2,12 +2,12 @@
 
 ## 1. Shared technologies
 
-- [ ] 1.1 Move `technology.ts` (with `TechnologyId`) and `technology-badge/` to `src/app/technology/`, update imports, make the logo optional, and add a badge spec case for a technology without a logo (name shown, no `svg`); verify the projects and badge specs pass
-- [ ] 1.2 Add the CV's technologies to `technology.ts`, with Simple Icons 16.38.1 path data where it exists (copied unchanged); verify by comparing each path with the downloaded file
+- [x] 1.1 Move `technology.ts` (with `TechnologyId`) and `technology-badge/` to `src/app/technology/`, update imports, make the logo optional, and add a badge spec case for a technology without a logo (name shown, no `svg`); verify the projects and badge specs pass
+- [x] 1.2 Add the CV's technologies to `technology.ts`, with Simple Icons 16.38.1 path data where it exists (copied unchanged); verify by comparing each path with the downloaded file
 
 ## 2. Education data and section
 
-- [ ] 2.1 Add the education types and `education.data.spec.ts` first (both languages in every text, studies most recent first, groups in the order front end and mobile, back end, data and cloud, generative AI, tools, each non-empty and without repeats), then `education.data.ts` from the CV only; show the texts to the owner and verify the spec passes
+- [x] 2.1 Add the education types and `education.data.spec.ts` first (both languages in every text, studies most recent first, groups in the order front end and mobile, back end, data and cloud, generative AI, tools, each non-empty and without repeats), then `education.data.ts` from the CV only; show the texts to the owner and verify the spec passes
 - [ ] 2.2 Add `EducationSection` with a spec first (`h2` "Education", `id="education"`, studies `ol` with `<time>` years, languages, summary with its strong parts, groups with `h4` and badges in order) and its styles; verify the spec passes
 - [ ] 2.3 Place it in `Home` between experience and projects, add `education` to `SECTION_LINKS` between them, update the home and header specs, extract and translate; verify they pass
 
