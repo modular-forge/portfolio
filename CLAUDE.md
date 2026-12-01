@@ -184,14 +184,19 @@ src/
 └── app/
     ├── app.ts / app.html / app.scss   # shell: header, main, footer
     ├── app.config.ts, app.config.server.ts
-    ├── app.routes.ts                  # client routes (lazy)
+    ├── app.routes.ts                  # client routes (lazy); data.title/description per page
     ├── app.routes.server.ts           # prerender configuration
+    ├── layout/                        # site header, site footer, theme toggle
+    ├── home/                          # home page (hero)
     ├── i18n/                          # locales, page metadata, language switcher
-    ├── projects/                      # planned: projects section
-    └── contact/                       # planned: contact block
+    ├── contact/                       # contact address and mailto helper
+    └── projects/                      # planned: projects section
 public/                            # static assets copied as they are (project images in public/projects/)
+├── theme-init.js                  # applies the stored theme before the first paint (loaded in <head>)
+└── portrait/                      # home page portrait (WebP, no metadata)
 scripts/
-└── check-translations.mjs         # i18n:check: fails on untranslated units
+├── check-translations.mjs         # i18n:check: fails on untranslated units
+└── serve-dist.mjs                 # npm start: serves the production build on localhost
 ```
 
 ## Agents

@@ -27,7 +27,7 @@
 ## 5. Metadata and specs
 
 - [x] 5.1 Make `PageMetadata` read `title`/`description` from route data with the current texts as fallback; give the home route its localized title and description; update its spec first and verify it passes and the prerendered `/es/index.html` has the Spanish title naming Jesús García Pérez
-- [ ] 5.2 Update `.claude/rules/i18n.md` (switcher description) and CLAUDE.md's project structure (`layout/`, `home/`, `theme-init.js`) so the docs match the code, and verify `npm run format:check` passes
+- [x] 5.2 Update `.claude/rules/i18n.md` (switcher description) and CLAUDE.md's project structure (`layout/`, `home/`, `theme-init.js`) so the docs match the code, and verify `npm run format:check` passes
 
 ## 6. Verification
 
