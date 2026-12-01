@@ -38,6 +38,15 @@
           <context context-type="sourcefile">src/app/home/home.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4837571477708630159" datatype="html">
+        <source>Jesús García Pérez, software engineer who builds hybrid mobile apps with Angular and Ionic and full-stack web apps. Projects and contact.</source>
+        <target state="translated">Jesús García Pérez, ingeniero informático que desarrolla apps móviles híbridas con Angular e Ionic y aplicaciones web fullstack. Proyectos y contacto.</target>
+        <note priority="1" from="description">Meta description of the home page for search engines</note>
+        <note priority="1" from="meaning">home page description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4967624488236575247" datatype="html">
         <source>Portfolio of modular-forge: the products and apps I have built for the web, Android and iOS, and how to get in touch.</source>
         <target state="translated">Portfolio de modular-forge: los productos y apps que he creado para web, Android e iOS, y cómo contactar conmigo.</target>
@@ -45,6 +54,15 @@
         <note priority="1" from="meaning">page description</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/page-metadata.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5533698838664972109" datatype="html">
+        <source>Jesús García Pérez · Angular developer</source>
+        <target state="translated">Jesús García Pérez · desarrollador Angular</target>
+        <note priority="1" from="description">Title of the home page shown in the browser tab</note>
+        <note priority="1" from="meaning">home page title</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5700298478493457576" datatype="html">
