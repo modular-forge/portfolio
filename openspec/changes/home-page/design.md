@@ -118,6 +118,10 @@ it.
   `aria-hidden` visible code.
 - [A word-per-span heading can break unusually in some languages] → Words keep normal spacing and
   wrap; `text-wrap: balance` already applies to headings.
+- [The headline words carry a prerendered inline `style` with `--rise-index`, which a strict
+  `style-src` policy blocks] → PF-9 must allow it (`style-src-attr 'unsafe-inline'` or hashes), or
+  the stagger moves to CSS. Angular's own prerender output already needs inline-script allowances
+  (event dispatch contract, critical-CSS swap), so PF-9 has to deal with inline content anyway.
 - [Photo crop decided by eye] → The two WebP files are in the PR for review in both themes.
 
 ## Migration Plan

@@ -19,10 +19,10 @@
 
 ## 4. Hero
 
-- [ ] 4.1 Generate the portrait files once from the original photo (4:5 crop centred on the face, `public/portrait/jesus-garcia-perez-336.webp` and `-584.webp`, no metadata); verify dimensions and absence of EXIF with a script, and do not commit the original JPEG (ask the user before deleting it)
-- [ ] 4.2 Build the `Home` hero spec-first: eyebrow, `<h1>` with a visually hidden full sentence and `aria-hidden` word spans (plain part and italic part from two `$localize` messages), lead paragraph with the name in bold, `<img>` with `srcset`/`sizes`, `width`/`height`, `fetchpriority="high"` and localized `alt`; verify the home spec checks one `h1` whose accessible text is the full sentence, the name in the lead and the `alt`
-- [ ] 4.3 Style the hero from the design notes (one column on phones, text | photo from the desktop breakpoint, offset peach frame, 20 px / 48 px side padding, existing type tokens) and verify in a browser at 320, 390, 768 and 1440 px in both themes: no horizontal scroll, no layout shift when the image loads, motion off with reduced motion
-- [ ] 4.4 Run `npm run extract-i18n`, translate every new unit in `src/locale/messages.es.xlf` with the approved Spanish copy, and verify `npm run i18n:check` passes and `npm start` shows the Spanish hero under `/es/`
+- [x] 4.1 Generate the portrait files once from the original photo (4:5 crop centred on the face, `public/portrait/jesus-garcia-perez-336.webp` and `-584.webp`, no metadata); verify dimensions and absence of EXIF with a script, and do not commit the original JPEG (ask the user before deleting it)
+- [x] 4.2 Build the `Home` hero spec-first: eyebrow, `<h1>` with a visually hidden full sentence and `aria-hidden` word spans (plain part and italic part from two `$localize` messages), lead paragraph with the name in bold, `<img>` with `srcset`/`sizes`, `width`/`height`, `fetchpriority="high"` and localized `alt`; verify the home spec checks one `h1` whose accessible text is the full sentence, the name in the lead and the `alt`
+- [x] 4.3 Style the hero from the design notes (one column on phones, text | photo from the desktop breakpoint, offset peach frame, 20 px / 48 px side padding, existing type tokens) and verify in a browser at 320, 390, 768 and 1440 px in both themes: no horizontal scroll, no layout shift when the image loads, motion off with reduced motion
+- [x] 4.4 Run `npm run extract-i18n`, translate every new unit in `src/locale/messages.es.xlf` with the approved Spanish copy, and verify `npm run i18n:check` passes and `npm start` shows the Spanish hero under `/es/`
 
 ## 5. Metadata and specs
 

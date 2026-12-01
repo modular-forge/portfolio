@@ -1,1 +1,44 @@
-<section class="hero"></section>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="eyebrow" i18n="home eyebrow|Location and work mode above the home page heading">
+      Orihuela, Spain · remote or hybrid
+    </p>
+
+    <h1 id="hero-title">
+      <span class="visually-hidden">{{ headline }}</span>
+      <span aria-hidden="true">
+        <!-- {{ ' ' }} after each word: the template drops the whitespace between elements. -->
+        @for (word of words; track word.index) {
+          <span
+            class="word text-rise"
+            [class.italic]="word.italic"
+            [style]="'--rise-index: ' + word.index"
+            >{{ word.text }}</span>{{ ' ' }}
+        }
+      </span>
+    </h1>
+
+    <p
+      class="lead"
+      i18n="home introduction|Paragraph under the home page heading that introduces the owner"
+    >
+      I'm <strong>Jesús García Pérez</strong>, a software engineer specialised in hybrid apps built
+      with Angular and Ionic, published on the App Store and Google Play. I own each feature end to
+      end, from the interface and the database to the release, and I work with generative AI tools.
+      I'm looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are
+      the projects I've built, how I've worked on real cases and how to reach me.
+    </p>
+  </div>
+
+  <div class="portrait">
+    <img
+      src="portrait/jesus-garcia-perez-584.webp"
+      srcset="portrait/jesus-garcia-perez-336.webp 336w, portrait/jesus-garcia-perez-584.webp 584w"
+      sizes="(min-width: 64rem) 326px, (min-width: 25rem) 340px, calc(100vw - 54px)"
+      width="584"
+      height="730"
+      fetchpriority="high"
+      [alt]="photoAlt"
+    />
+  </div>
+</section>

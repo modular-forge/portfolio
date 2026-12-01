@@ -1,9 +1,40 @@
 import { Component } from '@angular/core';
 
-/** Home page: who I am and what I build. */
+/** One word of the headline, styled and animated on its own. */
+interface Word {
+  readonly text: string;
+  readonly italic: boolean;
+  readonly index: number;
+}
+
+// Two whole sentences for the translator; the template splits them into words for the animation.
+const HEADLINE = $localize`:home headline|First part of the home page heading, before the italic words:I build mobile and full-stack apps with Angular,`;
+const HEADLINE_ITALIC = $localize`:home headline|Closing words of the home page heading, shown in italics:from idea to store.`;
+
+function words(text: string, italic: boolean, offset: number): Word[] {
+  return text
+    .split(/\s+/)
+    .filter((word) => word !== '')
+    .map((word, i) => ({ text: word, italic, index: offset + i }));
+}
+
+/** The plain words, then the italic ones, numbered in order for the staggered rise. */
+function headlineWords(): Word[] {
+  const plain = words(HEADLINE, false, 0);
+  return [...plain, ...words(HEADLINE_ITALIC, true, plain.length)];
+}
+
+/** Home page: who I am, what I build and what job I am looking for. */
 @Component({
   selector: 'app-home',
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home {}
+export class Home {
+  /** The heading as one sentence, for assistive technology and search engines. */
+  protected readonly headline = `${HEADLINE} ${HEADLINE_ITALIC}`;
+
+  protected readonly words: readonly Word[] = headlineWords();
+
+  protected readonly photoAlt = $localize`:portrait alt|Description of the owner's photo on the home page:Jesús García Pérez smiling, outdoors among trees`;
+}

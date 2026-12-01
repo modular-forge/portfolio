@@ -10,6 +10,30 @@
           <context context-type="sourcefile">src/app/layout/site-footer/site-footer.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2491202010483727465" datatype="html">
+        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are the projects I&apos;ve built, how I&apos;ve worked on real cases and how to reach me. </source>
+        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
+        <note priority="1" from="meaning">home introduction</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4087982804883613494" datatype="html">
+        <source>from idea to store.</source>
+        <note priority="1" from="description">Closing words of the home page heading, shown in italics</note>
+        <note priority="1" from="meaning">home headline</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4441881854348414563" datatype="html">
+        <source>Jesús García Pérez smiling, outdoors among trees</source>
+        <note priority="1" from="description">Description of the owner&apos;s photo on the home page</note>
+        <note priority="1" from="meaning">portrait alt</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4967624488236575247" datatype="html">
         <source>Portfolio of modular-forge: the products and apps I have built for the web, Android and iOS, and how to get in touch.</source>
         <note priority="1" from="description">Meta description of the site for search engines</note>
@@ -26,12 +50,28 @@
           <context context-type="sourcefile">src/app/layout/theme-toggle/theme-toggle.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6782179569610319291" datatype="html">
+        <source> Orihuela, Spain · remote or hybrid </source>
+        <note priority="1" from="description">Location and work mode above the home page heading</note>
+        <note priority="1" from="meaning">home eyebrow</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7626180032351093562" datatype="html">
         <source>Language</source>
         <note priority="1" from="description">Accessible name of the language switcher region</note>
         <note priority="1" from="meaning">language switcher</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8672367778508994683" datatype="html">
+        <source>I build mobile and full-stack apps with Angular,</source>
+        <note priority="1" from="description">First part of the home page heading, before the italic words</note>
+        <note priority="1" from="meaning">home headline</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="886084593669381059" datatype="html">
