@@ -1,44 +1,9 @@
-// Section pattern from the canvas: top rule, heading | intro from the desktop breakpoint.
+// The section pattern (.home-section, .section-heading, .section-intro) is global: styles.scss.
 :host {
   display: block;
   max-inline-size: var(--content-max);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-7);
-  padding-block: var(--space-8);
-  border-block-start: var(--hairline) solid var(--color-rule);
-
-  @media (width >= 64rem) {
-    padding-block: var(--space-9);
-  }
-}
-
-.section-heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-
-  @media (width >= 64rem) {
-    display: grid;
-    grid-template-columns: minmax(0, 17.5rem) minmax(0, 47.5rem);
-    gap: var(--space-8);
-    align-items: end;
-  }
-}
-
-h2,
-.section-intro {
-  margin: 0;
-}
-
-.section-intro {
-  font-size: var(--text-lead);
-  color: var(--color-ink-soft);
 }
 
 .cards {

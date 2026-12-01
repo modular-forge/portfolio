@@ -7,9 +7,9 @@
 
 ## 2. Experience section
 
-- [ ] 2.1 Move the section pattern (top rule, heading | intro grid, intro text) from `ProjectsSection` to global classes in `styles.scss` and switch `ProjectsSection` to them; verify its spec still passes and Stylelint is clean
-- [ ] 2.2 Add `ExperienceSection` with a spec first (`h2` "Experience", `id="experience"`, introduction, two `article`s with `h3` and a `dl` of Context / Problem / What I did / Result, "Day to day" list, timeline `ol` of three positions most recent first with years in `<time>`) and its styles from the design notes (four columns on desktop, one on phones); verify the spec passes
-- [ ] 2.3 Place the section in `Home` between the hero and the projects; link "how I've worked on real cases" in the introduction to `#experience`; extract and translate; verify the home spec passes
+- [x] 2.1 Move the section pattern (top rule, heading | intro grid, intro text) from `ProjectsSection` to global classes in `styles.scss` and switch `ProjectsSection` to them; verify its spec still passes and Stylelint is clean
+- [x] 2.2 Add `ExperienceSection` with a spec first (`h2` "Experience", `id="experience"`, introduction, two `article`s with `h3` and a `dl` of Context / Problem / What I did / Result, "Day to day" list, timeline `ol` of three positions most recent first with years in `<time>`) and its styles from the design notes (four columns on desktop, one on phones); verify the spec passes
+- [x] 2.3 Place the section in `Home` between the hero and the projects; link "how I've worked on real cases" in the introduction to `#experience`; extract and translate; verify the home spec passes
 
 ## 3. Section navigation
 

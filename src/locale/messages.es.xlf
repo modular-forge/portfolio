@@ -20,13 +20,22 @@
           <context context-type="sourcefile">src/app/projects/store-badges/store-badges.ts</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1223589316006262426" datatype="html">
-        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, how I&apos;ve worked on real cases and how to reach me. </source>
-        <target state="translated">Soy <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, ingeniero informático especializado en apps híbridas con Angular e Ionic, publicadas en App Store y Google Play. Me encargo de cada funcionalidad de principio a fin, de la interfaz y la base de datos al despliegue, y desarrollo con ayuda de IA generativa. Busco un equipo donde seguir haciéndolo, en remoto o en híbrido cerca de Orihuela. Aquí tienes <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>los proyectos que he creado<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, cómo he trabajado en casos reales y la forma de escribirme.</target>
-        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
-        <note priority="1" from="meaning">home introduction</note>
+      <trans-unit id="1322132019700207789" datatype="html">
+        <source> Real cases: the context, the problem, what I did and the result. </source>
+        <target state="translated">Casos reales: el contexto, el problema, lo que hice y el resultado.</target>
+        <note priority="1" from="description">Introduction under the experience heading</note>
+        <note priority="1" from="meaning">experience section</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.html</context>
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1398922476516248740" datatype="html">
+        <source> Result </source>
+        <target state="translated">Resultado</target>
+        <note priority="1" from="description">Label of the part that states the outcome of a real case</note>
+        <note priority="1" from="meaning">experience case</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1474151630352224915" datatype="html">
@@ -227,6 +236,15 @@
           <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6061617868052122700" datatype="html">
+        <source>Career</source>
+        <target state="translated">Trayectoria</target>
+        <note priority="1" from="description">Heading of the list of the owner&apos;s positions</note>
+        <note priority="1" from="meaning">experience section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="608051366414474727" datatype="html">
         <source>Source code on GitHub <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <target state="translated">Código fuente en GitHub <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></target>
@@ -236,6 +254,15 @@
           <context context-type="sourcefile">src/app/projects/project-card/project-card.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6177757601187996401" datatype="html">
+        <source> Problem </source>
+        <target state="translated">Problema</target>
+        <note priority="1" from="description">Label of the part that states the problem of a real case</note>
+        <note priority="1" from="meaning">experience case</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6408670500607067814" datatype="html">
         <source>Next project: <x id="INTERPOLATION" equiv-text="{{ next.name }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <target state="translated">Siguiente proyecto: <x id="INTERPOLATION" equiv-text="{{ next.name }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></target>
@@ -243,6 +270,15 @@
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6471239988506044146" datatype="html">
+        <source> Experience </source>
+        <target state="translated">Experiencia</target>
+        <note priority="1" from="description">Heading of the home page section about the owner&apos;s work experience</note>
+        <note priority="1" from="meaning">experience section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6782179569610319291" datatype="html">
@@ -272,6 +308,24 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7003840251758211761" datatype="html">
+        <source> Context </source>
+        <target state="translated">Contexto</target>
+        <note priority="1" from="description">Label of the part that sets the scene of a real case</note>
+        <note priority="1" from="meaning">experience case</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7020495251856517390" datatype="html">
+        <source> Day to day </source>
+        <target state="translated">El día a día</target>
+        <note priority="1" from="description">Heading of the list of the owner&apos;s daily responsibilities</note>
+        <note priority="1" from="meaning">experience section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7214126935132241634" datatype="html">
         <source>Project website</source>
         <target state="translated">Web del proyecto</target>
@@ -279,6 +333,15 @@
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7266380731900325450" datatype="html">
+        <source> What I did </source>
+        <target state="translated">Qué hice</target>
+        <note priority="1" from="description">Label of the part that says what the owner did in a real case</note>
+        <note priority="1" from="meaning">experience case</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7387975101777574433" datatype="html">
@@ -299,6 +362,15 @@
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7821015695927557406" datatype="html">
+        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>how I&apos;ve worked on real cases<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and how to reach me. </source>
+        <target state="translated">Soy <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, ingeniero informático especializado en apps híbridas con Angular e Ionic, publicadas en App Store y Google Play. Me encargo de cada funcionalidad de principio a fin, de la interfaz y la base de datos al despliegue, y desarrollo con ayuda de IA generativa. Busco un equipo donde seguir haciéndolo, en remoto o en híbrido cerca de Orihuela. Aquí tienes <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>los proyectos que he creado<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>cómo he trabajado en casos reales<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> y la forma de escribirme.</target>
+        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
+        <note priority="1" from="meaning">home introduction</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7850308616418944672" datatype="html">
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> All projects</source>
         <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Todos los proyectos</target>
@@ -315,6 +387,15 @@
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8023357068523884073" datatype="html">
+        <source>now</source>
+        <target state="translated">hoy</target>
+        <note priority="1" from="description">End of the current position&apos;s years</note>
+        <note priority="1" from="meaning">experience timeline</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8537166629456009668" datatype="html">
