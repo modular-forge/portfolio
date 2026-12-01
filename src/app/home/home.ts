@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ProjectsSection } from '../projects/projects-section/projects-section';
 
 /** One word of the headline, styled and animated on its own. */
 interface Word {
@@ -27,6 +29,7 @@ function headlineWords(): Word[] {
 /** Home page: who I am, what I build and what job I am looking for. */
 @Component({
   selector: 'app-home',
+  imports: [RouterLink, ProjectsSection],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

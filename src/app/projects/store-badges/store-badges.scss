@@ -1,0 +1,20 @@
+// Badge height comes from the parent (--badge-height): 40px on cards, 48px on the detail page.
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  background: none;
+}
+
+img {
+  display: block;
+  inline-size: auto;
+  block-size: var(--badge-height, 2.5rem);
+}

@@ -1,0 +1,55 @@
+<article class="card">
+  <app-project-cover [cover]="project().cover" [name]="project().name" />
+
+  <p class="status" [class.published]="project().status === 'published'">{{ status() }}</p>
+  <h3>{{ project().name }}</h3>
+  <p class="summary">{{ summary() }}</p>
+
+  <ul class="technologies">
+    @for (id of project().technologies; track id) {
+      <li><app-technology-badge [technology]="id" /></li>
+    }
+  </ul>
+
+  <app-store-badges [links]="project().links" />
+
+  <ul class="links">
+    <li>
+      <a
+        class="detail"
+        [routerLink]="['/projects', project().slug]"
+        i18n="
+          project card|Link from a project card to its detail page; the hidden part is the project
+          name
+        "
+        >View project <span class="visually-hidden">{{ project().name }}</span></a
+      >
+    </li>
+    @if (project().links.web; as web) {
+      <li>
+        <a
+          class="web"
+          [href]="web"
+          i18n="
+            project card|Link from a project card to the project's own website; the hidden part is
+            the project name
+          "
+          >Project website <span class="visually-hidden">{{ project().name }}</span></a
+        >
+      </li>
+    }
+    @if (project().links.code; as code) {
+      <li>
+        <a
+          class="code"
+          [href]="code"
+          i18n="
+            project card|Link from a project card to its public repository; the hidden part is the
+            project name
+          "
+          >Source code on GitHub <span class="visually-hidden">{{ project().name }}</span></a
+        >
+      </li>
+    }
+  </ul>
+</article>

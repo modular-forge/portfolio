@@ -4,6 +4,9 @@ export const LOCALES = ['en', 'es'] as const;
 /** A locale the site is built in. */
 export type Locale = (typeof LOCALES)[number];
 
+/** The site owner's name, as written in page titles. */
+export const OWNER_NAME = 'Jesús García Pérez';
+
 /** Public origin of the site, used for absolute URLs such as `hreflang` alternates. */
 export const SITE_ORIGIN = 'https://modular-forge.dev';
 

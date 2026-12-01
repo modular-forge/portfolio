@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  aspect-ratio: var(--cover-ratio, 16 / 10);
+  overflow: hidden;
+  border: var(--hairline) solid var(--color-ink);
+  background: var(--color-bg);
+}
+
+img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.typographic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  block-size: 100%;
+  padding: var(--space-5);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}
