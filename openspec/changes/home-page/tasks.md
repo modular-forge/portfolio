@@ -2,10 +2,10 @@
 
 ## 1. Shell and home route
 
-- [ ] 1.1 Add the contact constant (`src/app/contact/contact.ts`: address and `mailto:` with an `encodeURIComponent` subject) with its spec, and verify `npx ng test --include src/app/contact/contact.spec.ts --watch=false` passes
-- [ ] 1.2 Add `SiteFooter` (`src/app/layout/site-footer/`: `© <year> modular-forge` and the address as visible `mailto:` link text, wrapping on narrow screens) with spec-first tests for the year and the link, and verify they pass
-- [ ] 1.3 Add `SiteHeader` (`src/app/layout/site-header/`: brand `modular·forge` as `routerLink="/"`, slots for the language switcher and the theme toggle, no section links) with tests for the brand link, and verify they pass
-- [ ] 1.4 Replace the Angular placeholder in `app.html`/`app.scss` with header, `<main id="main"><router-outlet /></main>` and footer; add the lazy `''` route to an empty `Home` component; verify the `App` spec checks one banner, one main and one content-info landmark and that `/en/` and `/es/` prerender without placeholder text (`npm run build`, inspect `dist/portfolio/browser/*/index.html`)
+- [x] 1.1 Add the contact constant (`src/app/contact/contact.ts`: address and `mailto:` with an `encodeURIComponent` subject) with its spec, and verify `npx ng test --include src/app/contact/contact.spec.ts --watch=false` passes
+- [x] 1.2 Add `SiteFooter` (`src/app/layout/site-footer/`: `© <year> modular-forge` and the address as visible `mailto:` link text, wrapping on narrow screens) with spec-first tests for the year and the link, and verify they pass
+- [x] 1.3 Add `SiteHeader` (`src/app/layout/site-header/`: brand `modular·forge` as `routerLink="/"`, slots for the language switcher and the theme toggle, no section links) with tests for the brand link, and verify they pass
+- [x] 1.4 Replace the Angular placeholder in `app.html`/`app.scss` with header, `<main id="main"><router-outlet /></main>` and footer; add the lazy `''` route to an empty `Home` component; verify the `App` spec checks one banner, one main and one content-info landmark and that `/en/` and `/es/` prerender without placeholder text (`npm run build`, inspect `dist/portfolio/browser/*/index.html`)
 
 ## 2. Language switcher
 
