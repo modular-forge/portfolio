@@ -190,9 +190,10 @@ src/
     ├── home/                          # home page (hero)
     ├── i18n/                          # locales, page metadata, language switcher
     ├── contact/                       # contact address and mailto helper
-    └── projects/                      # planned: projects section
+    └── projects/                      # projects data, home section, detail page
 public/                            # static assets copied as they are (project images in public/projects/)
 ├── theme-init.js                  # applies the stored theme before the first paint (loaded in <head>)
+├── badges/                        # official Google Play and App Store badges (en, es)
 └── portrait/                      # home page portrait (WebP, no metadata)
 scripts/
 ├── check-translations.mjs         # i18n:check: fails on untranslated units
@@ -211,24 +212,36 @@ scripts/
 
 ## Project specifics
 
-### Projects section (planned; first OpenSpec change)
+### Projects section
 
 - Content lives in the repository, not in a database or CMS: `src/app/projects/projects.data.ts`,
-  a typed list of `Project`. Adding a product must be a PR that only changes data (and an image).
-- Fields: `slug`, `name`, `summary`, `description`, `technologies`, `status` (`published` |
-  `in-development` | `archived`), `image` (under `public/projects/`), `date` (`YYYY-MM`) and
-  `links`: `web` (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`),
-  `ios` (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories only).
+  a typed list of `Project` (`project.ts`) in display order. Adding a product must be a PR that
+  only changes data (and an image). Texts describe only public facts: nothing about the hosting or
+  the home server.
+- Fields: `slug`, `name`, `summary`, `description` (paragraphs), `technologies` (ids with a name
+  and logo in `technology.ts`), `status` (`published` | `in-development` | `archived`), `kind`
+  (`mobile-app` | `web-app` | `developer-tool`), `date` (`YYYY-MM`), `cover` and `links`: `web`
+  (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`), `ios`
+  (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories only).
   Link formats are TypeScript template literal types, so a malformed link fails to compile. If a
   product gets a web version of the app at another address, add `webApp`.
-- Visible text fields (`summary`, `description`, …) are `{ en, es }` (`.claude/rules/i18n.md`);
-  the type is added with this section.
-- List and detail pages. `/en/projects/<slug>` and `/es/projects/<slug>` are prerendered in their
-  locale build with `getPrerenderParams` and `fallback: PrerenderFallback.Client` (an unknown slug
-  shows a client-side "not found").
-- `projects.data.spec.ts` checks: unique and valid slugs, `date` as `YYYY-MM`, and at least one of
-  `web`, `android` or `ios` in every `published` project.
-- Google Play and App Store badges: the official artwork, following their usage guidelines.
+- `cover` is `{ detail }` (a typographic cover: the name plus a short detail such as a command) or
+  `{ image, alt, width, height }` for a screenshot under `public/projects/`.
+- Visible text fields (`summary`, `description`, `alt`) are `{ en, es }` (`.claude/rules/i18n.md`),
+  read with `injectLocalized()`; status and kind labels are `$localize` texts in
+  `project-labels.ts`.
+- Home section (`ProjectsSection`, one `ProjectCard` per project) and one detail page
+  (`ProjectDetail`) for every project. `/en/projects/<slug>` and `/es/projects/<slug>` are
+  prerendered in their locale build with `getPrerenderParams` and
+  `fallback: PrerenderFallback.Client`; resolvers (`project.resolvers.ts`) give the page its
+  project, title and description, and an unknown slug shows a client-side "not found" with
+  `noindex`.
+- `projects.data.spec.ts` checks: unique and valid slugs, `date` as `YYYY-MM`, both languages in
+  every text, and at least one of `web`, `android`, `ios` or `code` in every `published` project.
+- Technology logos: Simple Icons path data at a pinned version (CC0), drawn in the text colour; a
+  new technology adds its entry to `technology.ts` with the same version.
+- Google Play and App Store badges: the official artwork in each language (`public/badges/`),
+  following their usage guidelines, shown only for a project with a store link.
 - Dianto and cash-flow are private repositories: never a `code` link for them.
 
 ### Contact

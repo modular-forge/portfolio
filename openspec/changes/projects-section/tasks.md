@@ -22,12 +22,12 @@
 - [x] 4.1 Add `projectResolver` with a spec first (known slug returns the project, its title and summary in the locale; unknown slug returns no project and a "not found" title) and the lazy route `projects/:slug` with `withComponentInputBinding()`; verify the spec passes
 - [x] 4.2 Add `ProjectDetail` with a spec first (back link to `/#projects`, meta row, single `h1`, summary, cover, store badges, technologies, links, description paragraphs, previous/next links only when they exist, not-found state with its link and `noindex`) and its styles from the design notes; extract and translate; verify the spec passes
 - [x] 4.3 Add the `projects/:slug` server route with `getPrerenderParams` from the data and `PrerenderFallback.Client`; run `npm run build` and verify `dist/portfolio/browser/{en,es}/projects/{anvil,ci-web,dianto}/index.html` exist with the localized title, summary and description, and that none contains a store badge
-- [ ] 4.4 Owner's browser check with `npm start`: home section and detail pages on `/es/` and `/en/` at 320, 390, 768 and 1440 px in both themes (no horizontal scroll, logos legible, dark surface close to the canvas), intro link and back link scroll to the section, previous/next, `/en/projects/anvi` shows not found
+- [x] 4.4 Owner's browser check with `npm start`: home section and detail pages on `/es/` and `/en/` at 320, 390, 768 and 1440 px in both themes (no horizontal scroll, logos legible, dark surface close to the canvas), intro link and back link scroll to the section, previous/next, `/en/projects/anvi` shows not found
 
 ## 5. Docs and verification
 
-- [ ] 5.1 Update CLAUDE.md's projects rules (`kind`, `cover` instead of `image`, published needs one of `web`, `android`, `ios` or `code`, projects folder now real) and verify `npm run format:check` passes
-- [ ] 5.2 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 5.1 Update CLAUDE.md's projects rules (`kind`, `cover` instead of `image`, published needs one of `web`, `android`, `ios` or `code`, projects folder now real) and verify `npm run format:check` passes
+- [x] 5.2 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 
