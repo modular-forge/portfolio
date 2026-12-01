@@ -53,7 +53,7 @@ touch matching files.
 ### 3. Verify in a browser
 
 - Start the dev server with the Angular CLI MCP (`devserver_start`) or ask the user to run
-  `npm start`. Only `localhost`.
+  `npm start` (both locales, production build) or `npm run dev` (live reload, English only). Only `localhost`.
 - With Playwright: screenshots at 375, 768 and 1280 px wide of every page you changed; check
   keyboard navigation (Tab order, visible focus). With Chrome DevTools: Lighthouse accessibility
   audit (`lighthouse_audit`) when the change is significant.

@@ -45,8 +45,8 @@ Published at https://modular-forge.dev.
 ## Commands
 
 ```bash
-npm start              # dev server in English, localhost only (never add --host)
-npm run start:es       # dev server in Spanish, served at / (not /es/), localhost only
+npm start              # production build served like the hosting: /en/, /es/, language switcher works (localhost only)
+npm run dev            # dev server with live reload, English only at / (never add --host)
 npm run check          # format:check + lint + lint:styles + deps:validate + knip + i18n:check (pre-push hook)
 npm run test:ci        # unit tests with coverage thresholds
 npm run build          # production build (prerender): dist/portfolio/browser/en/ and .../es/; runs i18n:check first
@@ -242,7 +242,7 @@ scripts/
 - CI writes `version.json` into the build output to check each deployment: never create
   `public/version.json`.
 - The installed Vite has advisories that affect only the dev server (fixed when Angular ships
-  Vite ≥ 8.3.3): keep `npm start` on localhost.
+  Vite ≥ 8.3.3): keep `npm run dev` on localhost.
 
 ### Session notes
 
