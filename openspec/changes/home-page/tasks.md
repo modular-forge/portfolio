@@ -31,8 +31,8 @@
 
 ## 6. Verification
 
-- [ ] 6.1 Check accessibility in a browser on both locales (landmarks, heading announced once, switcher and toggle names, contrast of the selected switcher cell in both themes, 44 px targets) and record the result in the PR description
-- [ ] 6.2 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 6.1 Check accessibility in a browser on both locales (landmarks, heading announced once, switcher and toggle names, contrast of the selected switcher cell in both themes, 44 px targets) and record the result in the PR description
+- [x] 6.2 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 
