@@ -49,3 +49,6 @@ CLAUDE.local.md
 
 # Impeccable design hook: local cache
 .impeccable/hook.cache.json
+
+# Local output of the Playwright MCP browser (snapshots, screenshots)
+/.playwright-mcp/
