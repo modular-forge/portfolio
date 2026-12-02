@@ -25,9 +25,10 @@ describe('ProjectsSection', () => {
     expect(intro?.textContent.trim()).toBe('Products of my own, published or on their way.');
   });
 
-  it('shows one card per project in the order of the list', async () => {
-    const names = Array.from((await render()).querySelectorAll('app-project-card h3'), (h) =>
-      h.textContent.trim(),
+  it('shows one card per project in the order of the list, in the carousel', async () => {
+    const names = Array.from(
+      (await render()).querySelectorAll('app-projects-carousel app-project-card h3'),
+      (h) => h.textContent.trim(),
     );
 
     expect(names).toEqual(['anvil', 'ci-web', 'Dianto']);

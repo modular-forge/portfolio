@@ -20,6 +20,15 @@
           <context context-type="sourcefile">src/app/projects/store-badges/store-badges.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1281817099477919821" datatype="html">
+        <source><x id="POSITION" equiv-text="position"/> of <x id="COUNT" equiv-text="count"/></source>
+        <target state="translated"><x id="POSITION" equiv-text="position"/> de <x id="COUNT" equiv-text="count"/></target>
+        <note priority="1" from="description">Accessible label of one project card, its position in the row, as in 2 of 3</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1322132019700207789" datatype="html">
         <source> Real cases: the context, the problem, what I did and the result. </source>
         <target state="translated">Casos reales: el contexto, el problema, lo que hice y el resultado.</target>
@@ -164,6 +173,15 @@
           <context context-type="sourcefile">src/app/layout/section-nav/section-nav.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2927340807097657464" datatype="html">
+        <source>Project cards</source>
+        <target state="translated">Tarjetas de proyectos</target>
+        <note priority="1" from="description">Accessible name of the list of project cards that scrolls sideways</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3132569670707803646" datatype="html">
         <source> Project not found </source>
         <target state="translated">Proyecto no encontrado</target>
@@ -216,6 +234,15 @@
         <note priority="1" from="meaning">project kind</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4335877304306636530" datatype="html">
+        <source>Project <x id="POSITION" equiv-text="current + 1"/> of <x id="COUNT" equiv-text="starts.length"/></source>
+        <target state="translated">Proyecto <x id="POSITION" equiv-text="current + 1"/> de <x id="COUNT" equiv-text="starts.length"/></target>
+        <note priority="1" from="description">Announcement after the row of project cards stops on a card, as in Project 2 of 3</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4441881854348414563" datatype="html">
@@ -344,6 +371,15 @@
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6078222200056188041" datatype="html">
+        <source>Next projects</source>
+        <target state="translated">Proyectos siguientes</target>
+        <note priority="1" from="description">Button that scrolls the row of project cards forward by one card</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="608051366414474727" datatype="html">
         <source>Source code on GitHub <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <target state="translated">Código fuente en GitHub <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></target>
@@ -470,6 +506,15 @@
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7782859272935078346" datatype="html">
+        <source>Previous projects</source>
+        <target state="translated">Proyectos anteriores</target>
+        <note priority="1" from="description">Button that scrolls the row of project cards back by one card</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7850308616418944672" datatype="html">
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> All projects</source>
         <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Todos los proyectos</target>
@@ -513,6 +558,15 @@
         <note priority="1" from="meaning">education section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8157284452974543846" datatype="html">
+        <source>Projects</source>
+        <target state="translated">Proyectos</target>
+        <note priority="1" from="description">Accessible name of the scrolling row of project cards</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8242780613529970691" datatype="html">

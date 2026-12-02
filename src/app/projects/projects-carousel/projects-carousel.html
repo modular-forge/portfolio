@@ -1,0 +1,69 @@
+<div
+  class="carousel"
+  role="group"
+  aria-roledescription="carousel"
+  i18n-aria-label="projects carousel|Accessible name of the scrolling row of project cards"
+  aria-label="Projects"
+>
+  <div class="controls">
+    <button
+      #previous
+      type="button"
+      class="control"
+      [hidden]="!overflows()"
+      [disabled]="atStart()"
+      (click)="go(-1)"
+    >
+      <svg data-icon="arrow-left" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </svg>
+      <span
+        class="visually-hidden"
+        i18n="projects carousel|Button that scrolls the row of project cards back by one card"
+        >Previous projects</span
+      >
+    </button>
+    <button
+      #next
+      type="button"
+      class="control"
+      [hidden]="!overflows()"
+      [disabled]="atEnd()"
+      (click)="go(1)"
+    >
+      <svg data-icon="arrow-right" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+      <span
+        class="visually-hidden"
+        i18n="projects carousel|Button that scrolls the row of project cards forward by one card"
+        >Next projects</span
+      >
+    </button>
+  </div>
+
+  <!-- role="list": Safari drops list semantics when list-style is none. -->
+  <ul
+    #track
+    class="track"
+    role="list"
+    tabindex="0"
+    i18n-aria-label="
+      projects carousel|Accessible name of the list of project cards that scrolls sideways
+    "
+    aria-label="Project cards"
+  >
+    @for (project of projects(); track project.slug; let position = $index, count = $count) {
+      <li
+        class="slide"
+        aria-roledescription="slide"
+        [attr.aria-label]="slideLabel(position + 1, count)"
+      >
+        <app-project-card [project]="project" />
+      </li>
+    }
+  </ul>
+
+  <!-- role="status" implies polite; aria-live is explicit for older screen readers. -->
+  <p class="visually-hidden" role="status" aria-live="polite">{{ status() }}</p>
+</div>

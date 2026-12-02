@@ -11,9 +11,5 @@
     </p>
   </header>
 
-  <ul class="cards">
-    @for (project of projects; track project.slug) {
-      <li><app-project-card [project]="project" /></li>
-    }
-  </ul>
+  <app-projects-carousel [projects]="projects" />
 </section>
