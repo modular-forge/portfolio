@@ -31,15 +31,20 @@ projects SHALL be anvil, ci-web and Dianto, in that order.
 ### Requirement: Projects row scrolls and snaps to a card
 
 The projects row SHALL scroll sideways with touch, trackpad, mouse and keyboard, and SHALL come to
-rest with a card aligned, never between two cards. It SHALL scroll and snap from the prerendered
-page, before any script runs. Reaching an end of the row SHALL NOT stop the page from scrolling
-vertically.
+rest with a card aligned, never between two cards. One swipe SHALL move at most one card. It SHALL
+scroll and snap from the prerendered page, before any script runs. Reaching an end of the row SHALL
+NOT stop the page from scrolling vertically.
 
 #### Scenario: Swipe on a phone
 
 - **WHEN** a visitor swipes the row to the left on a phone and lifts the finger halfway between two
   cards
 - **THEN** the row settles with one whole card in place
+
+#### Scenario: Fast swipe
+
+- **WHEN** a visitor flicks the row quickly on a phone with the first card in place
+- **THEN** the row stops at the second card, not further
 
 #### Scenario: Keyboard
 
@@ -72,7 +77,14 @@ readable width.
 The projects section SHALL offer "Previous" and "Next" buttons, named in the page's language, that
 scroll the row by one card. A button SHALL be disabled while the row is at the end it points to;
 when it becomes disabled while focused, focus SHALL move to the other button. Both buttons SHALL be
-hidden while every card fits without scrolling.
+hidden while every card fits without scrolling. On wide screens they SHALL take no space of their
+own between the heading and the cards.
+
+#### Scenario: Same spacing as other sections on desktop
+
+- **WHEN** a visitor reads the home page on a 1280 px wide screen
+- **THEN** the space between the projects heading and the cards is the same as between the
+  experience heading and its content
 
 #### Scenario: Next
 
@@ -132,3 +144,26 @@ asked for reduced motion; otherwise the row SHALL jump to the card.
 
 - **WHEN** a visitor whose system asks for reduced motion presses "Next"
 - **THEN** the row moves to the next card without an animated scroll
+
+### Requirement: Cards animate as they enter and leave the row
+
+While the row scrolls, by swipe or by the buttons, a card coming into view SHALL fade in and grow to
+its full size, and a card leaving SHALL fade out and shrink, following the scroll. A card fully in
+view SHALL be shown at full opacity and size. The effect SHALL be decorative: it SHALL NOT run when
+the visitor asks for reduced motion, and a browser without support SHALL show the cards unanimated.
+
+#### Scenario: Next card on a phone
+
+- **WHEN** a visitor on a phone swipes from the first card to the second
+- **THEN** the second card fades in and grows as it slides in, and the first fades out and shrinks
+  as it leaves
+
+#### Scenario: Card in place
+
+- **WHEN** the row comes to rest
+- **THEN** every card fully in view is at full opacity and size
+
+#### Scenario: Reduced motion
+
+- **WHEN** a visitor whose system asks for reduced motion scrolls the row
+- **THEN** the cards move without fading or changing size

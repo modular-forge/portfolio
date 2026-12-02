@@ -52,13 +52,15 @@ describe('ProjectsCarousel', () => {
     const { element } = await render();
     const buttons = Array.from(element.querySelectorAll('button'));
 
-    // The arrow is decorative (aria-hidden); the name is the rest of the text.
+    // The arrow is a decorative icon (aria-hidden SVG); the name is the hidden text.
     expect(
       buttons.map((button) => button.querySelector('.visually-hidden')?.textContent.trim()),
     ).toEqual(['Previous projects', 'Next projects']);
     expect(
-      buttons.map((button) => button.querySelector('[aria-hidden="true"]')?.textContent),
-    ).toEqual(['←', '→']);
+      buttons.map((button) =>
+        button.querySelector('svg[aria-hidden="true"]')?.getAttribute('data-icon'),
+      ),
+    ).toEqual(['arrow-left', 'arrow-right']);
     expect(buttons.every((button) => button.type === 'button')).toBe(true);
     const track = element.querySelector('ul');
     expect(track).not.toBeNull();

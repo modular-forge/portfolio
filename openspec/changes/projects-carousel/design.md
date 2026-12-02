@@ -20,7 +20,7 @@ are in `specs/projects/spec.md`.
 **Non-Goals:**
 
 - Looping, dot markers and autoplay (see Decisions).
-- Scroll-driven effects on the cards.
+- A script fallback for the card animation (see Decisions, 7b).
 
 ## Decisions
 
@@ -84,8 +84,16 @@ The wrapper is a `group` (not a `region`: the section is already the "Projects" 
 and each `<li>` gets `aria-roledescription="slide"` and an `aria-label` with its position ("2 of 3",
 localized with `$localize`). The track has `tabindex="0"` so arrow keys scroll it. A visually hidden `role="status"` paragraph is filled only
 when the settled card changes after a user action, never on load. Buttons have text names localized
-with `i18n` attributes, at least 24×24 px targets, `:focus-visible` outlines and `touch-action:
-manipulation`.
+with `i18n` attributes and a decorative inline SVG arrow (`aria-hidden`, drawn like the theme
+toggle's icon, so it looks the same on every system; the site font has no arrow glyphs), at least
+24×24 px targets, `:focus-visible` outlines and `touch-action: manipulation`.
+
+On a narrow row the buttons sit in a row of their own above the track, reserved even while they
+are hidden so that showing them never moves the cards. From a 64rem wide row (desktop) they are
+positioned over the top end corner of the track, inside the gap the section already has between
+its heading and its content, so the projects section keeps the same spacing as the other sections.
+There they are 2rem square instead of the 2.75rem touch target (a wide row means a pointer, and
+2rem is above the 24 px minimum), so they and their focus outline clear the intro text.
 
 ### 7. Motion and overscroll
 
@@ -93,6 +101,21 @@ manipulation`.
 the script passes `behavior: 'smooth'` only when `matchMedia('(prefers-reduced-motion: reduce)')`
 does not match. `overscroll-behavior-x: contain` is a progressive enhancement (unsupported in
 Safari) and needs no fallback; the shorthand is not used so vertical page scrolling is untouched.
+`scroll-snap-stop: always` on the slides keeps a fast swipe to one card.
+
+### 7b. Cards entering and leaving
+
+Each slide runs two scroll-driven animations on its own inline view timeline: `entry` fades it in
+from 60 % opacity and 92 % scale (60 %, not lower: a card half out
+at the end of a row is still content to read), `exit` does the reverse. Being tied to the scroll position, they
+follow a swipe and a button scroll alike, and a slide fully in view sits between the two ranges at
+full opacity and size. Only `opacity` and `scale` are animated (compositor-friendly).
+
+Scroll-driven animations are only Newly available (since 2026-10), and the effect is decorative,
+so it is a progressive enhancement without a script fallback, as the `carousel-slide-effects` guide
+recommends: inside `prefers-reduced-motion: no-preference` and
+`@supports ((animation-timeline: view()) and (animation-range: entry))`. Other browsers show the
+cards without the effect.
 
 ### 8. Browser-only code
 

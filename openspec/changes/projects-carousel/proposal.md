@@ -22,6 +22,11 @@ horizontal row keeps the section the same height however many projects are added
 - Without JavaScript (the prerendered page before the app starts) the row still scrolls and snaps;
   only the buttons wait for the app.
 - Smooth scrolling from the buttons happens only when the visitor has not asked for reduced motion.
+- One swipe moves one card, and cards fade and grow as they come into view and fade and shrink as
+  they leave, following the scroll (decorative, not shown under reduced motion or in browsers
+  without scroll-driven animations).
+- On desktop the buttons take no space of their own, so the section keeps the same spacing as the
+  others.
 
 Out of scope:
 
