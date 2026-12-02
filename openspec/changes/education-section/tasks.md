@@ -16,7 +16,7 @@
 ## 3. Verification
 
 - [x] 3.1 Owner's browser check with `npm start` on `/es/` and `/en/` at 320, 390, 768 and 1440 px in both themes: section order, navigation with three links (and on phones in the menu), footer links to LinkedIn and GitHub, logos legible and technologies without logo aligned, no horizontal scroll
-- [ ] 3.2 Update CLAUDE.md (structure: `technology/`, `education/`) and run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 3.2 Update CLAUDE.md (structure: `technology/`, `education/`) and run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 

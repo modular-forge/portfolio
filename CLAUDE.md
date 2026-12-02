@@ -189,8 +189,10 @@ src/
     ├── layout/                        # site header, section navigation, site footer, theme toggle
     ├── home/                          # home page (hero, then the sections)
     ├── experience/                    # experience data and home section
+    ├── education/                     # education data and home section
+    ├── technology/                    # technology names, logos (Simple Icons) and badge
     ├── i18n/                          # locales, page metadata, language switcher
-    ├── contact/                       # contact address and mailto helper
+    ├── contact/                       # contact address, mailto helper, LinkedIn and GitHub links
     └── projects/                      # projects data, home section, detail page
 public/                            # static assets copied as they are (project images in public/projects/)
 ├── theme-init.js                  # applies the stored theme before the first paint (loaded in <head>)
@@ -215,7 +217,7 @@ scripts/
 
 ### Home sections
 
-- Each section of the home page (experience, projects, and later education and contact) is a
+- Each section of the home page (experience, education, projects, and later contact) is a
   component placed in `Home` in page order, whose `<section>` has an `id`, `aria-labelledby` its
   `h2` and the global classes `.home-section`, `.section-heading` and `.section-intro`
   (`styles.scss`). Its texts live in a typed data file in both languages.
@@ -230,8 +232,9 @@ scripts/
   only changes data (and an image). Texts describe only public facts: nothing about the hosting or
   the home server.
 - Fields: `slug`, `name`, `summary`, `description` (paragraphs), `technologies` (ids with a name
-  and logo in `technology.ts`), `status` (`published` | `in-development` | `archived`), `kind`
-  (`mobile-app` | `web-app` | `developer-tool`), `date` (`YYYY-MM`), `cover` and `links`: `web`
+  and, when Simple Icons has one, a logo in `src/app/technology/technology.ts`), `status`
+  (`published` | `in-development` | `archived`), `kind` (`mobile-app` | `web-app` |
+  `developer-tool`), `date` (`YYYY-MM`), `cover` and `links`: `web`
   (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`), `ios`
   (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories only).
   Link formats are TypeScript template literal types, so a malformed link fails to compile. If a
@@ -250,7 +253,8 @@ scripts/
 - `projects.data.spec.ts` checks: unique and valid slugs, `date` as `YYYY-MM`, both languages in
   every text, and at least one of `web`, `android`, `ios` or `code` in every `published` project.
 - Technology logos: Simple Icons path data at a pinned version (CC0), drawn in the text colour; a
-  new technology adds its entry to `technology.ts` with the same version.
+  new technology adds its entry to `technology.ts` with the same version, or only its name when
+  the icon set has no logo. Projects and the education section share the list and the badge.
 - Google Play and App Store badges: the official artwork in each language (`public/badges/`),
   following their usage guidelines, shown only for a project with a store link.
 - Dianto and cash-flow are private repositories: never a `code` link for them.
