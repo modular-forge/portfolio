@@ -1,0 +1,70 @@
+<section id="education" class="home-section" aria-labelledby="education-title">
+  <header class="section-heading">
+    <h2
+      id="education-title"
+      i18n="education section|Heading of the home page section about studies and skills"
+    >
+      Education
+    </h2>
+    <p class="section-intro" i18n="education section|Introduction under the education heading">
+      Where I studied, the languages I speak and the technologies I work with.
+    </p>
+  </header>
+
+  <div class="columns">
+    <div class="background">
+      <div class="studies">
+        <h3 i18n="education section|Heading of the list of the owner's studies">Studies</h3>
+        <!-- role="list": Safari drops list semantics from lists styled with list-style: none. -->
+        <ol role="list">
+          @for (study of studies; track study.from) {
+            <li>
+              <span class="years">
+                <time [attr.datetime]="study.from">{{ study.from }}</time>{{ ' '
+                }}<span aria-hidden="true">—</span>{{ ' '
+                }}<time [attr.datetime]="study.to">{{ study.to }}</time>
+              </span>
+              {{ ' ' }}<span class="title">{{ study.title }}</span> {{ ' '
+              }}<span class="school">{{ study.school }}</span>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div class="languages">
+        <h3 i18n="education section|Heading of the list of languages the owner speaks">
+          Languages
+        </h3>
+        <ul role="list">
+          @for (language of languages; track language.name) {
+            <li>{{ language.name }} · {{ language.level }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3 i18n="education section|Heading of the owner's technical skills">Technical background</h3>
+      <p class="summary">
+        @for (part of summary; track $index) {
+          @if (part.strong) {
+            <strong>{{ part.text }}</strong>
+          } @else {
+            {{ part.text }}
+          }
+        }
+      </p>
+
+      @for (group of groups; track group.title) {
+        <div class="group">
+          <h4>{{ group.title }}</h4>
+          <ul class="technologies" role="list">
+            @for (id of group.technologies; track id) {
+              <li><app-technology-badge [technology]="id" /></li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

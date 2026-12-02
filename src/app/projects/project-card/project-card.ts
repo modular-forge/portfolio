@@ -5,7 +5,7 @@ import { Project } from '../project';
 import { statusLabel } from '../project-labels';
 import { ProjectCover } from '../project-cover/project-cover';
 import { StoreBadges } from '../store-badges/store-badges';
-import { TechnologyBadge } from '../technology-badge/technology-badge';
+import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
 
 /** One project on the home page: cover, status, name, summary, technologies and links. */
 @Component({

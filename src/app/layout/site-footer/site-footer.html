@@ -1,4 +1,11 @@
 <footer class="footer">
   <span>© {{ year }} modular-forge</span>
-  <a [href]="mailto">{{ email }}</a>
+  <!-- Brand names, not translated. -->
+  <ul class="links" role="list">
+    <li>
+      <a class="email" [href]="mailto">{{ email }}</a>
+    </li>
+    <li><a [href]="linkedin">LinkedIn</a></li>
+    <li><a [href]="github">GitHub</a></li>
+  </ul>
 </footer>

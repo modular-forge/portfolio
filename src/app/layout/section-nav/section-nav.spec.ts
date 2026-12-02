@@ -45,6 +45,7 @@ describe('SectionNav', () => {
     ]);
     expect(links).toEqual([
       ['Experience', '/#experience'],
+      ['Education', '/#education'],
       ['Projects', '/#projects'],
     ]);
   });

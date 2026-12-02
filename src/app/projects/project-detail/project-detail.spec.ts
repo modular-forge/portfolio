@@ -60,7 +60,7 @@ describe('ProjectDetail', () => {
     const page = await render(anvil);
 
     const names = Array.from(page.querySelectorAll('.technologies li'), (item) => text(item));
-    expect(names).toEqual(['TypeScript', 'Node.js', 'Angular', 'Claude']);
+    expect(names).toEqual(['TypeScript', 'Node.js', 'Angular', 'Claude Code']);
     const code = page.querySelector('.links a.code');
     expect(code?.getAttribute('href')).toBe('https://github.com/modular-forge/anvil-hq');
     expect(text(code)).toBe('Source code on GitHub');
