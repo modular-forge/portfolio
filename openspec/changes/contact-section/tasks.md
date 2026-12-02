@@ -13,7 +13,7 @@
 ## 3. Verification
 
 - [x] 3.1 Owner's browser check with `npm start` on `/es/` and `/en/` at 320, 390, 768, 1024 and 1440 px in both themes: contact section and its large address without overflow, mail link opens the mail client with the subject, four navigation links (menu below 1024 px), header on one row, no horizontal scroll
-- [ ] 3.2 Update CLAUDE.md (contact rules: the section, shared subject and profile links) and run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 3.2 Update CLAUDE.md (contact rules: the section, shared subject and profile links) and run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 

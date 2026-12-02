@@ -217,7 +217,7 @@ scripts/
 
 ### Home sections
 
-- Each section of the home page (experience, education, projects, and later contact) is a
+- Each section of the home page (experience, education, projects and contact) is a
   component placed in `Home` in page order, whose `<section>` has an `id`, `aria-labelledby` its
   `h2` and the global classes `.home-section`, `.section-heading` and `.section-intro`
   (`styles.scss`). Its texts live in a typed data file in both languages.
@@ -261,10 +261,11 @@ scripts/
 
 ### Contact
 
-- A `mailto:` link, no form and no backend. Address `contacto@modular-forge.dev` (pending the
-  user's confirmation), shown as the link text so it can be copied, with the subject pre-filled
-  through `encodeURIComponent`. Address and subject live in one constant
-  (`src/app/contact/contact.ts`) used by the templates.
+- A `mailto:` link, no form and no backend. Address `contacto@modular-forge.dev`, shown as the
+  link text so it can be copied, with the subject pre-filled through `encodeURIComponent`. Address,
+  subject (`CONTACT_MAILTO`) and the LinkedIn and GitHub profile links live in
+  `src/app/contact/contact.ts`, used by the footer and the contact section (`ContactSection`, the
+  last home section). Never a phone number, postal address or personal email.
 
 ### Hosting constraints
 
