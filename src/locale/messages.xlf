@@ -50,6 +50,22 @@
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1839315707518933281" datatype="html">
+        <source> Where I studied, the languages I speak and the technologies I work with. </source>
+        <note priority="1" from="description">Introduction under the education heading</note>
+        <note priority="1" from="meaning">education section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1955701197908303878" datatype="html">
+        <source>Studies</source>
+        <note priority="1" from="description">Heading of the list of the owner&apos;s studies</note>
+        <note priority="1" from="meaning">education section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2119037747800780175" datatype="html">
         <source>Developer tool</source>
         <note priority="1" from="description">Kind of project shown on its detail page</note>
@@ -72,6 +88,14 @@
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2410004263777766143" datatype="html">
+        <source> Education </source>
+        <note priority="1" from="description">Heading of the home page section about studies and skills</note>
+        <note priority="1" from="meaning">education section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2517306109905737785" datatype="html">
@@ -202,6 +226,14 @@
           <context context-type="sourcefile">src/app/layout/section-nav/section-links.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5404110643034299596" datatype="html">
+        <source>Education</source>
+        <note priority="1" from="description">Header link to the education section of the home page</note>
+        <note priority="1" from="meaning">section navigation</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/section-nav/section-links.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="5491709010249132643" datatype="html">
         <source>View project <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ project().name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <note priority="1" from="description">Link from a project card to its detail page; the hidden part is the project name</note>
@@ -224,6 +256,14 @@
         <note priority="1" from="meaning">theme toggle</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/theme-toggle/theme-toggle.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="572166104388731396" datatype="html">
+        <source>Technical background</source>
+        <note priority="1" from="description">Heading of the owner&apos;s technical skills</note>
+        <note priority="1" from="meaning">education section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5937882670962808236" datatype="html">
@@ -384,6 +424,14 @@
         <note priority="1" from="meaning">experience timeline</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8116035597125500412" datatype="html">
+        <source> Languages </source>
+        <note priority="1" from="description">Heading of the list of languages the owner speaks</note>
+        <note priority="1" from="meaning">education section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8537166629456009668" datatype="html">

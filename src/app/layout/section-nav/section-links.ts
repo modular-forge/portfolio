@@ -12,6 +12,10 @@ export const SECTION_LINKS: readonly SectionLink[] = [
     label: $localize`:section navigation|Header link to the experience section of the home page:Experience`,
   },
   {
+    fragment: 'education',
+    label: $localize`:section navigation|Header link to the education section of the home page:Education`,
+  },
+  {
     fragment: 'projects',
     label: $localize`:section navigation|Header link to the projects section of the home page:Projects`,
   },

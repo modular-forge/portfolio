@@ -65,7 +65,10 @@ describe('Home', () => {
 
     expect(home.querySelector('.hero + app-experience-section #experience')).not.toBeNull();
     expect(
-      home.querySelector('app-experience-section + app-projects-section #projects'),
+      home.querySelector('app-experience-section + app-education-section #education'),
+    ).not.toBeNull();
+    expect(
+      home.querySelector('app-education-section + app-projects-section #projects'),
     ).not.toBeNull();
   });
 
