@@ -442,6 +442,14 @@
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8097489126105883885" datatype="html">
+        <source> opens in a new tab </source>
+        <note priority="1" from="description">Description announced for links that open in a new tab</note>
+        <note priority="1" from="meaning">external link</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="8116035597125500412" datatype="html">
         <source> Languages </source>
         <note priority="1" from="description">Heading of the list of languages the owner speaks</note>
@@ -451,7 +459,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="8242780613529970691" datatype="html">
-        <source> Also on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;linkedin&quot;&gt;"/>LinkedIn<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and <x id="START_LINK_1" equiv-text="&lt;a [href]=&quot;github&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <source> Also on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a appExternalLink [href]=&quot;linkedin&quot;&gt;"/>LinkedIn<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and <x id="START_LINK_1" equiv-text="&lt;a appExternalLink [href]=&quot;github&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <note priority="1" from="description">Line under the address with links to the owner&apos;s profiles (brand names)</note>
         <note priority="1" from="meaning">contact section</note>
         <context-group purpose="location">

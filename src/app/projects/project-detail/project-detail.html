@@ -42,7 +42,11 @@
           <ul class="links">
             @if (project.links.web; as web) {
               <li>
-                <a class="web" [href]="web" i18n="project page|Link to the website of the project"
+                <a
+                  class="web"
+                  appExternalLink
+                  [href]="web"
+                  i18n="project page|Link to the website of the project"
                   >Project website</a
                 >
               </li>
@@ -51,6 +55,7 @@
               <li>
                 <a
                   class="code"
+                  appExternalLink
                   [href]="code"
                   i18n="project page|Link to the public repository of the project"
                   >Source code on GitHub</a

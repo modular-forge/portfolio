@@ -2,7 +2,7 @@
   <ul class="badges">
     @for (badge of badges(); track badge.href) {
       <li>
-        <a [href]="badge.href">
+        <a appExternalLink [href]="badge.href">
           <img
             [src]="badge.src"
             [alt]="badge.alt"

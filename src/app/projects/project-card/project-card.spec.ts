@@ -59,7 +59,8 @@ describe('ProjectCard', () => {
 
     expect(link.getAttribute('href')).toBe('https://github.com/modular-forge/anvil-hq');
     expect(text(link)).toBe('Source code on GitHub anvil');
-    expect(link.getAttribute('target')).toBeNull();
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
   it('has no code, website or store link when the project has none', async () => {
