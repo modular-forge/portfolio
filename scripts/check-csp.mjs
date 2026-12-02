@@ -70,9 +70,28 @@ function cssProblems(css, where) {
   return found;
 }
 
+/**
+ * Removes HTML comments the way browsers read them: left to right, each comment ends at the first
+ * `-->` after its `<!--`, and an unclosed comment runs to the end. Repeating the removal until
+ * nothing changes would be wrong here: in `<!-<!-- x -->- <script>…`, the script after the
+ * first comment is real and runs, so it must stay visible to the check.
+ */
+function withoutComments(html) {
+  let result = '';
+  let position = 0;
+  for (;;) {
+    const start = html.indexOf('<!--', position);
+    if (start === -1) return result + html.slice(position);
+    result += html.slice(position, start);
+    const end = html.indexOf('-->', start + 4);
+    if (end === -1) return result;
+    position = end + 3;
+  }
+}
+
 function htmlProblems(raw) {
   const found = [];
-  const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const html = withoutComments(raw);
 
   // Inline scripts, with their body removed before scanning tags, so text inside is not parsed.
   for (const [, attrText] of html.matchAll(/<script\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
@@ -83,12 +102,13 @@ function htmlProblems(raw) {
       found.push(`inline script${attrs.id ? ` #${attrs.id}` : ''}`);
     }
   }
-  const tagsOnly = html.replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, '$1$2');
+  // End tags may carry spaces or junk before `>` (`</script >`), which browsers accept.
+  const tagsOnly = html.replace(/(<script\b[^>]*>)[\s\S]*?(<\/script\b[^>]*>)/gi, '$1$2');
 
-  for (const [, css] of tagsOnly.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+  for (const [, css] of tagsOnly.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\b[^>]*>/gi)) {
     found.push(...cssProblems(css, '<style>'));
   }
-  const markup = tagsOnly.replace(/(<style\b[^>]*>)[\s\S]*?(<\/style>)/gi, '$1$2');
+  const markup = tagsOnly.replace(/(<style\b[^>]*>)[\s\S]*?(<\/style\b[^>]*>)/gi, '$1$2');
 
   for (const [, name, attrText] of markup.matchAll(TAG)) {
     const tag = name.toLowerCase();
