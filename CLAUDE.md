@@ -200,7 +200,9 @@ public/                            # static assets copied as they are (project i
 └── portrait/                      # home page portrait (WebP, no metadata)
 scripts/
 ├── check-translations.mjs         # i18n:check: fails on untranslated units
-└── serve-dist.mjs                 # npm start: serves the production build on localhost
+├── serve-dist.mjs                 # npm start: serves the production build on localhost, with the CSP
+├── csp.mjs                        # the site's Content-Security-Policy (single source)
+└── check-csp.mjs                  # postbuild: fails on pages that would break under the CSP
 ```
 
 ## Agents
@@ -271,8 +273,13 @@ scripts/
 
 - Static files only. Each locale folder has its own `index.csr.html`, the client-side fallback for
   routes that are not prerendered, so every route must also work client-side in both locales.
-- The server sets the security headers. A Content-Security-Policy will be defined later: no inline
-  `<script>`, third-party scripts, web fonts from other origins or trackers without asking.
+- The server sets the security headers. The Content-Security-Policy is defined once in
+  `scripts/csp.mjs`: the hosting must send exactly that value, and `npm start` sends it so pages
+  are checked under it locally. Pages must have no executable inline `<script>` and no inline event
+  handlers, and load scripts, styles, fonts and images only from the site's origin (inline styles
+  are allowed). `npm run build` fails otherwise (`scripts/check-csp.mjs`, run as `postbuild`).
+  That is why incremental hydration and critical-CSS inlining are off. Ask before adding
+  third-party scripts, web fonts from other origins or trackers, or before changing the policy.
 - CI writes `version.json` into the build output to check each deployment: never create
   `public/version.json`.
 - The installed Vite has advisories that affect only the dev server (fixed when Angular ships
