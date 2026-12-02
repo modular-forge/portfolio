@@ -22,8 +22,8 @@ link returns to.
 The home page SHALL open with an eyebrow giving location and work mode, one page heading stating
 what the owner builds, and a paragraph that introduces the owner by full name, states the
 specialisation and the kind of job sought, in the page's language. The paragraph's mentions of the
-projects and of the real cases SHALL link to the projects and experience sections of the same
-language.
+projects, of the real cases and of how to reach the owner SHALL link to the projects, experience
+and contact sections of the same language.
 
 #### Scenario: English hero copy
 
@@ -53,6 +53,11 @@ language.
 
 - **WHEN** a visitor on `/en/` activates "how I've worked on real cases" in the introduction
 - **THEN** the browser scrolls to the experience section of `/en/`
+
+#### Scenario: Contact linked from the introduction
+
+- **WHEN** a visitor on `/es/` activates "la forma de escribirme" in the introduction
+- **THEN** the browser scrolls to the contact section of `/es/`
 
 ### Requirement: Heading reads as one sentence
 

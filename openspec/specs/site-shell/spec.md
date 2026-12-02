@@ -21,9 +21,10 @@ page: they open the home page of the current language at that section.
 
 #### Scenario: No links to missing sections
 
-- **WHEN** a visitor reads the navigation while the site has experience, education and projects
-  sections but no contact section
-- **THEN** it links to "Experience", "Education" and "Projects", in that order, and to nothing else
+- **WHEN** a visitor reads the navigation now that the site has experience, education, projects
+  and contact sections
+- **THEN** it links to "Experience", "Education", "Projects" and "Contact", in that order, and to
+  nothing else
 
 #### Scenario: Section link from a project page
 
@@ -100,3 +101,9 @@ offer a target of at least 44 × 44 CSS pixels.
 - **WHEN** a visitor taps the language switcher, the theme toggle, the menu button or a section link
   on a phone
 - **THEN** each control's target measures at least 44 × 44 CSS pixels
+
+#### Scenario: Tablet
+
+- **WHEN** a visitor opens a page on a 768 px wide screen, where the four section links, the theme
+  toggle and the language switcher do not fit on one row
+- **THEN** the header shows the menu button instead of the section links, on one row
