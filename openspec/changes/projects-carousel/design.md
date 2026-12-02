@@ -1,0 +1,100 @@
+# Design
+
+## Context
+
+`ProjectsSection` renders `<ul class="cards">` with one `<li><app-project-card></li>` per entry of
+`PROJECTS`, laid out with a wrapping CSS grid (`repeat(auto-fill, minmax(min(100%, 20rem), 1fr))`).
+The page is prerendered, the app is zoneless, and the browser target is Baseline Widely available.
+Browser-only code in the project runs inside `afterNextRender` (see `ThemeToggle`). Requirements
+are in `specs/projects/spec.md`.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Native scrolling is the base: CSS scroll snap does the work, and the component code only adds the
+  buttons, their state and the announcement.
+- The carousel logic sits in one small component so `ProjectsSection` stays a plain list of cards,
+  and can be reused later (for example by a screenshot gallery in PF-15) without promising it now.
+
+**Non-Goals:**
+
+- Looping, dot markers and autoplay (see Decisions).
+- Scroll-driven effects on the cards.
+
+## Decisions
+
+### 1. CSS scroll snap with HTML buttons, no carousel library
+
+The track is a flex row with `overflow-x: auto`, `scroll-snap-type: x mandatory` and
+`scroll-snap-align: start` on each card. Previous/next are native `<button>` elements placed
+before the track in DOM order. `::scroll-button()` and `::scroll-marker` are not Baseline and are
+not used. A library would add a dependency for what the platform already does.
+
+### 2. Finite navigation instead of looping
+
+The `modern-web-guidance` carousel guide loops by default, parking the first or last slide with CSS
+`order` and compensating scrolls. That machinery exists for one-slide-per-view carousels; here
+several cards are visible on desktop and the list is short, so looping would show the same project
+twice in a row and confuse the reading order. Buttons are disabled at the ends instead, with focus
+moved to the opposite button when the focused one becomes disabled (the guide's rule for finite
+carousels).
+
+### 3. No dot markers
+
+The guide adds one marker per slide. With several cards visible at once, a row of dots does not map
+to "the current card", and every card already has its own link and heading to jump to. Position is
+given to assistive technology by the slide labels and the status message instead. If the list
+grows past roughly eight projects, markers can be reconsidered in a separate change.
+
+### 4. Card width by container, not by viewport
+
+The section's content box is the reference, through a size container query on the section
+(Baseline Widely available): below about 40rem a card takes ~85 % of the row so the next one peeks
+in; above it, cards keep a readable width of about 20–22rem and as many as fit are shown. This keeps
+the layout right inside `--content-max` and the page gutter.
+
+### 5. State from the real scroll position
+
+On `scrollend`, and on a debounced `scroll` listener where `scrollend` is missing (it is only
+Newly available), the component reads `scrollLeft`, `scrollWidth` and `clientWidth` and derives
+three signals: `canGoBack`, `canGoForward` and `overflows`. Buttons are hidden when `overflows` is
+false. Next/previous find the first card whose start is past (or before) the current scroll
+position and call `track.scrollTo({ left, behavior })` on the track only, never `scrollIntoView()`,
+so the page itself does not move. Rapid clicks build on the pending target, cleared on settle.
+A `ResizeObserver` on the track recalculates `overflows` when the viewport or the card count changes.
+
+### 6. Accessibility markup
+
+The wrapper is a `region` with `aria-roledescription` "carousel" and an accessible name
+("Projects"); the `<ul>`/`<li>` list stays, and each `<li>` gets `aria-roledescription="slide"` and
+an `aria-label` with its position ("2 of 3", localized with `$localize`). The track has
+`tabindex="0"` so arrow keys scroll it. A visually hidden `role="status"` paragraph is filled only
+when the settled card changes after a user action, never on load. Buttons have text names localized
+with `i18n` attributes, at least 24×24 px targets, `:focus-visible` outlines and `touch-action:
+manipulation`.
+
+### 7. Motion and overscroll
+
+`scroll-behavior: smooth` is set on the track only inside `prefers-reduced-motion: no-preference`;
+the script passes `behavior: 'smooth'` only when `matchMedia('(prefers-reduced-motion: reduce)')`
+does not match. `overscroll-behavior-x: contain` is a progressive enhancement (unsupported in
+Safari) and needs no fallback; the shorthand is not used so vertical page scrolling is untouched.
+
+### 8. Browser-only code
+
+All DOM measuring and listeners are set up in `afterNextRender` and removed through `DestroyRef`,
+so prerendering never touches `window` and the prerendered HTML is a working scrollable list with
+the buttons hidden until the app starts.
+
+## Risks / Trade-offs
+
+- [jsdom has no layout, so unit tests cannot scroll] → The component reads geometry through a few
+  small methods that specs stub (`scrollLeft`, `scrollWidth`, `clientWidth`, card offsets); the
+  real scrolling and snapping is checked in a browser at 390, 768 and 1280 px.
+- [Horizontal content can be missed by visitors] → The peeking card on phones, the visible buttons
+  when there is overflow, and the section heading keep it discoverable.
+- [Buttons hidden before hydration could cause a layout shift when they appear] → They are placed in
+  the section header row, reserved space in CSS, so showing them does not move the cards.
+- [Today the three projects fit on desktop, so the controls are rarely seen] → Expected; they
+  appear as soon as a fourth project does not fit.
