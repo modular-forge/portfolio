@@ -1,0 +1,31 @@
+// The section pattern (.home-section, .section-heading, .section-intro) is global: styles.scss.
+// The address is the section's centrepiece, in the display face with the site's peach underline.
+:host {
+  display: block;
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.home-section {
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.invitation {
+  max-inline-size: var(--measure);
+}
+
+.email {
+  max-inline-size: 100%;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.profiles {
+  margin: 0;
+  color: var(--color-ink-soft);
+}

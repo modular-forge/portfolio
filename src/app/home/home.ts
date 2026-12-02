@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ContactSection } from '../contact/contact-section/contact-section';
 import { EducationSection } from '../education/education-section/education-section';
 import { ExperienceSection } from '../experience/experience-section/experience-section';
 import { ProjectsSection } from '../projects/projects-section/projects-section';
@@ -31,7 +32,7 @@ function headlineWords(): Word[] {
 /** Home page: who I am, what I build and what job I am looking for. */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ExperienceSection, EducationSection, ProjectsSection],
+  imports: [RouterLink, ExperienceSection, EducationSection, ProjectsSection, ContactSection],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

@@ -1,0 +1,23 @@
+<section id="contact" class="home-section" aria-labelledby="contact-title">
+  <header class="section-heading">
+    <h2
+      id="contact-title"
+      i18n="contact section|Heading of the home page section to write to the owner"
+    >
+      Shall we talk?
+    </h2>
+    <p
+      class="section-intro invitation"
+      i18n="contact section|Invitation to write to the owner; the bold part is what recruiters send"
+    >
+      If you have a <strong>job offer</strong> or a question about any of my projects, write to me.
+    </p>
+  </header>
+  <a class="email" [href]="mailto">{{ email }}</a>
+  <p
+    class="profiles"
+    i18n="contact section|Line under the address with links to the owner's profiles (brand names)"
+  >
+    Also on <a [href]="linkedin">LinkedIn</a> and <a [href]="github">GitHub</a>.
+  </p>
+</section>

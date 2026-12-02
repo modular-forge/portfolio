@@ -60,6 +60,13 @@ describe('Home', () => {
     expect(link.getAttribute('href')).toBe('/#experience');
   });
 
+  it('links how to reach the owner to the contact section', async () => {
+    const link = (await render()).querySelectorAll<HTMLAnchorElement>('.lead a')[2];
+
+    expect(link.textContent.trim()).toBe('how to reach me');
+    expect(link.getAttribute('href')).toBe('/#contact');
+  });
+
   it('shows the experience section after the hero, then the projects section', async () => {
     const home = await render();
 
@@ -69,6 +76,9 @@ describe('Home', () => {
     ).not.toBeNull();
     expect(
       home.querySelector('app-education-section + app-projects-section #projects'),
+    ).not.toBeNull();
+    expect(
+      home.querySelector('app-projects-section + app-contact-section #contact'),
     ).not.toBeNull();
   });
 

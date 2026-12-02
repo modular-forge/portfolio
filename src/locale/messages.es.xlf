@@ -44,7 +44,7 @@
         <note priority="1" from="description">Subject pre-filled when a visitor writes from the site</note>
         <note priority="1" from="meaning">contact email subject</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/layout/site-footer/site-footer.ts</context>
+          <context context-type="sourcefile">src/app/contact/contact.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1710065368681298036" datatype="html">
@@ -99,6 +99,15 @@
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2168739503110657571" datatype="html">
+        <source> If you have a <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>job offer<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> or a question about any of my projects, write to me. </source>
+        <target state="translated">Si tienes una <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>oferta de trabajo<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> o una pregunta sobre alguno de mis proyectos, escríbeme.</target>
+        <note priority="1" from="description">Invitation to write to the owner; the bold part is what recruiters send</note>
+        <note priority="1" from="meaning">contact section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2410004263777766143" datatype="html">
@@ -243,6 +252,15 @@
         <note priority="1" from="meaning">page description</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/page-metadata.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5209284111985603259" datatype="html">
+        <source>Contact</source>
+        <target state="translated">Contacto</target>
+        <note priority="1" from="description">Header link to the contact section of the home page</note>
+        <note priority="1" from="meaning">section navigation</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/section-nav/section-links.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5383384284337866371" datatype="html">
@@ -434,6 +452,15 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7622763599576349691" datatype="html">
+        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>how I&apos;ve worked on real cases<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and <x id="START_LINK_2" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;contact&quot;&gt;"/>how to reach me<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <target state="translated">Soy <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, ingeniero informático especializado en apps híbridas con Angular e Ionic, publicadas en App Store y Google Play. Me encargo de cada funcionalidad de principio a fin, de la interfaz y la base de datos al despliegue, y desarrollo con ayuda de IA generativa. Busco un equipo donde seguir haciéndolo, en remoto o en híbrido cerca de Orihuela. Aquí tienes <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>los proyectos que he creado<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>cómo he trabajado en casos reales<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> y <x id="START_LINK_2" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;contact&quot;&gt;"/>la forma de escribirme<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
+        <note priority="1" from="meaning">home introduction</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7626180032351093562" datatype="html">
         <source>Language</source>
         <target state="translated">Idioma</target>
@@ -441,15 +468,6 @@
         <note priority="1" from="meaning">language switcher</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7821015695927557406" datatype="html">
-        <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>how I&apos;ve worked on real cases<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and how to reach me. </source>
-        <target state="translated">Soy <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, ingeniero informático especializado en apps híbridas con Angular e Ionic, publicadas en App Store y Google Play. Me encargo de cada funcionalidad de principio a fin, de la interfaz y la base de datos al despliegue, y desarrollo con ayuda de IA generativa. Busco un equipo donde seguir haciéndolo, en remoto o en híbrido cerca de Orihuela. Aquí tienes <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>los proyectos que he creado<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>cómo he trabajado en casos reales<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> y la forma de escribirme.</target>
-        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
-        <note priority="1" from="meaning">home introduction</note>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7850308616418944672" datatype="html">
@@ -486,6 +504,24 @@
         <note priority="1" from="meaning">education section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8242780613529970691" datatype="html">
+        <source> Also on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;linkedin&quot;&gt;"/>LinkedIn<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and <x id="START_LINK_1" equiv-text="&lt;a [href]=&quot;github&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <target state="translated">También en <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;linkedin&quot;&gt;"/>LinkedIn<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> y <x id="START_LINK_1" equiv-text="&lt;a [href]=&quot;github&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <note priority="1" from="description">Line under the address with links to the owner&apos;s profiles (brand names)</note>
+        <note priority="1" from="meaning">contact section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8340951558846364045" datatype="html">
+        <source> Shall we talk? </source>
+        <target state="translated">¿Hablamos?</target>
+        <note priority="1" from="description">Heading of the home page section to write to the owner</note>
+        <note priority="1" from="meaning">contact section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8537166629456009668" datatype="html">
