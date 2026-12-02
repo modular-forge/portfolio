@@ -8,6 +8,7 @@ import { ProjectCover } from '../project-cover/project-cover';
 import { PROJECTS } from '../projects.data';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
+import { ExternalLink } from '../../layout/external-link/external-link';
 
 /**
  * Detail page of one project (`projects/:slug`). The project comes from `projectResolver` through
@@ -15,7 +16,7 @@ import { TechnologyBadge } from '../../technology/technology-badge/technology-ba
  */
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink, ProjectCover, StoreBadges, TechnologyBadge],
+  imports: [ExternalLink, RouterLink, ProjectCover, StoreBadges, TechnologyBadge],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })

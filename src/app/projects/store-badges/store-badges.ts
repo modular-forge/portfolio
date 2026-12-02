@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { Locale } from '../../i18n/locales';
 import { injectLocale } from '../localized';
 import { ProjectLinks } from '../project';
+import { ExternalLink } from '../../layout/external-link/external-link';
 
 interface Badge {
   readonly href: string;
@@ -27,6 +28,7 @@ const APP_STORE_SIZE = { width: 120, height: 40 };
  */
 @Component({
   selector: 'app-store-badges',
+  imports: [ExternalLink],
   templateUrl: './store-badges.html',
   styleUrl: './store-badges.scss',
 })

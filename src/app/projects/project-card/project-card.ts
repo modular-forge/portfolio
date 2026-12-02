@@ -6,11 +6,12 @@ import { statusLabel } from '../project-labels';
 import { ProjectCover } from '../project-cover/project-cover';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
+import { ExternalLink } from '../../layout/external-link/external-link';
 
 /** One project on the home page: cover, status, name, summary, technologies and links. */
 @Component({
   selector: 'app-project-card',
-  imports: [RouterLink, ProjectCover, StoreBadges, TechnologyBadge],
+  imports: [ExternalLink, RouterLink, ProjectCover, StoreBadges, TechnologyBadge],
   templateUrl: './project-card.html',
   styleUrl: './project-card.scss',
 })
