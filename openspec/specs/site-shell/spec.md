@@ -21,9 +21,9 @@ page: they open the home page of the current language at that section.
 
 #### Scenario: No links to missing sections
 
-- **WHEN** a visitor reads the navigation while the site has an experience and a projects section
-  but no education or contact section
-- **THEN** it links to "Experience" and "Projects", in that order, and to nothing else
+- **WHEN** a visitor reads the navigation while the site has experience, education and projects
+  sections but no contact section
+- **THEN** it links to "Experience", "Education" and "Projects", in that order, and to nothing else
 
 #### Scenario: Section link from a project page
 
@@ -43,8 +43,9 @@ one content-info region (the footer), so assistive technology can jump between t
 ### Requirement: Shared footer
 
 Every page SHALL end with a footer that shows `© <year> modular-forge`, where the year is the year
-the site was built, and the contact address `contacto@modular-forge.dev` as visible link text that
-opens the visitor's mail client.
+the site was built, the contact address `contacto@modular-forge.dev` as visible link text that
+opens the visitor's mail client, and links to the owner's LinkedIn profile and to the GitHub
+organisation `modular-forge`, each naming where it goes.
 
 #### Scenario: Writing from the footer
 
@@ -55,6 +56,12 @@ opens the visitor's mail client.
 
 - **WHEN** a visitor selects the address in the footer
 - **THEN** the selected text is the full address, ready to paste
+
+#### Scenario: Profiles
+
+- **WHEN** a visitor reads the footer on any page
+- **THEN** it has a link named "LinkedIn" to the owner's profile and a link named "GitHub" to
+  `https://github.com/modular-forge`
 
 ### Requirement: Shell adapts to the screen
 
