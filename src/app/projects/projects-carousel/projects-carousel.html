@@ -1,0 +1,50 @@
+<div
+  class="carousel"
+  role="group"
+  aria-roledescription="carousel"
+  i18n-aria-label="projects carousel|Accessible name of the scrolling row of project cards"
+  aria-label="Projects"
+>
+  <div class="controls">
+    <button type="button" class="control">
+      <span aria-hidden="true">←</span>
+      <span
+        class="visually-hidden"
+        i18n="projects carousel|Button that scrolls the row of project cards back by one card"
+        >Previous projects</span
+      >
+    </button>
+    <button type="button" class="control">
+      <span aria-hidden="true">→</span>
+      <span
+        class="visually-hidden"
+        i18n="projects carousel|Button that scrolls the row of project cards forward by one card"
+        >Next projects</span
+      >
+    </button>
+  </div>
+
+  <!-- role="list": Safari drops list semantics when list-style is none. -->
+  <ul
+    class="track"
+    role="list"
+    tabindex="0"
+    i18n-aria-label="
+      projects carousel|Accessible name of the list of project cards that scrolls sideways
+    "
+    aria-label="Project cards"
+  >
+    @for (project of projects(); track project.slug; let position = $index, count = $count) {
+      <li
+        class="slide"
+        aria-roledescription="slide"
+        [attr.aria-label]="slideLabel(position + 1, count)"
+      >
+        <app-project-card [project]="project" />
+      </li>
+    }
+  </ul>
+
+  <!-- role="status" implies polite; aria-live is explicit for older screen readers. -->
+  <p class="visually-hidden" role="status" aria-live="polite"></p>
+</div>

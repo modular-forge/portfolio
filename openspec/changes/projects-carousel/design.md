@@ -66,10 +66,11 @@ A `ResizeObserver` on the track recalculates `overflows` when the viewport or th
 
 ### 6. Accessibility markup
 
-The wrapper is a `region` with `aria-roledescription` "carousel" and an accessible name
-("Projects"); the `<ul>`/`<li>` list stays, and each `<li>` gets `aria-roledescription="slide"` and
-an `aria-label` with its position ("2 of 3", localized with `$localize`). The track has
-`tabindex="0"` so arrow keys scroll it. A visually hidden `role="status"` paragraph is filled only
+The wrapper is a `group` (not a `region`: the section is already the "Projects" landmark) with
+`aria-roledescription` "carousel" and the name "Projects"; the `<ul>`/`<li>` list stays, with
+`role="list"` (Safari drops list semantics under `list-style: none`) and the name "Project cards",
+and each `<li>` gets `aria-roledescription="slide"` and an `aria-label` with its position ("2 of 3",
+localized with `$localize`). The track has `tabindex="0"` so arrow keys scroll it. A visually hidden `role="status"` paragraph is filled only
 when the settled card changes after a user action, never on load. Buttons have text names localized
 with `i18n` attributes, at least 24×24 px targets, `:focus-visible` outlines and `touch-action:
 manipulation`.
