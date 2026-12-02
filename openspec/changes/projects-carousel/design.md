@@ -58,11 +58,23 @@ the layout right inside `--content-max` and the page gutter.
 
 On `scrollend`, and on a debounced `scroll` listener where `scrollend` is missing (it is only
 Newly available), the component reads `scrollLeft`, `scrollWidth` and `clientWidth` and derives
-three signals: `canGoBack`, `canGoForward` and `overflows`. Buttons are hidden when `overflows` is
-false. Next/previous find the first card whose start is past (or before) the current scroll
-position and call `track.scrollTo({ left, behavior })` on the track only, never `scrollIntoView()`,
-so the page itself does not move. Rapid clicks build on the pending target, cleared on settle.
-A `ResizeObserver` on the track recalculates `overflows` when the viewport or the card count changes.
+three signals: `atStart`, `atEnd` and `overflows`. Buttons are hidden when `overflows` is false;
+if one of them has focus then, focus moves to the track.
+
+Each card's scroll position is its `offsetLeft` minus the first card's, capped at the row's end
+(`scrollWidth - clientWidth`). That holds while the track has no inline padding, or a
+scroll-padding equal to it, which the styles keep. Next/previous go to the first such position past
+(or before) the current one and call `track.scrollTo({ left, behavior })` on the track only,
+never `scrollIntoView()`, so the page itself does not move. Near the end of a wide row several cards
+share the end position, so a step skips to the next real move, and when there is none nothing is
+scrolled. Rapid clicks build on the pending target, cleared on settle.
+
+The card in place is the one whose position is nearest to `scrollLeft`, except at the end of a row
+that overflows, where it is the last card: there the last cards are all visible but the first of
+them is the nearest, and announcing the last one tells the visitor the end was reached.
+
+A `ResizeObserver` on the track and on each card recalculates the state when the viewport or the
+cards' own size (fonts, content) changes; it never announces.
 
 ### 6. Accessibility markup
 

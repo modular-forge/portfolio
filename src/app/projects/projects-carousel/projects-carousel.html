@@ -6,7 +6,14 @@
   aria-label="Projects"
 >
   <div class="controls">
-    <button type="button" class="control">
+    <button
+      #previous
+      type="button"
+      class="control"
+      [hidden]="!overflows()"
+      [disabled]="atStart()"
+      (click)="go(-1)"
+    >
       <span aria-hidden="true">←</span>
       <span
         class="visually-hidden"
@@ -14,7 +21,14 @@
         >Previous projects</span
       >
     </button>
-    <button type="button" class="control">
+    <button
+      #next
+      type="button"
+      class="control"
+      [hidden]="!overflows()"
+      [disabled]="atEnd()"
+      (click)="go(1)"
+    >
       <span aria-hidden="true">→</span>
       <span
         class="visually-hidden"
@@ -26,6 +40,7 @@
 
   <!-- role="list": Safari drops list semantics when list-style is none. -->
   <ul
+    #track
     class="track"
     role="list"
     tabindex="0"
@@ -46,5 +61,5 @@
   </ul>
 
   <!-- role="status" implies polite; aria-live is explicit for older screen readers. -->
-  <p class="visually-hidden" role="status" aria-live="polite"></p>
+  <p class="visually-hidden" role="status" aria-live="polite">{{ status() }}</p>
 </div>
