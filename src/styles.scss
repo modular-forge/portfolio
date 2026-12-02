@@ -243,7 +243,7 @@ html:not(.js) app-theme-toggle {
 
 // Phone layout of the header's section navigation (SectionNav), only with JavaScript: a menu
 // button opens the list as a panel under the header. Without JavaScript the list stays a row.
-@media (width < 48rem) {
+@media (width < 64rem) {
   html.js app-section-nav {
     .menu-button {
       display: inline-flex;

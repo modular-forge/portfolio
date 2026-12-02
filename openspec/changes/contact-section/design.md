@@ -32,7 +32,7 @@ same meaning and description, so its translation unit and ID stay the same), and
 
 `ContactSection` (`src/app/contact/contact-section/`): `<section id="contact" class="home-section"
 aria-labelledby>` with `h2` "Shall we talk?", the invitation paragraph (an `i18n` block with
-`<strong>` around "job offer"), the address as `<a class="email" [href]="mailto">` with the
+`<strong>` around "job offer", in the shared `.section-heading` with `.section-intro`), the address as `<a class="email" [href]="mailto">` with the
 address as text, in the display face at `--text-h2` with the thick peach underline of the canvas,
 `overflow-wrap: anywhere` so it never overflows at 320 px, and a closing line "Also on
 <a>LinkedIn</a> and <a>GitHub</a>." as one `i18n` block with two link placeholders. It uses the

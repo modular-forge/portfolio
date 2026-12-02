@@ -19,4 +19,8 @@ export const SECTION_LINKS: readonly SectionLink[] = [
     fragment: 'projects',
     label: $localize`:section navigation|Header link to the projects section of the home page:Projects`,
   },
+  {
+    fragment: 'contact',
+    label: $localize`:section navigation|Header link to the contact section of the home page:Contact`,
+  },
 ];

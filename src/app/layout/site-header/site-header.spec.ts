@@ -42,6 +42,6 @@ describe('SiteHeader', () => {
     const links = [...(await render()).querySelectorAll('a')]
       .map((a) => a.getAttribute('href'))
       .filter((href) => href?.includes('#'));
-    expect(links).toEqual(['/#experience', '/#education', '/#projects']);
+    expect(links).toEqual(['/#experience', '/#education', '/#projects', '/#contact']);
   });
 });

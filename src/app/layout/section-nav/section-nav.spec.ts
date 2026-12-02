@@ -47,6 +47,7 @@ describe('SectionNav', () => {
       ['Experience', '/#experience'],
       ['Education', '/#education'],
       ['Projects', '/#projects'],
+      ['Contact', '/#contact'],
     ]);
   });
 

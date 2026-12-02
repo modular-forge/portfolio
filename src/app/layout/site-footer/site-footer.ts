@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, contactMailto } from '../../contact/contact';
+import { CONTACT_EMAIL, CONTACT_MAILTO, GITHUB_URL, LINKEDIN_URL } from '../../contact/contact';
 
 /** Footer of every page: copyright, the contact address and the owner's profiles. */
 @Component({
@@ -13,7 +13,5 @@ export class SiteFooter {
   protected readonly email = CONTACT_EMAIL;
   protected readonly linkedin = LINKEDIN_URL;
   protected readonly github = GITHUB_URL;
-  protected readonly mailto = contactMailto(
-    $localize`:contact email subject|Subject pre-filled when a visitor writes from the site:Contact from modular-forge.dev`,
-  );
+  protected readonly mailto = CONTACT_MAILTO;
 }
