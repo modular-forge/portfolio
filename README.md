@@ -1,59 +1,74 @@
-# Portfolio
+# modular-forge.dev
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+Personal portfolio of Jesús García Pérez (modular-forge): who I am, how I have worked on real
+cases, my studies and technical background, the products I have built and how to contact me.
+Published at **https://modular-forge.dev**, in English (`/en/`) and Spanish (`/es/`).
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- **Angular 22**: standalone components, signals, zoneless.
+- **Static prerender only**: every page is generated at build time, one build per language with
+  Angular's built-in i18n. There is no server code at runtime.
+- **SCSS** with design tokens in `src/styles.scss`, light and dark themes.
+- **Vitest** through `ng test` for unit tests, with coverage thresholds.
+- A strict **Content-Security-Policy** (`scripts/csp.mjs`): same-origin scripts only, checked on
+  every build.
 
-```bash
-ng serve
-```
+## Getting started
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requirements: Node.js 24 (`.nvmrc`) and npm 11.
 
 ```bash
-ng generate --help
+npm ci
+npm start        # production build served locally at http://localhost:4200/ (both languages)
+npm run dev      # dev server with live reload, English only
 ```
 
-## Building
+`npm start` serves the build the way the hosting does: `/` redirects to `/es/` or `/en/` by the
+browser's language, the language switcher works, and every response carries the site's
+Content-Security-Policy.
 
-To build the project run:
+## Commands
 
-```bash
-ng build
+| Command                | What it does                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `npm run check`        | Formatting, ESLint, Stylelint, dependency and unused-code checks, translations |
+| `npm run test:ci`      | Unit tests with coverage thresholds                                            |
+| `npm run build`        | Production build in `dist/portfolio/browser/{en,es}/`, then the CSP check      |
+| `npm run extract-i18n` | Extract visible texts into `src/locale/messages.es.xlf` for translation        |
+| `npm run format`       | Fix formatting                                                                 |
+
+## Project structure
+
+```
+src/app/
+├── home/          # home page: hero, then the sections below
+├── experience/    # real cases, day to day and career
+├── education/     # studies, languages and technical background
+├── projects/      # project list (projects.data.ts), cards and detail pages
+├── contact/       # contact section, address and profile links
+├── technology/    # technology names and logos, shared by projects and education
+├── layout/        # header, section navigation, footer, theme toggle, external links
+└── i18n/          # locales, page metadata, language switcher
+openspec/specs/    # what the site must do, one spec per capability
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Adding a project
 
-## Running unit tests
+Projects are data, not code. Add an entry to `src/app/projects/projects.data.ts` with its texts in
+English and Spanish, its technologies, status and links (website, Google Play, App Store or public
+source code). The compiler rejects malformed links, and `projects.data.spec.ts` checks the rest
+(unique slug, `YYYY-MM` date, both languages, at least one link for a published project). The
+home page card and the detail pages in both languages are generated from it.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Translations
 
-```bash
-ng test
-```
+English is the source language. After changing a visible text, run `npm run extract-i18n` and
+translate the new units in `src/locale/messages.es.xlf`; the build fails while any text is missing
+a translation.
 
-## Running end-to-end tests
+## How changes are made
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Requirements live in `openspec/specs/`; each change goes through an OpenSpec proposal, its
+tasks and a pull request. Every push to `main` is checked, built and deployed by CI, which also
+verifies that the new version is live.
