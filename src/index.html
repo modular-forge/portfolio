@@ -8,7 +8,10 @@
     <meta name="color-scheme" content="light dark" />
     <!-- Blocking on purpose: applies the stored theme before the first paint. -->
     <script src="theme-init.js"></script>
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!-- Site icon: SVG for current browsers, ICO (16-48 px) for the rest, PNG for iOS home screens. -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
     <app-root></app-root>
