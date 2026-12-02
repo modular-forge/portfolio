@@ -1,13 +1,16 @@
 // Serves the production build (dist/portfolio/browser) on localhost the way the hosting does, so
 // both locales can be tried together: / redirects to /es/ or /en/ by Accept-Language, /en and /es
 // get their trailing slash, and inside a locale a missing page falls back to that locale's
-// index.csr.html (client-side rendering). Only for local checks; it binds to 127.0.0.1.
+// index.csr.html (client-side rendering). Every response carries the site's
+// Content-Security-Policy (scripts/csp.mjs), so pages are checked under it. Only for local checks;
+// it binds to 127.0.0.1.
 // Usage: node scripts/serve-dist.mjs (after npm run build). PORT overrides the default 4200.
 
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { CONTENT_SECURITY_POLICY } from './csp.mjs';
 
 const root = resolve('dist/portfolio/browser');
 const locales = ['en', 'es'];
@@ -29,13 +32,18 @@ const types = {
 
 const isFile = async (path) => (await stat(path).catch(() => null))?.isFile() ?? false;
 
+const SECURITY_HEADERS = { 'Content-Security-Policy': CONTENT_SECURITY_POLICY };
+
 function send(response, status, headers, body = '') {
-  response.writeHead(status, headers);
+  response.writeHead(status, { ...SECURITY_HEADERS, ...headers });
   response.end(body);
 }
 
 function sendFile(response, path) {
-  response.writeHead(200, { 'Content-Type': types[extname(path)] ?? 'application/octet-stream' });
+  response.writeHead(200, {
+    ...SECURITY_HEADERS,
+    'Content-Type': types[extname(path)] ?? 'application/octet-stream',
+  });
   createReadStream(path).pipe(response);
 }
 
