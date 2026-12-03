@@ -22,7 +22,11 @@
       <app-store-badges [links]="project.links" />
     </header>
 
-    <app-project-cover [cover]="project.cover" [name]="project.name" loading="eager" />
+    @if (project.gallery; as gallery) {
+      <app-project-gallery [gallery]="gallery" [name]="project.name" />
+    } @else {
+      <app-project-cover [cover]="project.cover" [name]="project.name" loading="eager" />
+    }
 
     <div class="body">
       <div class="facts">

@@ -164,6 +164,15 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2744186960484490025" datatype="html">
+        <source>Screenshots and video</source>
+        <target state="translated">Capturas y vídeo</target>
+        <note priority="1" from="description">Name of the row of thumbnails below a project&apos;s screenshot viewer</note>
+        <note priority="1" from="meaning">project gallery</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2792329694786259555" datatype="html">
         <source>Menu</source>
         <target state="translated">Menú</target>
@@ -324,6 +333,15 @@
         <note priority="1" from="meaning">home page title</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5551397253451597262" datatype="html">
+        <source>Video: <x id="NAME" equiv-text="this.name()"/></source>
+        <target state="translated">Vídeo: <x id="NAME" equiv-text="this.name()"/></target>
+        <note priority="1" from="description">Name of the thumbnail that shows a project&apos;s video in the gallery viewer; the project name follows</note>
+        <note priority="1" from="meaning">project gallery</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5700298478493457576" datatype="html">

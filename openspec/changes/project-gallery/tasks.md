@@ -22,7 +22,7 @@
 
 ## 3. Gallery component
 
-- [ ] 3.1 Write the spec first for a `ProjectGallery` component under `src/app/projects/`:
+- [x] 3.1 Write the spec first for a `ProjectGallery` component under `src/app/projects/`:
       - one strip button per item, video first, each named by its description (the video button by
         the "Video: {name}" text);
       - the strip named "Screenshots and video";
@@ -38,7 +38,7 @@
       - a gallery without a video starts on the first screenshot.
 
       Then implement it (design.md, "Component") and verify the spec passes
-- [ ] 3.2 Style the viewer and strip: fixed 16:10 frame with `object-fit: contain` on a fixed dark
+- [x] 3.2 Style the viewer and strip: fixed 16:10 frame with `object-fit: contain` on a fixed dark
       background, a play icon over the video thumbnail, a single strip row scrolling sideways with
       `scroll-snap-type: x proximity`, a visible current state and `:focus-visible`, and targets of
       at least 24×24 px. Look the patterns up first with the `modern-web-guidance` skill. Verify
@@ -46,16 +46,16 @@
 
 ## 4. Detail page
 
-- [ ] 4.1 Update `project-detail.spec.ts` first: anvil renders the gallery and no `app-project-cover`;
+- [x] 4.1 Update `project-detail.spec.ts` first: anvil renders the gallery and no `app-project-cover`;
       ci-web and Dianto render their cover and no gallery. Then render `<app-project-gallery>` in
       place of the cover when `project.gallery` exists. Verify the detail and home-card specs pass
       (cards unchanged)
-- [ ] 4.2 Run `npm run extract-i18n`, translate the new units in `src/locale/messages.es.xlf`
+- [x] 4.2 Run `npm run extract-i18n`, translate the new units in `src/locale/messages.es.xlf`
       ("Capturas y vídeo", "Vídeo: {name}") and verify `npm run i18n:check` passes
 
 ## 5. Verification
 
-- [ ] 5.1 Browser check with `npm start` on `/en/projects/anvil` and `/es/projects/anvil` at 390,
+- [x] 5.1 Browser check with `npm start` on `/en/projects/anvil` and `/es/projects/anvil` at 390,
       768 and 1280 px, light and dark:
       - the video is the initial view and opens YouTube in a new tab;
       - clicking and keyboard (Tab, Enter, Space) change the viewer;
@@ -64,9 +64,9 @@
       - on a phone the viewer requests the `-960` file and the strip only `-320` files;
       - no CSP errors in the console;
       - ci-web and the home cards look as before
-- [ ] 5.2 Check the prerendered `dist/portfolio/browser/es/projects/anvil/index.html`: it contains
+- [x] 5.2 Check the prerendered `dist/portfolio/browser/es/projects/anvil/index.html`: it contains
       the video link, ten thumbnails and their Spanish descriptions
-- [ ] 5.3 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 5.3 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 

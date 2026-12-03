@@ -56,6 +56,20 @@ describe('ProjectDetail', () => {
     expect(paragraphs).toEqual(dianto.description.map(({ es }) => es));
   });
 
+  it('shows the gallery in place of the cover when the project has one', async () => {
+    const page = await render(anvil);
+
+    expect(page.querySelector('app-project-gallery')).not.toBeNull();
+    expect(page.querySelector('app-project-cover')).toBeNull();
+  });
+
+  it.each([ciWeb, dianto])('keeps the cover of $slug, which has no gallery', async (project) => {
+    const page = await render(project);
+
+    expect(page.querySelector('app-project-cover')).not.toBeNull();
+    expect(page.querySelector('app-project-gallery')).toBeNull();
+  });
+
   it('lists the technologies and the public links', async () => {
     const page = await render(anvil);
 

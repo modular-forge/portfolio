@@ -56,7 +56,7 @@ interface ProjectVideo {
 }
 
 /** Screenshots (at most nine, dark theme) and an optional video, shown on the detail page. */
-interface ProjectMedia {
+export interface ProjectMedia {
   readonly video?: ProjectVideo;
   readonly screenshots: readonly GalleryImage[];
 }
