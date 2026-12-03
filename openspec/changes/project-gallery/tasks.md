@@ -17,7 +17,7 @@
       `projects.data.ts` with the descriptions from the handoff manifest verbatim and the video
       `https://youtu.be/FhcKbI_Xdoo`. Verify the data spec passes and that a malformed video URL
       fails `tsc`
-- [ ] 2.2 Update the "Project structure"/"Projects section" notes in `CLAUDE.md` for the new
+- [x] 2.2 Update the "Project structure"/"Projects section" notes in `CLAUDE.md` for the new
       `gallery` field and the image-width convention; verify `npm run format:check` passes
 
 ## 3. Gallery component
