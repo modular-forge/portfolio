@@ -1,12 +1,25 @@
-import { Localized, Project } from './project';
+/// <reference types="node" />
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { GALLERY_WIDTHS, resized } from './gallery';
+import { GalleryImage, Localized, Project } from './project';
 import { PROJECTS } from './projects.data';
+
+/** Most screenshots a project's gallery may have. */
+const MAX_SCREENSHOTS = 9;
 
 /** Projects whose source code is private: they must never link to it. */
 const PRIVATE_REPOSITORIES = ['dianto', 'cash-flow'];
 
 function texts(project: Project): Localized[] {
   const cover = 'alt' in project.cover ? [project.cover.alt] : [];
-  return [project.summary, ...project.description, ...cover];
+  const gallery = galleryImages(project).map(({ alt }) => alt);
+  return [project.summary, ...project.description, ...cover, ...gallery];
+}
+
+function galleryImages({ gallery }: Project): GalleryImage[] {
+  if (!gallery) return [];
+  return [...(gallery.video ? [gallery.video.thumbnail] : []), ...gallery.screenshots];
 }
 
 describe('PROJECTS', () => {
@@ -53,5 +66,28 @@ describe('PROJECTS', () => {
     for (const project of PROJECTS.filter(({ slug }) => PRIVATE_REPOSITORIES.includes(slug))) {
       expect(project.links.code).toBeUndefined();
     }
+  });
+
+  it('gives a gallery at most nine screenshots', () => {
+    for (const { slug, gallery } of PROJECTS) {
+      if (gallery) expect(gallery.screenshots.length, slug).toBeLessThanOrEqual(MAX_SCREENSHOTS);
+    }
+  });
+
+  it('keeps every gallery image in public/ in its full and smaller widths', () => {
+    for (const project of PROJECTS) {
+      for (const { image } of galleryImages(project)) {
+        for (const file of [image, ...GALLERY_WIDTHS.map((width) => resized(image, width))]) {
+          expect(existsSync(resolve(process.cwd(), 'public', file)), file).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('gives anvil a gallery with its video and nine screenshots', () => {
+    const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
+
+    expect(anvil?.gallery?.video?.url).toBe('https://youtu.be/FhcKbI_Xdoo');
+    expect(anvil?.gallery?.screenshots).toHaveLength(MAX_SCREENSHOTS);
   });
 });

@@ -35,6 +35,32 @@ export type ProjectCover =
       readonly height: number;
     };
 
+/**
+ * An image of a project's gallery. `image` is the full-width file under `public/projects/`; the
+ * smaller widths sit beside it with the width as a suffix (`01-home-960.webp`, `01-home-320.webp`,
+ * see `gallery.ts`).
+ */
+export interface GalleryImage {
+  readonly image: `projects/${string}.webp`;
+  readonly alt: Localized;
+  /** Intrinsic size of the full-width file in pixels, to reserve the space before it loads. */
+  readonly width: number;
+  readonly height: number;
+}
+
+/** A video on YouTube: shown as its thumbnail with a play icon, linking to the video. */
+interface ProjectVideo {
+  readonly url: `https://youtu.be/${string}`;
+  /** Its `alt` is the description of the link: it names the video, its length and YouTube. */
+  readonly thumbnail: GalleryImage;
+}
+
+/** Screenshots (at most nine, dark theme) and an optional video, shown on the detail page. */
+interface ProjectMedia {
+  readonly video?: ProjectVideo;
+  readonly screenshots: readonly GalleryImage[];
+}
+
 /** One entry of the projects list (`projects.data.ts`). */
 export interface Project {
   /** URL segment of the detail page: lowercase letters, digits and hyphens. */
@@ -51,5 +77,8 @@ export interface Project {
   /** Start or release month, `YYYY-MM`. */
   readonly date: string;
   readonly links: ProjectLinks;
+  /** Cover of the card, and of the detail page when the project has no gallery. */
   readonly cover: ProjectCover;
+  /** Replaces the cover on the detail page. */
+  readonly gallery?: ProjectMedia;
 }

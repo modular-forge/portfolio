@@ -2,7 +2,7 @@ import { Project } from './project';
 
 /**
  * The projects shown on the site, in display order. Adding or editing a project changes only this
- * file (and an image under `public/projects/` if it has a screenshot). Rules checked by
+ * file (and images under `public/projects/` if it has a screenshot or a gallery). Rules checked by
  * `projects.data.spec.ts`; texts describe only public facts.
  */
 export const PROJECTS: readonly Project[] = [
@@ -37,6 +37,103 @@ export const PROJECTS: readonly Project[] = [
     date: '2026-11',
     links: { code: 'https://github.com/modular-forge/anvil-hq' },
     cover: { detail: 'anvil serve' },
+    gallery: {
+      video: {
+        url: 'https://youtu.be/FhcKbI_Xdoo',
+        thumbnail: {
+          image: 'projects/anvil/video.webp',
+          alt: {
+            en: 'Play the anvil demo video on YouTube (1:17)',
+            es: 'Ver el vídeo de demostración de anvil en YouTube (1:17)',
+          },
+          width: 1280,
+          height: 720,
+        },
+      },
+      screenshots: [
+        {
+          image: 'projects/anvil/01-home.webp',
+          alt: {
+            en: "anvil's Home view: the items in progress or blocked across every project, an inbox notice and one card per project with its counts by status.",
+            es: 'Vista de inicio de anvil: las tareas en curso o bloqueadas de todos los proyectos, un aviso de la bandeja de entrada y una tarjeta por proyecto con sus recuentos por estado.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/02-board.webp',
+          alt: {
+            en: 'Kanban board of an example project in anvil, with Backlog, Todo, Doing, Blocked, Done and Released columns and filters by kind, label and priority.',
+            es: 'Tablero kanban de un proyecto de ejemplo en anvil, con columnas Backlog, Todo, Doing, Blocked, Done y Released y filtros por tipo, etiqueta y prioridad.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/03-panel.webp',
+          alt: {
+            en: "The board with a feature's detail panel open: status, priority, the Markdown file it lives in, its child tasks and its history from git.",
+            es: 'El tablero con el panel de detalle de una funcionalidad abierto: estado, prioridad, el archivo Markdown donde vive, sus tareas hijas y su historial de git.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/04-item.webp',
+          alt: {
+            en: 'An anvil task page with a checklist of steps, one of three checked, and a notice that it cannot be closed while steps remain unchecked.',
+            es: 'Página de una tarea en anvil con una lista de pasos, uno de tres marcado, y un aviso de que no se puede cerrar mientras queden pasos sin marcar.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/05-journal.webp',
+          alt: {
+            en: "A project's journal in anvil: a box to write today's note and earlier dated notes that link to the items they mention.",
+            es: 'El diario de un proyecto en anvil: un cuadro para escribir la nota de hoy y notas anteriores con fecha que enlazan a las tareas que mencionan.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/06-inbox.webp',
+          alt: {
+            en: "anvil's Inbox: ideas and problems that do not belong to a project yet, filtered into problems and ideas.",
+            es: 'Bandeja de entrada de anvil: ideas y problemas que aún no pertenecen a ningún proyecto, filtrados en problemas e ideas.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/07-general.webp',
+          alt: {
+            en: "anvil's General view: decisions that apply to every project, one in force and an older one marked as superseded by it.",
+            es: 'Vista General de anvil: decisiones que se aplican a todos los proyectos, una vigente y otra anterior marcada como sustituida por ella.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/08-release.webp',
+          alt: {
+            en: 'Publishing a release in anvil: the first of three steps, choosing the version, with patch, minor and major suggestions based on the last release.',
+            es: 'Publicar una versión en anvil: el primero de tres pasos, elegir el número de versión, con sugerencias de parche, menor y mayor a partir de la última versión.',
+          },
+          width: 1920,
+          height: 1200,
+        },
+        {
+          image: 'projects/anvil/09-palette.webp',
+          alt: {
+            en: 'anvil\'s search palette, opened with Ctrl K over a project board, listing the items that match the word "split".',
+            es: 'La paleta de búsqueda de anvil, abierta con Ctrl K sobre el tablero de un proyecto, con las tareas que coinciden con la palabra «split».',
+          },
+          width: 1920,
+          height: 1200,
+        },
+      ],
+    },
   },
   {
     slug: 'ci-web',
