@@ -84,6 +84,20 @@ describe('PROJECTS', () => {
     }
   });
 
+  it('keeps every cover image in public/', () => {
+    for (const { cover } of PROJECTS) {
+      if ('image' in cover) {
+        expect(existsSync(resolve(process.cwd(), 'public', cover.image)), cover.image).toBe(true);
+      }
+    }
+  });
+
+  it('shows anvil with a screenshot cover on its card', () => {
+    const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
+
+    expect(anvil?.cover).toMatchObject({ image: 'projects/anvil/03-panel-960.webp' });
+  });
+
   it('gives anvil a gallery with its video and nine screenshots', () => {
     const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
 

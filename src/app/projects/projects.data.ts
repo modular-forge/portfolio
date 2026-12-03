@@ -36,7 +36,15 @@ export const PROJECTS: readonly Project[] = [
     kind: 'developer-tool',
     date: '2026-11',
     links: { code: 'https://github.com/modular-forge/anvil-hq' },
-    cover: { detail: 'anvil serve' },
+    cover: {
+      image: 'projects/anvil/03-panel-960.webp',
+      alt: {
+        en: "The board with a feature's detail panel open: status, priority, the Markdown file it lives in, its child tasks and its history from git.",
+        es: 'El tablero con el panel de detalle de una funcionalidad abierto: estado, prioridad, el archivo Markdown donde vive, sus tareas hijas y su historial de git.',
+      },
+      width: 960,
+      height: 600,
+    },
     gallery: {
       video: {
         url: 'https://youtu.be/FhcKbI_Xdoo',

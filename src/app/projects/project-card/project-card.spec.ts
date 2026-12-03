@@ -53,6 +53,20 @@ describe('ProjectCard', () => {
     expect(text(link)).toBe('View project anvil');
   });
 
+  it('makes the cover lead to the detail page without a second link for keyboard or screen reader', async () => {
+    const card = await render(dianto);
+    const cover = card.querySelector('app-project-cover')!;
+    const link = cover.closest('a')!;
+
+    expect(link.getAttribute('href')).toBe('/projects/dianto');
+    expect(link.getAttribute('tabindex')).toBe('-1');
+    expect(link.getAttribute('aria-hidden')).toBe('true');
+    const exposed = Array.from(card.querySelectorAll('a[href="/projects/dianto"]')).filter(
+      (a) => !a.closest('[aria-hidden="true"]'),
+    );
+    expect(exposed.map((a) => text(a))).toEqual(['View project Dianto']);
+  });
+
   it('links to the public source code and says it is on GitHub', async () => {
     const card = await render(anvil);
     const link = card.querySelector<HTMLAnchorElement>('a.code')!;
