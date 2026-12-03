@@ -8,6 +8,11 @@
   gap: var(--space-2);
 }
 
+// Holds the viewer and the arrows laid over its edges.
+.stage {
+  position: relative;
+}
+
 // Same 16:10 frame whatever the item, so switching never moves the content below.
 .viewer {
   aspect-ratio: 16 / 10;
@@ -78,6 +83,71 @@
 
 .video:focus-visible {
   outline-offset: -6px;
+}
+
+// Circles in the page colour with an ink border, so they stand out over the dark frame and the
+// player in both themes; well above the 24px minimum target.
+.arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
+  padding: 0;
+  border: var(--hairline) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  translate: 0 -50%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 150ms ease-out;
+  }
+
+  // Only where hover is real: on touch screens the enlarged state would stick after a tap.
+  @media (hover: hover) {
+    &:hover {
+      scale: 1.08;
+    }
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+
+  // The global outline is drawn in ink, which disappears over the dark frame in the light theme:
+  // a gap in the page colour sets it off, as with the strip's current ring.
+  &:focus-visible {
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+
+  // Drawn like the projects carousel's arrows.
+  svg {
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+}
+
+.previous {
+  inset-inline-start: var(--space-2);
+}
+
+.next {
+  inset-inline-end: var(--space-2);
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
 }
 
 // One row: the thumbnails share its width and it scrolls sideways only when they do not fit at

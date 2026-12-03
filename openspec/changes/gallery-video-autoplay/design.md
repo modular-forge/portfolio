@@ -118,7 +118,8 @@ stops.
   host). Host listeners are set in `host: {}`, which needs no inline handler and is safe under the
   policy.
 - **Visitor interaction.** Picking a thumbnail, using an arrow or playing the video sets
-  `'stopped'`. The automatic change uses an internal `advance()` that does not stop the rotation.
+  `'stopped'` and clears the timer. In the code these are `choose()`, `step()` and `play()`; the
+  automatic change uses an internal `tick()` (through `move()`), which does not stop the rotation.
 - **No pause button.** The owner decided against it. Choosing any item or arrow stops the rotation
   for good, and hover or focus pause it. That is the mechanism WCAG 2.2.2 asks for, and the
   gallery stays free of an extra control.
@@ -163,6 +164,10 @@ already exists. The `ProjectCover` component is unchanged.
   allows only that origin. The rule's exception is narrow (decision 1).
 - [The automatic change distracts readers] → It pauses on hover and focus, stops on any choice and
   never runs with reduced motion.
+- [Without a pause button, touch and screen-magnifier users can stop the rotation only by choosing
+  an item] → On touch, the hover hold lasts only while the finger is down. Choosing a thumbnail or
+  an arrow stops it for good, and the visitor sees the item they chose. The owner accepted this
+  instead of an extra control.
 - [Arrows over the player cover part of YouTube's own controls] → They sit at mid-height on the
   edges, while YouTube's controls are along the bottom and top. This is checked in the browser
   task.

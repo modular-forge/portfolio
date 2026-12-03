@@ -65,6 +65,18 @@ const play = (host: HTMLElement): HTMLButtonElement | null =>
   viewer(host).querySelector<HTMLButtonElement>('button.play-video');
 const watch = (host: HTMLElement): HTMLAnchorElement | null =>
   host.querySelector<HTMLAnchorElement>('a.watch');
+const arrow = (host: HTMLElement, which: 'previous' | 'next'): HTMLButtonElement =>
+  host.querySelector<HTMLButtonElement>(`button.arrow.${which}`)!;
+const currentIndex = (host: HTMLElement): number =>
+  thumbs(host).findIndex((button) => button.getAttribute('aria-current') === 'true');
+
+/** Answers `prefers-reduced-motion: reduce` with `reduce`; every other query is false. */
+function reducedMotion(reduce: boolean): void {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn((query: string) => ({ matches: reduce && query.includes('reduce') })),
+  );
+}
 
 describe('ProjectGallery', () => {
   it('lists the video first, then the screenshots, in a strip named for what it holds', async () => {
@@ -257,5 +269,172 @@ describe('ProjectGallery', () => {
     expect(thumbs(host)[0].getAttribute('aria-current')).toBe('true');
     expect(viewer(host).querySelector('a')).toBeNull();
     expect(viewer(host).querySelector('img')?.getAttribute('alt')).toBe('The home view');
+  });
+
+  describe('arrows', () => {
+    it('are buttons named for where they go', async () => {
+      const { host } = await render(WITH_VIDEO);
+
+      expect(arrow(host, 'previous').getAttribute('type')).toBe('button');
+      expect(arrow(host, 'previous').textContent.trim()).toBe('Previous item');
+      expect(arrow(host, 'next').textContent.trim()).toBe('Next item');
+      for (const which of ['previous', 'next'] as const) {
+        expect(arrow(host, which).querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+      }
+    });
+
+    it('show the next item and mark it as current', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      arrow(host, 'next').click();
+      await fixture.whenStable();
+
+      expect(currentIndex(host)).toBe(1);
+      expect(viewer(host).querySelector('img')?.getAttribute('alt')).toBe('The home view');
+    });
+
+    it('loop from the last item to the first and from the first to the last', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      arrow(host, 'previous').click();
+      await fixture.whenStable();
+      expect(currentIndex(host)).toBe(3);
+
+      arrow(host, 'next').click();
+      await fixture.whenStable();
+      expect(currentIndex(host)).toBe(0);
+      expect(play(host)).not.toBeNull();
+    });
+  });
+
+  describe('automatic change', () => {
+    beforeEach(() => {
+      // Only the gallery's interval is fake: Angular schedules its renders on real timers.
+      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+      reducedMotion(false);
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
+
+    async function wait(fixture: ComponentFixture<ProjectGallery>, ms: number): Promise<void> {
+      await vi.advanceTimersByTimeAsync(ms);
+      await fixture.whenStable();
+    }
+
+    it('shows the next item every 4 seconds, looping', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      await wait(fixture, 3999);
+      expect(currentIndex(host)).toBe(0);
+      await wait(fixture, 1);
+      expect(currentIndex(host)).toBe(1);
+      await wait(fixture, 4000 * 3);
+      expect(currentIndex(host)).toBe(0);
+    });
+
+    it('waits while the pointer is over the gallery', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      host.dispatchEvent(new Event('pointerenter'));
+      await wait(fixture, 8000);
+      expect(currentIndex(host)).toBe(0);
+
+      host.dispatchEvent(new Event('pointerleave'));
+      await wait(fixture, 4000);
+      expect(currentIndex(host)).toBe(1);
+    });
+
+    it('waits while keyboard focus is inside the gallery', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      thumbs(host)[1].dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      await wait(fixture, 8000);
+      expect(currentIndex(host)).toBe(0);
+
+      thumbs(host)[1].dispatchEvent(
+        new FocusEvent('focusout', { bubbles: true, relatedTarget: thumbs(host)[2] }),
+      );
+      await wait(fixture, 8000);
+      expect(currentIndex(host)).toBe(0);
+
+      thumbs(host)[2].dispatchEvent(
+        new FocusEvent('focusout', { bubbles: true, relatedTarget: null }),
+      );
+      await wait(fixture, 4000);
+      expect(currentIndex(host)).toBe(1);
+    });
+
+    it('stops for good when the visitor picks a thumbnail', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      thumbs(host)[2].click();
+      await wait(fixture, 12000);
+
+      expect(currentIndex(host)).toBe(2);
+    });
+
+    it('stops for good when the visitor uses an arrow', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      arrow(host, 'next').click();
+      await wait(fixture, 12000);
+
+      expect(currentIndex(host)).toBe(1);
+    });
+
+    it('stops for good when the visitor plays the video', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      play(host)!.click();
+      await wait(fixture, 12000);
+
+      expect(currentIndex(host)).toBe(0);
+      expect(host.querySelector('iframe')).not.toBeNull();
+    });
+
+    it('has no pause button: the only buttons are the play control, the arrows and the strip', async () => {
+      const { host } = await render(WITH_VIDEO);
+
+      expect(host.querySelectorAll('button')).toHaveLength(1 + 2 + thumbs(host).length);
+    });
+
+    it('never starts when the visitor asks for reduced motion', async () => {
+      reducedMotion(true);
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      await wait(fixture, 12000);
+
+      expect(currentIndex(host)).toBe(0);
+    });
+
+    it('clears its timer when the gallery goes away', async () => {
+      const { fixture } = await render(WITH_VIDEO);
+      expect(vi.getTimerCount()).toBeGreaterThan(0);
+
+      fixture.destroy();
+
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('stops its timer once the visitor picks an item', async () => {
+      const { fixture, host } = await render(WITH_VIDEO);
+
+      thumbs(host)[1].click();
+      await fixture.whenStable();
+
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('never starts with a single item', async () => {
+      const { fixture, host } = await render({ screenshots: SCREENSHOTS.slice(0, 1) });
+
+      await wait(fixture, 12000);
+
+      expect(vi.getTimerCount()).toBe(0);
+      expect(currentIndex(host)).toBe(0);
+    });
   });
 });

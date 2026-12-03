@@ -167,6 +167,7 @@ separate pause button. Automatic changes SHALL NOT be announced.
 ### Requirement: No automatic change with reduced motion
 
 When the visitor's system asks for reduced motion, the gallery SHALL NOT change item on its own.
+
 #### Scenario: Reduced motion
 
 - **WHEN** a visitor whose system asks for reduced motion opens the anvil page and waits 10 seconds

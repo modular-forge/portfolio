@@ -41,13 +41,13 @@
 
       Then implement design.md §1–§2 and add the narrow `bypassSecurityTrustResourceUrl` exception
       to `.claude/rules/angular.md`. Verify the spec passes
-- [ ] 4.2 Write specs first for the arrows:
+- [x] 4.2 Write specs first for the arrows:
       - "Previous item" and "Next item" buttons;
       - next and previous change the viewer and `aria-current`;
       - the ends loop both ways.
 
       Then implement design.md §3. Verify the spec passes
-- [ ] 4.3 Write specs first with `vi.useFakeTimers()` and a stubbed `matchMedia` for the automatic
+- [x] 4.3 Write specs first with `vi.useFakeTimers()` and a stubbed `matchMedia` for the automatic
       change:
       - after 4 s the next item is current;
       - nothing changes while held by `pointerenter` or `focusin`, and it resumes after
@@ -58,16 +58,16 @@
       - the timer is cleared on destroy.
 
       Then implement design.md §4. Verify the spec passes
-- [ ] 4.4 Style the arrows (2.75rem circles on `--color-bg` with an `--color-ink` border, at the
+- [x] 4.4 Style the arrows (2.75rem circles on `--color-bg` with an `--color-ink` border, at the
       viewer's mid-height edges, SVG like the carousel's), the control row (the "Watch on YouTube"
       link) and the iframe filling the 16:10 frame. Look the patterns up with the
       `modern-web-guidance` skill first. Verify `npm run lint:styles` passes
-- [ ] 4.5 Run `npm run extract-i18n` and translate the new units in `src/locale/messages.es.xlf`:
+- [x] 4.5 Run `npm run extract-i18n` and translate the new units in `src/locale/messages.es.xlf`:
       "Anterior" / "Siguiente" (or longer names), "Ver en YouTube" and the player title. Verify `npm run i18n:check` passes
 
 ## 5. Verification
 
-- [ ] 5.1 Browser check with `npm start` (new policy) on `/en/projects/anvil` and
+- [x] 5.1 Browser check with `npm start` (new policy) on `/en/projects/anvil` and
       `/es/projects/anvil` at 390, 768 and 1280 px, light and dark:
       - no request to YouTube before play, and the player loads and plays after it, with no CSP
         violation;
@@ -77,9 +77,9 @@
       - with reduced-motion emulation nothing moves;
       - the anvil home card shows the panel cover and clicking it opens the detail page;
       - ci-web and Dianto cards still work.
-- [ ] 5.2 Check the prerendered `dist/portfolio/browser/es/projects/anvil/index.html`: video
+- [x] 5.2 Check the prerendered `dist/portfolio/browser/es/projects/anvil/index.html`: video
       thumbnail, "Ver en YouTube" link, ten thumbnails and no iframe
-- [ ] 5.3 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
+- [x] 5.3 Run `npm run check`, `npm run test:ci` and `npm run build`; all three must pass
 
 ## Workflow follow-up
 
