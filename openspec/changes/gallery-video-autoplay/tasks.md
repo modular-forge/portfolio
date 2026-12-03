@@ -9,7 +9,7 @@
 
 ## 2. Data
 
-- [ ] 2.1 Change anvil's `cover` in `projects.data.ts` to the `-960` panel screenshot (960×600)
+- [x] 2.1 Change anvil's `cover` in `projects.data.ts` to the `-960` panel screenshot (960×600)
       with the 03-panel description. Change the video's description to "Play the anvil demo video
       (1:17)" / "Reproducir el vídeo de demostración de anvil (1:17)". Update
       `projects.data.spec.ts` first, so the check that every cover image exists under `public/`
@@ -28,10 +28,10 @@
 
 ## 4. Gallery: player, arrows, automatic change
 
-- [ ] 4.1 Write specs first in `project-gallery.spec.ts` for the in-page player:
+- [x] 4.1 Write specs first in `project-gallery.spec.ts` for the in-page player:
       - the video item is a `button` named by the new description;
       - activating it inserts one iframe with the `youtube-nocookie.com/embed/<id>?autoplay=1&rel=0`
-        src, `title`, `allow`, `allowfullscreen` and
+        src, `title`, `allow` (with fullscreen) and
         `referrerpolicy="strict-origin-when-cross-origin"`;
       - focus moves to the iframe;
       - picking a screenshot removes the iframe;

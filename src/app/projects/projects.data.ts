@@ -51,8 +51,8 @@ export const PROJECTS: readonly Project[] = [
         thumbnail: {
           image: 'projects/anvil/video.webp',
           alt: {
-            en: 'Play the anvil demo video on YouTube (1:17)',
-            es: 'Ver el vídeo de demostración de anvil en YouTube (1:17)',
+            en: 'Play the anvil demo video (1:17)',
+            es: 'Reproducir el vídeo de demostración de anvil (1:17)',
           },
           width: 1280,
           height: 720,

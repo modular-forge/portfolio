@@ -48,7 +48,8 @@ The play control is a `<button>` in the viewer. On activation the component does
    attributes:
    - `[src]`;
    - `title` (an i18n text, "Video player: {name}");
-   - `allow="autoplay; encrypted-media; picture-in-picture; fullscreen"` and `allowfullscreen`;
+   - `allow="autoplay; encrypted-media; picture-in-picture; fullscreen"` (it grants fullscreen, so
+     the legacy `allowfullscreen` is left out: browsers warn that `allow` takes precedence);
    - `referrerpolicy="strict-origin-when-cross-origin"`, because YouTube embeds refuse to play
      without the embedding origin as referrer, whatever `Referrer-Policy` the hosting sends.
 5. Focus moves to the iframe after it renders, so keyboard users land in the player. The play

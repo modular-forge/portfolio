@@ -29,6 +29,22 @@
   block-size: 100%;
 }
 
+// The play button shows only the thumbnail and its icon: no button chrome.
+.play-video {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.viewer iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
 .play {
   position: absolute;
   inset-block-start: 50%;
