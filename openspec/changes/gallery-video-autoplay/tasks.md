@@ -2,7 +2,7 @@
 
 ## 1. Policy
 
-- [ ] 1.1 Add `frame-src https://www.youtube-nocookie.com` to `scripts/csp.mjs` after `connect-src`
+- [x] 1.1 Add `frame-src https://www.youtube-nocookie.com` to `scripts/csp.mjs` after `connect-src`
       and update the policy text in `CLAUDE.md` ("Hosting constraints") and `README.md` where they
       describe it. Verify `npm run build` passes `check-csp` and `npm start` sends the new header
       (`curl -sI http://localhost:4200/en/`)
@@ -17,7 +17,7 @@
 
 ## 3. Card cover link
 
-- [ ] 3.1 Update `project-card.spec.ts` first:
+- [x] 3.1 Update `project-card.spec.ts` first:
       - the cover is inside a link to `/projects/<slug>` with `tabindex="-1"` and
         `aria-hidden="true"`;
       - the card still has exactly one link to the detail page that is not hidden from assistive

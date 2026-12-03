@@ -286,9 +286,11 @@ scripts/
   `scripts/csp.mjs`: the hosting must send exactly that value, and `npm start` sends it so pages
   are checked under it locally. Pages must have no executable inline `<script>` and no inline event
   handlers, and load scripts, styles, fonts and images only from the site's origin (inline styles
-  are allowed). `npm run build` fails otherwise (`scripts/check-csp.mjs`, run as `postbuild`).
-  That is why incremental hydration and critical-CSS inlining are off. Ask before adding
-  third-party scripts, web fonts from other origins or trackers, or before changing the policy.
+  are allowed). The only other origin is a frame from `https://www.youtube-nocookie.com`: the
+  gallery's video player, created only when the visitor plays it. `npm run build` fails otherwise
+  (`scripts/check-csp.mjs`, run as `postbuild`). That is why incremental hydration and critical-CSS
+  inlining are off. Ask before adding third-party scripts, web fonts from other origins or
+  trackers, or before changing the policy.
 - CI writes `version.json` into the build output to check each deployment: never create
   `public/version.json`.
 - The installed Vite has advisories that affect only the dev server (fixed when Angular ships
