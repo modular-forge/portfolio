@@ -1,0 +1,57 @@
+@let item = current();
+<div class="viewer">
+  @if (item.url; as url) {
+    <a class="video" appExternalLink [href]="url">
+      <img
+        [src]="item.src"
+        [srcset]="item.srcset"
+        sizes="(min-width: 75rem) 69rem, 100vw"
+        fetchpriority="high"
+        [alt]="item.alt"
+        [width]="item.width"
+        [height]="item.height"
+      />
+      <span class="play">
+        <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.5v13l10.5-6.5z" />
+        </svg>
+      </span>
+    </a>
+  } @else {
+    <img
+      [src]="item.src"
+      [srcset]="item.srcset"
+      sizes="(min-width: 75rem) 69rem, 100vw"
+      fetchpriority="high"
+      [alt]="item.alt"
+      [width]="item.width"
+      [height]="item.height"
+    />
+  }
+</div>
+
+<ul
+  class="strip"
+  aria-label="Screenshots and video"
+  i18n-aria-label="
+    project gallery|Name of the row of thumbnails below a project's screenshot viewer
+  "
+>
+  @for (thumb of items(); track thumb.src; let index = $index) {
+    <li>
+      <button
+        type="button"
+        [attr.aria-current]="index === selected() ? 'true' : null"
+        (click)="selected.set(index)"
+      >
+        <img
+          [src]="thumb.thumb"
+          [alt]="thumb.label"
+          width="320"
+          [height]="thumb.thumbHeight"
+          loading="lazy"
+        />
+      </button>
+    </li>
+  }
+</ul>

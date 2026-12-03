@@ -231,7 +231,7 @@ scripts/
 
 - Content lives in the repository, not in a database or CMS: `src/app/projects/projects.data.ts`,
   a typed list of `Project` (`project.ts`) in display order. Adding a product must be a PR that
-  only changes data (and an image). Texts describe only public facts: nothing about the hosting or
+  only changes data (and images). Texts describe only public facts: nothing about the hosting or
   the home server.
 - Fields: `slug`, `name`, `summary`, `description` (paragraphs), `technologies` (ids with a name
   and, when Simple Icons has one, a logo in `src/app/technology/technology.ts`), `status`
@@ -243,6 +243,14 @@ scripts/
   product gets a web version of the app at another address, add `webApp`.
 - `cover` is `{ detail }` (a typographic cover: the name plus a short detail such as a command) or
   `{ image, alt, width, height }` for a screenshot under `public/projects/`.
+- Optional `gallery` (detail page only, in place of the cover): up to nine `screenshots` and an
+  optional `video`. Each screenshot and the video's `thumbnail` are
+  `{ image, alt, width, height }` with a `.webp` image. The video's `url` is a YouTube link
+  (`https://youtu.be/…`): it is linked, never embedded. By convention the images live in
+  `public/projects/<slug>/` and the screenshots are the dark-theme captures. Every gallery image,
+  the video thumbnail too, has three committed WebP widths: the full file plus `-960` and `-320`
+  beside it (`01-home.webp`, `01-home-960.webp`, `01-home-320.webp`, see `gallery.ts`), resized
+  once by hand (no build step). The data names only the full file.
 - Visible text fields (`summary`, `description`, `alt`) are `{ en, es }` (`.claude/rules/i18n.md`),
   read with `injectLocalized()`; status and kind labels are `$localize` texts in
   `project-labels.ts`.
@@ -253,7 +261,8 @@ scripts/
   project, title and description, and an unknown slug shows a client-side "not found" with
   `noindex`.
 - `projects.data.spec.ts` checks: unique and valid slugs, `date` as `YYYY-MM`, both languages in
-  every text, and at least one of `web`, `android`, `ios` or `code` in every `published` project.
+  every text, at least one of `web`, `android`, `ios` or `code` in every `published` project, at
+  most nine screenshots per gallery and every gallery image present in its three widths.
 - Technology logos: Simple Icons path data at a pinned version (CC0), drawn in the text colour; a
   new technology adds its entry to `technology.ts` with the same version, or only its name when
   the icon set has no logo. Projects and the education section share the list and the badge.

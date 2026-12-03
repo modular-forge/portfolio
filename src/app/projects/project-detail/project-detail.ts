@@ -5,6 +5,7 @@ import { injectLocalized } from '../localized';
 import { Project } from '../project';
 import { kindLabel, statusLabel } from '../project-labels';
 import { ProjectCover } from '../project-cover/project-cover';
+import { ProjectGallery } from '../project-gallery/project-gallery';
 import { PROJECTS } from '../projects.data';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
@@ -16,7 +17,7 @@ import { ExternalLink } from '../../layout/external-link/external-link';
  */
 @Component({
   selector: 'app-project-detail',
-  imports: [ExternalLink, RouterLink, ProjectCover, StoreBadges, TechnologyBadge],
+  imports: [ExternalLink, RouterLink, ProjectCover, ProjectGallery, StoreBadges, TechnologyBadge],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })

@@ -1,0 +1,121 @@
+// Viewer with the current item, strip of thumbnails below. The screenshots are always the dark
+// captures, so the frame is dark in both themes.
+:host {
+  --gallery-frame: var(--color-indigo);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+// Same 16:10 frame whatever the item, so switching never moves the content below.
+.viewer {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: var(--hairline) solid var(--color-ink);
+  background: var(--gallery-frame);
+}
+
+.viewer img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.video {
+  position: relative;
+  display: block;
+  block-size: 100%;
+}
+
+.play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-8);
+  block-size: var(--space-8);
+  border: 2px solid var(--color-indigo);
+  border-radius: 50%;
+  background: var(--color-peach);
+  color: var(--color-indigo);
+  translate: -50% -50%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 150ms ease-out;
+  }
+
+  svg {
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin-inline-start: 0.2rem; // optical centre of the triangle
+    fill: currentcolor;
+  }
+}
+
+.video:hover .play,
+.video:focus-visible .play {
+  scale: 1.08;
+}
+
+.video:focus-visible {
+  outline-offset: -6px;
+}
+
+// One row: the thumbnails share its width and it scrolls sideways only when they do not fit at
+// their smallest. The padding leaves room for the current ring and the focus outline.
+.strip {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-3)); // thumbnails line up with the viewer's edges
+  padding: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  list-style: none;
+}
+
+.strip li {
+  flex: 1 0 5.5rem;
+  max-inline-size: 9rem;
+  scroll-snap-align: start;
+}
+
+.strip button {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: var(--hairline) solid var(--color-rule);
+  background: var(--gallery-frame);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:hover {
+    border-color: var(--color-ink);
+  }
+
+  // Not by colour alone: the current thumbnail gets a ring, set off from the dark image by a gap
+  // in the page colour so it shows in both themes.
+  &[aria-current='true'] {
+    border-color: var(--color-ink);
+    box-shadow:
+      0 0 0 2px var(--color-bg),
+      0 0 0 5px var(--color-ink);
+  }
+
+  // Outside the current ring, so focus and the current item never look the same. Offset plus the
+  // global 3px outline must stay within the strip's padding, or overflow-x clips the outline.
+  &:focus-visible {
+    outline-offset: 7px;
+  }
+}
+
+.strip img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

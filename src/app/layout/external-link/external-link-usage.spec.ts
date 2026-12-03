@@ -51,10 +51,11 @@ describe('external links across the site', () => {
     expectOtherLinksStay(links);
   });
 
-  it('open a new tab on a project page with a website, code and store links', async () => {
+  it('open a new tab on a project page with a website, code, store links and a video', async () => {
     const links = await render(ProjectDetail, { project: EVERY_LINK });
 
-    expect(links.filter((a) => a.getAttribute('href')?.startsWith('http'))).toHaveLength(4);
+    // The four links above and anvil's video in the gallery.
+    expect(links.filter((a) => a.getAttribute('href')?.startsWith('http'))).toHaveLength(5);
     expectExternalLinksOpenANewTab(links);
     expectOtherLinksStay(links);
   });
