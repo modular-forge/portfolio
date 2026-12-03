@@ -1,5 +1,13 @@
 <article class="card">
-  <app-project-cover [cover]="project().cover" [name]="project().name" />
+  <!-- A larger target for pointer and touch only; keyboard and screen readers use "View project". -->
+  <a
+    class="cover-link"
+    [routerLink]="['/projects', project().slug]"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <app-project-cover [cover]="project().cover" [name]="project().name" />
+  </a>
 
   <p class="status" [class.published]="project().status === 'published'">{{ status() }}</p>
   <h3>{{ project().name }}</h3>

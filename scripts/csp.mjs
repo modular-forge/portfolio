@@ -15,6 +15,8 @@ const DIRECTIVES = [
   ['img-src', "'self'"],
   ['font-src', "'self'"],
   ['connect-src', "'self'"],
+  // The in-page YouTube player (project gallery), loaded only when the visitor plays the video.
+  ['frame-src', 'https://www.youtube-nocookie.com'],
   // No <base> pointing elsewhere, no forms (contact is a mailto: link), no framing by other
   // sites and no plugins.
   ['base-uri', "'self'"],

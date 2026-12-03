@@ -106,6 +106,14 @@
           <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2245900547016356524" datatype="html">
+        <source>Watch on YouTube</source>
+        <note priority="1" from="description">Link below the gallery viewer that opens the project&apos;s video on YouTube</note>
+        <note priority="1" from="meaning">project gallery</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2410004263777766143" datatype="html">
         <source> Education </source>
         <note priority="1" from="description">Heading of the home page section about studies and skills</note>
@@ -149,6 +157,14 @@
       <trans-unit id="2744186960484490025" datatype="html">
         <source>Screenshots and video</source>
         <note priority="1" from="description">Name of the row of thumbnails below a project&apos;s screenshot viewer</note>
+        <note priority="1" from="meaning">project gallery</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2748591210116424662" datatype="html">
+        <source>Previous item</source>
+        <note priority="1" from="description">Button on the viewer&apos;s left edge that shows the previous item</note>
         <note priority="1" from="meaning">project gallery</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.html</context>
@@ -386,6 +402,14 @@
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6666508441219141507" datatype="html">
+        <source>Video player: <x id="NAME" equiv-text="this.name()"/></source>
+        <note priority="1" from="description">Accessible name of the embedded YouTube player of a project&apos;s video; the project name follows</note>
+        <note priority="1" from="meaning">project gallery</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6782179569610319291" datatype="html">
         <source> Orihuela, Spain · remote or hybrid </source>
         <note priority="1" from="description">Location and work mode above the home page heading</note>
@@ -448,6 +472,14 @@
         <note priority="1" from="meaning">project status</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7466645397824753657" datatype="html">
+        <source>Next item</source>
+        <note priority="1" from="description">Button on the viewer&apos;s right edge that shows the next item</note>
+        <note priority="1" from="meaning">project gallery</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7622763599576349691" datatype="html">

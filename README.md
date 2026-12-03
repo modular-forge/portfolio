@@ -11,8 +11,8 @@ Published at **https://modular-forge.dev**, in English (`/en/`) and Spanish (`/e
   Angular's built-in i18n. There is no server code at runtime.
 - **SCSS** with design tokens in `src/styles.scss`, light and dark themes.
 - **Vitest** through `ng test` for unit tests, with coverage thresholds.
-- A strict **Content-Security-Policy** (`scripts/csp.mjs`): same-origin scripts only, checked on
-  every build.
+- A strict **Content-Security-Policy** (`scripts/csp.mjs`): same-origin scripts only, and frames
+  only from `youtube-nocookie.com` for the in-page video player; checked on every build.
 
 ## Getting started
 

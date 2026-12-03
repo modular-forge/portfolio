@@ -1,7 +1,25 @@
 @let item = current();
-<div class="viewer">
-  @if (item.url; as url) {
-    <a class="video" appExternalLink [href]="url">
+<div class="stage">
+  <div class="viewer">
+    @if (item.url; as url) {
+      @if (playing(); as embedSrc) {
+        <iframe
+          #frame
+          [src]="embedSrc"
+          [title]="playerTitle()"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      } @else if (item.embed) {
+        <button type="button" class="video play-video" (click)="play()">
+          <ng-container *ngTemplateOutlet="still" />
+        </button>
+      } @else {
+        <a class="video" appExternalLink [href]="url">
+          <ng-container *ngTemplateOutlet="still" />
+        </a>
+      }
+    } @else {
       <img
         [src]="item.src"
         [srcset]="item.srcset"
@@ -11,24 +29,56 @@
         [width]="item.width"
         [height]="item.height"
       />
-      <span class="play">
-        <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 5.5v13l10.5-6.5z" />
-        </svg>
-      </span>
-    </a>
-  } @else {
-    <img
-      [src]="item.src"
-      [srcset]="item.srcset"
-      sizes="(min-width: 75rem) 69rem, 100vw"
-      fetchpriority="high"
-      [alt]="item.alt"
-      [width]="item.width"
-      [height]="item.height"
-    />
-  }
+    }
+  </div>
+
+  <button type="button" class="arrow previous" (click)="step(-1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+    <span
+      class="visually-hidden"
+      i18n="project gallery|Button on the viewer's left edge that shows the previous item"
+      >Previous item</span
+    >
+  </button>
+  <button type="button" class="arrow next" (click)="step(1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    <span
+      class="visually-hidden"
+      i18n="project gallery|Button on the viewer's right edge that shows the next item"
+      >Next item</span
+    >
+  </button>
 </div>
+
+<!-- The video's thumbnail with its play icon; its alt names the button or link around it. -->
+<ng-template #still>
+  <img
+    [src]="item.src"
+    [srcset]="item.srcset"
+    sizes="(min-width: 75rem) 69rem, 100vw"
+    fetchpriority="high"
+    [alt]="item.alt"
+    [width]="item.width"
+    [height]="item.height"
+  />
+  <span class="play">
+    <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5v13l10.5-6.5z" />
+    </svg>
+  </span>
+</ng-template>
+
+@if (item.url; as url) {
+  <p class="controls">
+    <a
+      class="watch"
+      appExternalLink
+      [href]="url"
+      i18n="project gallery|Link below the gallery viewer that opens the project's video on YouTube"
+      >Watch on YouTube</a
+    >
+  </p>
+}
 
 <ul
   class="strip"
@@ -42,7 +92,7 @@
       <button
         type="button"
         [attr.aria-current]="index === selected() ? 'true' : null"
-        (click)="selected.set(index)"
+        (click)="choose(index)"
       >
         <img
           [src]="thumb.thumb"

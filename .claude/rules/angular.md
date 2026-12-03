@@ -32,3 +32,7 @@ Framework details live in the `angular-developer` skill and the Angular CLI MCP 
   The template ESLint rules include the accessibility set; do not disable them.
 - External links: `rel="noopener noreferrer"` with `target="_blank"`, and only `https://` URLs.
 - Never bind untrusted HTML (`[innerHTML]`) or bypass the sanitizer (`bypassSecurityTrust*`).
+  One narrow exception: `bypassSecurityTrustResourceUrl` for a URL built from a constant origin
+  and parts of the repository's own data validated against a strict pattern, in a single commented
+  function with a spec, for an origin the Content-Security-Policy allows (today only the gallery's
+  YouTube player, `trustEmbed()` in `project-gallery.ts`). Never for visitor or remote input.

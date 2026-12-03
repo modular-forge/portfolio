@@ -15,6 +15,13 @@
   background: var(--color-surface);
 }
 
+// The cover as a plain block: none of the running-text link underline or hover fill.
+.cover-link {
+  display: block;
+  padding: 0;
+  background: none;
+}
+
 .status {
   align-self: start;
   margin: 0;
