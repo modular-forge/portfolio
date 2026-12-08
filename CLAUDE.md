@@ -51,6 +51,7 @@ npm run check          # format:check + lint + lint:styles + deps:validate + kni
 npm run test:ci        # unit tests with coverage thresholds
 npm run build          # production build (prerender): dist/portfolio/browser/en/ and .../es/; runs i18n:check first
 npm run i18n:check     # fails on a translation unit without a usable <target>
+npm run csp            # print the Content-Security-Policy (the deploy checks the served header against it)
 npm run extract-i18n   # extract texts and merge them into src/locale/messages.es.xlf
 npm run format         # fix formatting
 npx ng test --include <path/to/file.spec.ts> --watch=false   # one spec file
@@ -283,9 +284,9 @@ scripts/
 - Static files only. Each locale folder has its own `index.csr.html`, the client-side fallback for
   routes that are not prerendered, so every route must also work client-side in both locales.
 - The server sets the security headers. The Content-Security-Policy is defined once in
-  `scripts/csp.mjs`: the hosting must send exactly that value, and `npm start` sends it so pages
-  are checked under it locally. Pages must have no executable inline `<script>` and no inline event
-  handlers, and load scripts, styles, fonts and images only from the site's origin (inline styles
+  `scripts/csp.mjs`: the hosting must send exactly that value (the deploy checks the served header
+  against `npm run csp`), and `npm start` sends it so pages are checked under it locally. Pages must
+  have no executable inline `<script>` and no inline event handlers, and load scripts, styles, fonts and images only from the site's origin (inline styles
   are allowed). The only other origin is a frame from `https://www.youtube-nocookie.com`: the
   gallery's video player, created only when the visitor plays it. `npm run build` fails otherwise
   (`scripts/check-csp.mjs`, run as `postbuild`). That is why incremental hydration and critical-CSS

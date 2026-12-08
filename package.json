@@ -20,7 +20,8 @@
     "test:ci": "ng test --watch=false --coverage",
     "extract-i18n": "ng extract-i18n",
     "prebuild": "npm run i18n:check",
-    "i18n:check": "node scripts/check-translations.mjs"
+    "i18n:check": "node scripts/check-translations.mjs",
+    "csp": "node -e \"import('./scripts/csp.mjs').then((m) => console.log(m.CONTENT_SECURITY_POLICY))\""
   },
   "private": true,
   "packageManager": "npm@11.19.1",
