@@ -15,7 +15,7 @@ concurrency:
 jobs:
   web:
     name: Web
-    uses: modular-forge/ci-web/.github/workflows/web.yml@988d01a1549ce5a4e6b716f15755c495693e1d78 # v1.1.0
+    uses: modular-forge/ci-web/.github/workflows/web.yml@8380da1ea950daa0e8c3810b8c971055f3a29fb8 # v1.2.0
     permissions:
       contents: read # check out the code
       id-token: write # the deploy job joins Tailscale with workload identity federation
