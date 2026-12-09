@@ -68,17 +68,18 @@ organisation `modular-forge`, each naming where it goes.
 
 From a 320 px wide viewport upwards, the header SHALL keep the brand and its controls on one row
 and SHALL NOT cause horizontal scrolling; the footer MAY wrap its two parts onto separate rows.
-When the section links and controls do not fit on one row, a menu button SHALL replace the section
-links and the theme toggle, and open them as a list; the button SHALL say whether the menu is open,
-and the menu SHALL close when a link in it is followed or the Escape key is pressed. Without
-scripts, the section links SHALL still be reachable. Every interactive control in the header SHALL
-offer a target of at least 44 × 44 CSS pixels.
 
 #### Scenario: Small phone
 
 - **WHEN** a visitor opens a page on a 320 px wide screen
-- **THEN** the brand, the language switcher and the menu button fit on one row without horizontal
-  scrolling
+- **THEN** the brand and the header controls fit on one row without horizontal scrolling
+
+### Requirement: Section menu on narrow screens
+
+When the section links and controls do not fit on one row, a menu button SHALL replace the section
+links and the theme toggle, and open them as a list; the button SHALL say whether the menu is open,
+and the menu SHALL close when a link in it is followed or the Escape key is pressed. Without
+scripts, the section links SHALL still be reachable.
 
 #### Scenario: Opening the phone menu
 
@@ -96,14 +97,18 @@ offer a target of at least 44 × 44 CSS pixels.
 - **THEN** the section links and the theme toggle are shown in the header row and there is no menu
   button
 
-#### Scenario: Touch targets
-
-- **WHEN** a visitor taps the language switcher, the theme toggle, the menu button or a section link
-  on a phone
-- **THEN** each control's target measures at least 44 × 44 CSS pixels
-
 #### Scenario: Tablet
 
 - **WHEN** a visitor opens a page on a 768 px wide screen, where the four section links, the theme
   toggle and the language switcher do not fit on one row
 - **THEN** the header shows the menu button instead of the section links, on one row
+
+### Requirement: Header touch targets
+
+Every interactive control in the header SHALL offer a target of at least 44 × 44 CSS pixels.
+
+#### Scenario: Touch targets
+
+- **WHEN** a visitor taps the language switcher, the theme toggle, the menu button or a section link
+  on a phone
+- **THEN** each control's target measures at least 44 × 44 CSS pixels
