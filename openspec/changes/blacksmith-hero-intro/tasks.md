@@ -33,7 +33,7 @@
 
 ## 4. Intro scene
 
-- [ ] 4.1 Write the specs for the intro component first:
+- [x] 4.1 Write the specs for the intro component first:
       - frames hidden from assistive technology and nothing focusable;
       - the prerendered still frame (`<picture>` with both framings and reserved size);
       - all three phrases visible with no player;
@@ -42,7 +42,7 @@
 - [x] 4.2 Write the specs for the frame player first: scroll progress to frame index, impact frames
       to `data-blow`, nearest loaded frame, framing by aspect ratio, and stopping when paused or
       hidden. Then implement the player (design.md §4)
-- [ ] 4.3 Implement the intro component with its styles. The sticky stage, the tall section only
+- [x] 4.3 Implement the intro component with its styles. The sticky stage, the tall section only
       under `html.js` with motion allowed and not paused, the dark stage, the phrases placed
       off the scene per framing (design.md §5) in their colours, and the
       phrases shown up to `data-blow`. Place it in `Home` before the hero. Verify the specs from
@@ -50,9 +50,9 @@
 
 ## 5. Hero after the intro
 
-- [ ] 5.1 Remove the heading from the hero, keep the eyebrow, paragraph and photo, make the photo
-      lazy without `fetchpriority`, and update `home.spec.ts` and the hero layout styles
-      (home-page delta)
+- [ ] 5.1 Keep the eyebrow, paragraph and photo in the hero (its heading moved to the intro in
+      4.3, so the page keeps one `h1`), make the photo lazy without `fetchpriority`, and update
+      `home.spec.ts` and the hero layout styles (home-page delta)
 
 ## 6. Integration
 

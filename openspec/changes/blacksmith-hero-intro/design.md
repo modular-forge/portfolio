@@ -128,12 +128,20 @@ Alternative: render in headless Chrome with Three.js. Rejected for lighting qual
   English and Spanish wording is unchanged. The two current units are replaced, so the Spanish
   translation is rewritten for the new units.
 - The `h1` holds the three phrases in order as one sentence, always in the DOM. The player sets
-  `data-blow` (0 to 3) on the intro from the impact frames; CSS shows phrases up to that number.
+  `data-blow` (0 to 3) on the intro from the impact frames; CSS shows phrases up to that number,
+  hiding the others with opacity only, so assistive technology still reads the whole heading.
   Without the player (no script, reduced motion, paused) all three are visible.
+- Where the player will start (`html.js`, motion allowed, not paused) the prerendered heading waits
+  hidden from the first paint, so it never shows and then fades out when the player starts. The
+  component ends the wait once it has started the player or found it cannot, even if starting
+  fails. Accepted risk: if the application never runs in the browser at all, the heading stays
+  hidden for sighted visitors (it is still in the accessibility tree).
 - The stage is always dark (Soot), in both themes. The text sits where the frame is empty, so it
   never covers the scene:
   - in the wide framing, the left half, with the blacksmith on the right;
-  - in the tall framing, below the anvil.
+  - in the tall framing, the empty top of the frame above the blacksmith's head, with the frame
+    anchored to the bottom of the screen. Below the anvil was the first idea, but only about a tenth
+    of the tall frame is empty there, too little for the heading on a phone.
 - The text is Pale Lemon with the emphasis in Peach Red, which keeps contrast on Soot in both
   themes.
 

@@ -1,4 +1,4 @@
-// Global styles: fonts, design tokens, themes, base elements, emphasis and motion.
+// Global styles: fonts, design tokens, themes, base elements and motion.
 // Palette and roles: the visual-theme spec and the forge-redesign design (OpenSpec).
 
 // ---------------------------------------------------------------------------------------------
@@ -60,8 +60,6 @@
   --color-tag-ink: var(--color-lemon);
   --color-accent: var(--color-peach);
   --color-eyebrow: var(--color-amber);
-  --color-emphasis: var(--color-peach);
-  --color-emphasis-line: transparent;
   --color-focus: var(--color-lemon);
   --color-spark-1: var(--color-amber);
   --color-spark-2: var(--color-lemon);
@@ -93,8 +91,6 @@
   --color-tag-ink: var(--color-soot);
   --color-accent: var(--color-peach);
   --color-eyebrow: var(--color-soot);
-  --color-emphasis: var(--color-soot);
-  --color-emphasis-line: var(--color-peach);
   --color-focus: var(--color-soot);
   --color-spark-1: var(--color-peach);
   --color-spark-2: var(--color-amber);
@@ -148,6 +144,11 @@
   --text-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
   --text-label: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
   --text-brand: clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem);
+
+  // Forge intro heading: in the empty top of the tall frame (about 36 px on a phone, up to 52 px),
+  // in the left half of the wide frame (36-84 px).
+  --text-intro-tall: clamp(1.75rem, 1rem + 5.5vw, 3.25rem);
+  --text-intro: clamp(2.25rem, 0.75rem + 3.6vw, 5.25rem);
   --leading-tight: 0.95;
   --leading-body: 1.6;
 
@@ -183,8 +184,14 @@
   --radius-pill: 999px; // status pill
   --panel-padding: clamp(1.5rem, 1rem + 2.5vw, 2.25rem);
 
+  // Forge intro while it plays: the section's height, so the scroll through it plays the frames.
+  --intro-scroll-length: 400svh;
+  --intro-heading-share: 48%; // wide intro: the heading ends before the middle, where the scene is
+
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --intro-phrase-duration: 0.35s; // a heading phrase rising on its hammer blow
+  --intro-phrase-rise: 0.3em;
 
   @include dark-roles;
 

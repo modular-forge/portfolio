@@ -223,7 +223,7 @@
         <note priority="1" from="description">Closing phrase of the home page heading, shown with emphasis on the third hammer blow</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.ts</context>
+          <context context-type="sourcefile">src/app/home/forge-intro/forge-intro.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4159235800156349391" datatype="html">
@@ -367,7 +367,7 @@
         <note priority="1" from="description">Second phrase of the home page heading, shown on the second hammer blow</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.ts</context>
+          <context context-type="sourcefile">src/app/home/forge-intro/forge-intro.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6061617868052122700" datatype="html">
@@ -615,7 +615,7 @@
         <note priority="1" from="description">First phrase of the home page heading, shown on the first hammer blow</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.ts</context>
+          <context context-type="sourcefile">src/app/home/forge-intro/forge-intro.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9201512850469830354" datatype="html">
