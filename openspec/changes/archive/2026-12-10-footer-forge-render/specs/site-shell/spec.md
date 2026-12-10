@@ -2,10 +2,9 @@
 
 ### Requirement: Forge scene in the footer
 
-Every page SHALL show a decorative forge scene at the top of its footer, as if the page ended at
-the hearth: the forge with burning coal, a pile of coal, the anvil, a tool cabinet, a quench tub
-and a workbench holding things being made (a chip, a video, a phone app, a web page, a design and a
-3D print). The pieces SHALL be rendered in the style of the home page's intro scene, with the same
+Every page SHALL show a decorative forge scene at the top of its footer: the forge with burning
+coal, a pile of coal, the anvil, a tool cabinet, a quench tub and a workbench holding things being
+made. The pieces SHALL be rendered in the style of the home page's intro scene, with the same
 low-poly models, materials and forge palette, and each theme SHALL show a version of the scene lit
 for it. The scene SHALL be hidden from assistive technology and hold no link or focusable element.
 
@@ -13,8 +12,8 @@ for it. The scene SHALL be hidden from assistive technology and hold no link or 
 
 - **WHEN** a visitor scrolls to the end of any page on a wide screen
 - **THEN** the forge, the coal, the anvil, the tool cabinet, the quench tub and the workbench with
-  its objects are shown above the footer's links and copyright, in the same rendered style as the
-  home page's intro
+  its objects (a chip, a video, a phone app, a web page, a design and a 3D print) are shown above
+  the footer's links and copyright, in the same rendered style as the home page's intro
 
 #### Scenario: Scene not announced
 
