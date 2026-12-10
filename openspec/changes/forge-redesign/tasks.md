@@ -23,7 +23,7 @@
 
 ## 2. Big Shoulders Display
 
-- [ ] 2.1 Download the Big Shoulders Display Latin `woff2` (`wght` 700–900) and its `OFL.txt`
+- [x] 2.1 Download the Big Shoulders Display Latin `woff2` (`wght` 700–900) and its `OFL.txt`
       into `public/fonts/big-shoulders-display/` as design.md §3 says. Add its `@font-face`, point
       `--font-display` at it with a condensed fallback stack, and update the table and source
       command in `public/fonts/README.md`. Verify that `npm run build` serves the file from the
