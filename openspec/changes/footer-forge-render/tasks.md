@@ -49,7 +49,7 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run `npm start` and go through `/en/` and `/es/`:
+- [x] 3.1 Run `npm start` and go through `/en/` and `/es/`:
       - both themes, switched with the toggle and by the system preference, at 320, 768 and
         1440 px;
       - the pieces leave as the footer narrows, and the forge and the anvil stay whole at 320 px;
@@ -62,7 +62,7 @@
 
       Fix what fails in the group that owns it.
 
-- [ ] 3.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass.
+- [x] 3.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass.
 
 ## Workflow follow-up
 
