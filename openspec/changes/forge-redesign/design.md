@@ -100,14 +100,15 @@ the Display cut, which is the size used, and one axis is enough.
 ### 4. Sparks as prerendered DOM with CSS animation
 
 An `AmbientSparks` component in the app shell (`app.html`) draws two bands on the page's side
-margins, each `max(14px, (100% - content width) / 2)` wide. Each band holds 16 sparks. The footer
-holds 14 more embers above the scene. Each spark is a `span` whose position, size, delay, duration
-and colour are inline custom properties, from a fixed list computed in TypeScript. The list is
-deterministic (no `Math.random`), so the prerendered HTML and hydration match. The parameters come
-from the approved design:
+margins. Each band ends 14 px before the text starts: the page gutter on narrow screens, the space
+beside the content on wide ones. Each band holds 16 sparks. The footer holds 14 more embers above
+the scene. Each spark is a `span` whose position, size, delay, duration and colour are inline
+custom properties, from a fixed list computed in TypeScript. The list is deterministic (no
+`Math.random`), so the prerendered HTML and hydration match. The parameters come from the approved
+design:
 
 - Size 3–6 px, with a glow in the spark's own colour (10 px in the dark theme, 6 px in the light
-  theme).
+  theme, and 6 px below 76rem, where the margin is only the page gutter).
 - Duration 2.8–5.6 s, with staggered delays. Each spark appears in about 12 % of its life, rises
   28 px and fades. Footer embers rise 90 px.
 - In the margins, the vertical position follows the square root of a uniform spread, so there are
@@ -195,8 +196,10 @@ behaviour, and get the new tokens, type and surfaces:
   large, so the swap could move the hero. → Keep `font-display: swap` and measure CLS on the built
   page. If it is visible, add a metric-adjusted fallback `@font-face` (`size-adjust`) as a
   follow-up.
-- **A spark too close to text on a narrow screen.** → On phones the bands are 14 px wide, inside
-  the page gutter, and the content has its own padding, so no spark reaches text.
+- **A spark too close to text on a narrow screen.** → Each band ends 14 px before the text and the
+  glow is shorter below 76rem, so no spark or glow reaches text (measured at 320 to 1440 px). Cards
+  that scroll into the gutter cover the sparks with an opaque Hearth panel in the dark theme; in the
+  light theme Soot text over a Peach Red or Amber spark still reaches 5.6:1.
 - **Decorative motion that annoys some visitors.** → The motion toggle, the reduced-motion
   preference and remembering the pause cover that, and no animation runs without script.
 - **Paint cost of 46 animated elements plus the scene.** → Animations change only `opacity` and

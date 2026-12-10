@@ -54,13 +54,13 @@
 
 ## 4. Ambient sparks
 
-- [ ] 4.1 Write `ambient-sparks.spec.ts` first:
+- [x] 4.1 Write `ambient-sparks.spec.ts` first:
       - the layer is `aria-hidden` and has `pointer-events: none`;
       - it renders 16 sparks in each margin band, with the same positions on every render;
       - a `visibilitychange` to hidden pauses it and a change back resumes it.
 
       Verify the spec fails
-- [ ] 4.2 Implement `AmbientSparks` in `app.html` with the parameters and gating in design.md §4
+- [x] 4.2 Implement `AmbientSparks` in `app.html` with the parameters and gating in design.md §4
       (`html.js`, reduced motion, `data-motion='paused'`). Verify the spec passes. In a browser,
       check that sparks run only in the margins, are absent with reduced motion and without script,
       fade out when paused, and never sit behind text at 320, 768 and 1440 px

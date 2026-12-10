@@ -1,0 +1,91 @@
+// A layer over the whole page, under its content (the shell isolates it), with one band in each
+// side margin. A band ends 14 px before the text starts (the page gutter on narrow screens, the
+// space beside the content on wide ones), so no spark or glow ever sits behind text.
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  inset-block: 0;
+  inline-size: calc(
+    max(var(--page-gutter), (100% - var(--content-max)) / 2 + var(--page-gutter)) - 14px
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.band-start {
+  inset-inline-start: 0;
+}
+
+.band-end {
+  inset-inline-end: 0;
+}
+
+// Each spark appears in about 12 % of its life, rises and fades. Only opacity and transform change,
+// so the animation stays on the compositor.
+.spark {
+  position: absolute;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  background: var(--spark-color);
+  box-shadow: 0 0 var(--spark-glow) var(--spark-color);
+  opacity: 0;
+
+  // Where the margin is only the page gutter, a shorter glow keeps the text clear. The clearance
+  // above is in px, like the glow, so both scale together with the text size.
+  @media (width < 76rem) {
+    --spark-glow: 6px 1px;
+  }
+}
+
+// Sparks run only with JavaScript and without reduced motion. Paused by the visitor, the bands fade
+// out and the sparks stop; while the page is hidden they stop too.
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(html.js) {
+    .band {
+      opacity: 1;
+    }
+
+    .spark {
+      animation: spark var(--duration) var(--delay) ease-out infinite;
+    }
+  }
+
+  :host-context(html[data-motion='paused']) {
+    .band {
+      opacity: 0;
+    }
+
+    .spark {
+      animation-play-state: paused;
+    }
+  }
+
+  :host(.resting) .spark {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-1.75rem) scale(0.5);
+  }
+}
