@@ -248,10 +248,10 @@
       <trans-unit id="4087982804883613494" datatype="html">
         <source>from idea to store.</source>
         <target state="translated">de la idea a la tienda.</target>
-        <note priority="1" from="description">Closing words of the home page heading, shown with emphasis</note>
+        <note priority="1" from="description">Closing phrase of the home page heading, shown with emphasis on the third hammer blow</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.ts</context>
+          <context context-type="sourcefile">src/app/home/forge-intro/forge-intro.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4159235800156349391" datatype="html">
@@ -407,6 +407,15 @@
           <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6047451618746698771" datatype="html">
+        <source>with Angular,</source>
+        <target state="translated">con Angular,</target>
+        <note priority="1" from="description">Second phrase of the home page heading, shown on the second hammer blow</note>
+        <note priority="1" from="meaning">home headline</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/forge-intro/forge-intro.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6061617868052122700" datatype="html">
         <source>Career</source>
         <target state="translated">Trayectoria</target>
@@ -473,7 +482,7 @@
       <trans-unit id="6782179569610319291" datatype="html">
         <source> Orihuela, Spain · remote or hybrid </source>
         <target state="translated">Orihuela, España · remoto o híbrido</target>
-        <note priority="1" from="description">Location and work mode above the home page heading</note>
+        <note priority="1" from="description">Location and work mode shown above the introduction paragraph</note>
         <note priority="1" from="meaning">home eyebrow</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.html</context>
@@ -563,7 +572,7 @@
       <trans-unit id="7622763599576349691" datatype="html">
         <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>how I&apos;ve worked on real cases<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and <x id="START_LINK_2" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;contact&quot;&gt;"/>how to reach me<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <target state="translated">Soy <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, ingeniero informático especializado en apps híbridas con Angular e Ionic, publicadas en App Store y Google Play. Me encargo de cada funcionalidad de principio a fin, de la interfaz y la base de datos al despliegue, y desarrollo con ayuda de IA generativa. Busco un equipo donde seguir haciéndolo, en remoto o en híbrido cerca de Orihuela. Aquí tienes <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>los proyectos que he creado<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>cómo he trabajado en casos reales<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> y <x id="START_LINK_2" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;contact&quot;&gt;"/>la forma de escribirme<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
-        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
+        <note priority="1" from="description">Paragraph after the forge intro that introduces the owner</note>
         <note priority="1" from="meaning">home introduction</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.html</context>
@@ -668,15 +677,6 @@
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8672367778508994683" datatype="html">
-        <source>I build mobile and full-stack apps with Angular,</source>
-        <target state="translated">Desarrollo apps móviles y fullstack con Angular,</target>
-        <note priority="1" from="description">First part of the home page heading, before the emphasised words</note>
-        <note priority="1" from="meaning">home headline</note>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.ts</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="886084593669381059" datatype="html">
         <source>Switch to light theme</source>
         <target state="translated">Cambiar al tema claro</target>
@@ -684,6 +684,15 @@
         <note priority="1" from="meaning">theme toggle</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/theme-toggle/theme-toggle.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9158876877366887725" datatype="html">
+        <source>I build mobile and full-stack apps</source>
+        <target state="translated">Desarrollo apps móviles y fullstack</target>
+        <note priority="1" from="description">First phrase of the home page heading, shown on the first hammer blow</note>
+        <note priority="1" from="meaning">home headline</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/forge-intro/forge-intro.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9201512850469830354" datatype="html">

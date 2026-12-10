@@ -1,0 +1,35 @@
+<section #section class="intro" aria-labelledby="intro-title">
+  <div class="stage">
+    <div class="scene" aria-hidden="true">
+      <!-- The first frame: the still intro, the first paint and the LCP image. -->
+      <picture>
+        <source
+          media="(max-aspect-ratio: 1/1)"
+          srcset="forge-intro/tall/000.webp"
+          [attr.width]="framings.tall.width"
+          [attr.height]="framings.tall.height"
+        />
+        <img
+          src="forge-intro/wide/000.webp"
+          [attr.width]="framings.wide.width"
+          [attr.height]="framings.wide.height"
+          alt=""
+          fetchpriority="high"
+        />
+      </picture>
+      @if (playing()) {
+        <canvas #canvas></canvas>
+      }
+    </div>
+
+    <h1 id="intro-title" [class.waiting]="!ready()">
+      <!-- {{ ' ' }} between phrases: the template drops the whitespace between elements. -->
+      @for (phrase of phrases; track $index) {
+        <span class="phrase" [class.emphasis]="phrase.emphasis">{{ phrase.text }}</span>
+        @if (!$last) {
+          {{ ' ' }}
+        }
+      }
+    </h1>
+  </div>
+</section>

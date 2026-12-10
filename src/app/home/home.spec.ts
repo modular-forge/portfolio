@@ -15,33 +15,16 @@ describe('Home', () => {
     expect(eyebrow?.textContent.trim()).toBe('Orihuela, Spain · remote or hybrid');
   });
 
-  it('has one level-one heading that reads as one sentence', async () => {
-    const headings = (await render()).querySelectorAll('h1');
+  it('opens with the forge intro, which holds the only level-one heading, then the hero', async () => {
+    const home = await render();
+    const headings = home.querySelectorAll('h1');
+
+    expect(home.querySelector('app-forge-intro + .hero')).not.toBeNull();
     expect(headings).toHaveLength(1);
-    expect(headings[0].querySelector('.visually-hidden')).not.toBeNull();
-
-    // What assistive technology reads: the visible words are aria-hidden.
-    const spoken = [...headings[0].childNodes]
-      .filter((node) => !(node instanceof HTMLElement && node.getAttribute('aria-hidden')))
-      .map((node) => node.textContent)
-      .join('')
-      .trim();
-    expect(spoken).toBe('I build mobile and full-stack apps with Angular, from idea to store.');
-  });
-
-  it('shows the heading word by word, with the closing words emphasised', async () => {
-    const words = [...(await render()).querySelectorAll('h1 [aria-hidden] .word')];
-    expect(words.map((word) => word.textContent.trim()).join(' ')).toBe(
+    expect(headings[0].closest('app-forge-intro')).not.toBeNull();
+    expect(headings[0].textContent.replace(/\s+/g, ' ').trim()).toBe(
       'I build mobile and full-stack apps with Angular, from idea to store.',
     );
-    const emphasised = words.filter((word) => word.classList.contains('emphasis'));
-    expect(emphasised.map((word) => word.textContent.trim())).toEqual([
-      'from',
-      'idea',
-      'to',
-      'store.',
-    ]);
-    expect(words[3].getAttribute('style')).toContain('--rise-index: 3');
   });
 
   it('introduces the owner by name and says what job is sought', async () => {
@@ -88,14 +71,16 @@ describe('Home', () => {
   });
 
   it('shows the portrait with a description that names the owner', async () => {
-    const img = (await render()).querySelector('img');
+    const img = (await render()).querySelector('.portrait img');
     expect(img?.getAttribute('alt')).toContain('Jesús García Pérez');
     expect(img?.getAttribute('src')).toBe('portrait/jesus-garcia-perez-584.webp');
     expect(img?.getAttribute('srcset')).toContain('portrait/jesus-garcia-perez-336.webp 336w');
     // Space reserved before the image loads (4:5).
     expect(img?.getAttribute('width')).toBe('584');
     expect(img?.getAttribute('height')).toBe('730');
-    expect(img?.getAttribute('fetchpriority')).toBe('high');
+    // Below the intro, whose first frame is the page's first image: loaded lazily, default priority.
+    expect(img?.getAttribute('loading')).toBe('lazy');
+    expect(img?.hasAttribute('fetchpriority')).toBe(false);
     // Desktop column (340 px minus the frame offset), capped portrait on tablets, full width on phones.
     expect(img?.getAttribute('sizes')).toBe(
       '(min-width: 64rem) 326px, (min-width: 25rem) 340px, calc(100vw - 54px)',

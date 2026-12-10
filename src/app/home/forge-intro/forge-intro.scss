@@ -1,0 +1,153 @@
+// The forge intro: a dark stage in both themes (the frames are rendered on Soot), the heading in the
+// part of the frame the scene leaves empty. Without the player it is one screen with the whole
+// heading; while the player runs (`data-blow` on the host) the section is several screens tall,
+// the stage stays pinned and each phrase waits for its blow.
+:host {
+  display: block;
+  background: var(--color-soot);
+}
+
+.intro {
+  min-block-size: 100svh;
+}
+
+:host([data-blow]) .intro {
+  block-size: var(--intro-scroll-length);
+}
+
+// Still, the stage is at least one screen and grows with the heading (zoom, short screens);
+// playing, it is exactly one screen, pinned while the section scrolls past.
+.stage {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  align-items: start;
+  min-block-size: 100svh;
+  isolation: isolate;
+}
+
+:host([data-blow]) .stage {
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+// The whole frame is always shown (contain), sitting on the bottom of the stage, so the empty part
+// the heading uses is never cropped away and the anvil is never cut: tall, centred with the heading
+// in its empty top; wide, on the right with the heading in its empty left half (and, on screens
+// wider than the frame, in the dark beside it). The frames are rendered on Soot, so the stage
+// around them reads as more of the same dark.
+.scene {
+  --frame-ratio: var(--frame-ratio-tall); // set on the host from FORGE_INTRO_FRAMES
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size; // sizes the overlay below to the drawn frame
+
+  img,
+  canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  // Over the drawn frame only: its lit floor fades into the stage at the edges instead of ending
+  // in a line where the frame does.
+  &::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    inline-size: min(100cqw, 100cqh * var(--frame-ratio));
+    block-size: min(100cqh, 100cqw / var(--frame-ratio));
+    background:
+      linear-gradient(
+        to right,
+        var(--color-soot),
+        transparent var(--intro-edge-fade),
+        transparent calc(100% - var(--intro-edge-fade)),
+        var(--color-soot)
+      ),
+      linear-gradient(transparent calc(100% - var(--space-9)), var(--color-soot));
+    content: '';
+    translate: -50% 0;
+  }
+}
+
+h1 {
+  z-index: 1;
+  max-inline-size: var(--measure);
+  margin-inline: var(--page-gutter);
+  padding-block-start: var(--space-6);
+  font-size: var(--text-intro-tall);
+  color: var(--color-lemon);
+}
+
+.emphasis {
+  color: var(--color-peach);
+}
+
+@media (aspect-ratio > 1) {
+  .stage {
+    align-items: center;
+  }
+
+  .scene {
+    --frame-ratio: var(--frame-ratio-wide);
+
+    img,
+    canvas {
+      object-position: right bottom;
+    }
+
+    &::after {
+      inset-inline: auto 0;
+      translate: none;
+    }
+  }
+
+  // Lined up with the header's content (centred, at most `--content-max` wide) and ending before
+  // the middle of the screen, where the scene starts.
+  h1 {
+    --inset: max(var(--page-gutter), (100% - var(--content-max)) / 2 + var(--page-gutter));
+
+    max-inline-size: calc(var(--intro-heading-share) - var(--inset));
+    margin-inline: var(--inset) 0;
+    padding-block-start: 0;
+    font-size: var(--text-intro);
+  }
+}
+
+// Where the player is about to start (scripts on, motion allowed and not paused), the phrases wait
+// for it from the first paint, so the heading never shows and then fades out. Only while the
+// heading is `.waiting`, until the component has started the player or decided not to: from then
+// on the player's own state decides, so a player that never starts cannot leave the heading hidden.
+// A variable, so the rules for each blow still win.
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(html.js:not([data-motion='paused'])) h1.waiting {
+    --phrase-wait: 0;
+  }
+}
+
+.phrase {
+  display: inline-block;
+  opacity: var(--phrase-wait, 1);
+}
+
+// Each phrase rises into place on its blow, and stays.
+:host([data-blow]) .phrase {
+  opacity: 0;
+  transform: translateY(var(--intro-phrase-rise));
+  transition:
+    opacity var(--intro-phrase-duration) var(--ease-out),
+    transform var(--intro-phrase-duration) var(--ease-out);
+}
+
+:host([data-blow='1']) .phrase:nth-of-type(-n + 1),
+:host([data-blow='2']) .phrase:nth-of-type(-n + 2),
+:host([data-blow='3']) .phrase {
+  opacity: 1;
+  transform: none;
+}

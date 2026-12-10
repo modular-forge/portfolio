@@ -37,7 +37,7 @@
               {
                 "glob": "**/*",
                 "input": "public",
-                "ignore": ["fonts/**/*.woff2"]
+                "ignore": ["fonts/**/*.woff2", "forge-intro/README.md"]
               }
             ],
             "styles": ["src/styles.scss"],

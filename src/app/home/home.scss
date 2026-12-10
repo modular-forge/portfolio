@@ -34,14 +34,6 @@
   text-transform: uppercase;
 }
 
-// The closing words of the headline: Peach Red in the dark theme; Soot with a Peach Red underline
-// in the light theme, where Peach Red cannot be text.
-.emphasis {
-  color: var(--color-emphasis);
-  text-decoration: underline var(--color-emphasis-line) 0.09em;
-  text-underline-offset: 0.1em;
-}
-
 .lead {
   max-inline-size: var(--measure);
   margin: 0;
