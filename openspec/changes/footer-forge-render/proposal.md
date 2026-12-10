@@ -26,14 +26,18 @@ and palette makes the site start and end in one forge.
 - The glow, steam and embers stay as overlays drawn by the page (the rendered fire has its own
   flames), still under reduced motion, the motion toggle and a hidden page, as today.
 - The images load lazily, with their space reserved, within a weight budget fixed in the design.
+- Pages keep their prerendered content while the app starts (PF-23). Today the shell's i18n text
+  makes Angular skip hydration, render every page again on start and empty `<main>` for a moment:
+  the page shifts (CLS 0.4 to 1.0) and the footer, briefly in view, requests its images at once.
+  Hydration gets its i18n support, and the build fails on a prerendered page that would not
+  hydrate.
 - New procedural props for the render scripts: the tool cabinet and the coal pile, which the intro
   scene does not have.
 - Out of scope:
   - the footer's text, links and bar;
   - the margin sparks;
   - the home intro itself;
-  - any change to the Content-Security-Policy;
-  - the load-time layout shift tracked as PF-23.
+  - any change to the Content-Security-Policy.
 
 ## Capabilities
 
@@ -45,12 +49,14 @@ None.
 
 - `site-shell`: "Forge scene in the footer" now describes the scene as rendered pieces in the home
   intro's style, shown in a version for each theme. A new requirement covers how the scene loads:
-  lazily, with reserved space, within the budget, and only the active theme's images.
+  lazily, with reserved space, within the budget, and only the active theme's images. Another new
+  requirement keeps every page's prerendered content in place while the app starts.
 
 ## Impact
 
 - Code: `src/app/layout/forge-scene/`, which today holds an inline SVG for each piece plus its
-  styles and spec. Theme tokens in `src/styles.scss`.
+  styles and spec. Theme tokens in `src/styles.scss`. Hydration options in `src/app/app.config.ts`.
+- Build: a new postbuild check, `scripts/check-hydration.mjs`, next to `check-csp.mjs`.
 - Render tooling:
   - `scripts/forge-intro/props.py` gains the cabinet and the coal pile;
   - a new `scripts/forge-intro/footer.py`, run with Blender, renders the pieces. It reuses `props.py`

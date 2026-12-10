@@ -39,6 +39,14 @@
       Done when `npm run lint:styles` passes and the footer looks right in both themes in the
       browser.
 
+- [x] 2.3 Keep the prerendered page while the app starts (design.md §7, PF-23):
+      - first, `scripts/check-hydration.mjs` as a postbuild check, failing on the current build
+        (every prerendered page skipped hydration);
+      - then `withI18nSupport()` in `provideClientHydration`, so the check passes;
+      - measure in the browser: no shift on start, nothing removed from `<main>`, no scene image
+        requested before scrolling, no console error, the theme toggle and the language links
+        working after hydration.
+
 ## 3. Integration
 
 - [ ] 3.1 Run `npm start` and go through `/en/` and `/es/`:

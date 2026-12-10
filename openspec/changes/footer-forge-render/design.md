@@ -134,6 +134,26 @@
   `--scene-edge` (the floor's top line) and `--scene-steam` stay, and `--scene-glow` and
   `--scene-shadow` are added.
 
+### 7. Hydration keeps the prerendered page (PF-23)
+
+- Measured on the live site and locally: loading the home page shifts it (CLS 0.4 to 1.0), and the
+  footer's lazy images are requested about 145 ms after load, before any scroll.
+- Cause: `App`'s template holds an i18n text (the "opens in a new tab" note). Without hydration's
+  i18n support, the prerender marks `<app-root ngskiphydration>` and writes no hydration data
+  (`__nghData__` is empty). In the browser Angular then discards the prerendered DOM and renders
+  the app again; `<main>` stays empty until the lazy route arrives, so the footer rises into view
+  and its lazy images load.
+- Decision: `provideClientHydration(withNoIncrementalHydration(), withI18nSupport())`. The page
+  hydrates in place: nothing in `<main>` is removed on start, CLS falls to about 0 (a small shift
+  from the web font remains), and no scene image is requested before the footer comes near. The
+  Content-Security-Policy check still passes: hydration adds no inline script.
+- A postbuild check, `scripts/check-hydration.mjs`, fails the build when a prerendered page carries
+  `ngskiphydration`, or `<app-root>` has no hydration data. A unit test cannot see this: it only
+  shows in the prerendered output.
+- Rejected: dropping the i18n text from `App` (any later i18n text in a hydrated component would
+  bring the problem back), and loading the home route eagerly (it hides the cause and grows the
+  first bundle).
+
 ## Risks / Trade-offs
 
 - **A browser fetches the hidden theme's images anyway** → Check the network panel in the browser

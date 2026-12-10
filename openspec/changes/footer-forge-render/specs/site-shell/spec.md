@@ -64,3 +64,21 @@ screen's pixel density, and one theme's images SHALL stay within the design's we
 - **WHEN** a scene image fails to load
 - **THEN** its space stays empty, the rest of the scene and the footer's text and links are shown
   as usual, and the page does not scroll horizontally
+
+### Requirement: Pages keep their prerendered content while starting
+
+Every prerendered page SHALL keep its content in place while its scripts start: the header, the
+page's own content and the footer stay as the prerendered page painted them, nothing in them is
+removed and drawn again, and nothing moves.
+
+#### Scenario: Opening the home page
+
+- **WHEN** a visitor opens the home page and its scripts start
+- **THEN** the hero, the sections and the footer keep their place from the first paint, and the
+  footer scene's images are not requested until the visitor scrolls near the footer
+
+#### Scenario: Opening a project page
+
+- **WHEN** a visitor opens a project's page in either language
+- **THEN** the page's content stays in place while its scripts start, and the language link points
+  to the same project in the other language
