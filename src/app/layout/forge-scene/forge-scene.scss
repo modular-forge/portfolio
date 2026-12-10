@@ -1,7 +1,8 @@
-// The scene is its own size container, so pieces leave as the footer narrows: below 72.5rem the
-// workbench, below 55rem the cabinet and tub, below 38.5rem the coal; the forge and anvil stay, each
-// at most 46 % of the width. Each step is the row's width without those pieces plus the widest
-// gutters (forge-scene.pieces.ts: the rendered widths, 1rem apart).
+// The scene is its own size container, so pieces leave as the footer narrows, from the last:
+// below 72.5rem the cabinet, below 63.5rem the tub, below 55.5rem the coal. The workbench, forge and
+// anvil stay and, below the row's own width, shrink together in proportion. Each step is the row's
+// width without those pieces plus the widest gutters (forge-scene.pieces.ts: the rendered widths,
+// 1rem apart).
 :host {
   position: relative;
   display: block;
@@ -22,11 +23,13 @@
 }
 
 // Each piece is as wide as its render (--piece-width, set from the pieces data), its height from
-// the image's proportions; the overlays are placed in percentages of it.
+// the image's proportions; the overlays are placed in percentages of it. A piece never grows, and
+// shrinks in proportion to its width only when the row does not fit, which happens only below the
+// last step, once just the workbench, forge and anvil remain.
 .piece {
   position: relative;
-  flex: none;
-  inline-size: var(--piece-width);
+  flex: 0 1 var(--piece-width);
+  min-inline-size: 0;
   isolation: isolate;
 }
 
@@ -57,26 +60,19 @@ img {
   display: var(--scene-light-display);
 }
 
-[data-piece='forge'],
-[data-piece='anvil'] {
-  flex-shrink: 1;
-  max-inline-size: 46%;
-}
-
 @container (width <= 72.5rem) {
-  [data-piece='workbench'] {
+  [data-piece='cabinet'] {
     display: none;
   }
 }
 
-@container (width <= 55rem) {
-  [data-piece='cabinet'],
+@container (width <= 63.5rem) {
   [data-piece='tub'] {
     display: none;
   }
 }
 
-@container (width <= 38.5rem) {
+@container (width <= 55.5rem) {
   [data-piece='coal'] {
     display: none;
   }

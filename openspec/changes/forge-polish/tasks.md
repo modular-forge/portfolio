@@ -1,11 +1,11 @@
 ## 1. Footer order
 
-- [ ] 1.1 In `forge-scene.pieces.spec.ts` first, expect the new order (workbench, forge, anvil, coal,
+- [x] 1.1 In `forge-scene.pieces.spec.ts` first, expect the new order (workbench, forge, anvil, coal,
       tub, cabinet) and the steps of design.md §1 (hide lists `cabinet`, `tub`, `coal`; the
       workbench, forge and anvil remain). Then change `ORDER` in `scripts/forge-intro/footer.py`
-      and regenerate `forge-scene.pieces.ts` with the script, confirming that no image changed.
-      Done when the pieces spec passes.
-- [ ] 1.2 In `forge-scene.scss`:
+      and render the pieces and `forge-scene.pieces.ts` again with the script; the owner reviews
+      the relit images. Done when the order tests pass.
+- [x] 1.2 In `forge-scene.scss`:
       - set the new container-query steps;
       - replace the 46 % cap with the three remaining pieces shrinking in proportion (design.md
         §1);

@@ -1,5 +1,36 @@
 ## MODIFIED Requirements
 
+### Requirement: Forge scene in the footer
+
+Every page SHALL show a decorative forge scene at the top of its footer: a workbench holding
+things being made, the forge with burning coal, the anvil, a pile of coal, a quench tub and a tool
+cabinet. The pieces SHALL be rendered in the style of the home page's intro scene, with the same
+low-poly models, materials and forge palette, and each theme SHALL show a version of the scene lit
+for it. The scene SHALL be hidden from assistive technology and hold no link or focusable element.
+
+#### Scenario: Reaching the end of a page
+
+- **WHEN** a visitor scrolls to the end of any page on a wide screen
+- **THEN** the workbench with its objects (a chip, a video, a phone app, a web page, a design and a
+  3D print), the forge, the anvil, the coal, the quench tub and the tool cabinet are shown in that
+  order above the footer's links and copyright, in the same rendered style as the home page's intro
+
+#### Scenario: Scene not announced
+
+- **WHEN** a screen-reader user reads or tabs through the footer
+- **THEN** nothing in the scene is announced or focused, and the footer's address and profile links
+  are reached as before
+
+#### Scenario: Scene in each theme
+
+- **WHEN** a visitor views the scene in the light and in the dark theme
+- **THEN** each theme shows the scene lit for it, and the footer text next to it keeps its contrast
+
+#### Scenario: Switching the theme
+
+- **WHEN** a visitor at the end of a page changes the theme with the theme toggle
+- **THEN** the scene changes to the version for the new theme, with no piece missing or moved
+
 ### Requirement: Forge scene fits the screen
 
 From a 320 px wide viewport upwards, the forge scene SHALL NOT cause horizontal scrolling and SHALL
