@@ -19,25 +19,25 @@ link returns to.
 
 ### Requirement: Hero introduction
 
-The home page SHALL open with an eyebrow giving location and work mode, one page heading stating
-what the owner builds, and a paragraph that introduces the owner by full name, states the
-specialisation and the kind of job sought, in the page's language. The paragraph's mentions of the
-projects, of the real cases and of how to reach the owner SHALL link to the projects, experience
-and contact sections of the same language.
+The home page SHALL open with one page heading stating what the owner builds, shown over the intro
+scene, followed by the hero: an eyebrow giving location and work mode and a paragraph that
+introduces the owner by full name, states the specialisation and the kind of job sought, in the
+page's language. The paragraph's mentions of the projects, of the real cases and of how to reach the
+owner SHALL link to the projects, experience and contact sections of the same language.
 
 #### Scenario: English hero copy
 
 - **WHEN** a visitor reads the top of `/en/`
-- **THEN** the eyebrow reads "Orihuela, Spain · remote or hybrid", the only level-one heading reads
-  "I build mobile and full-stack apps with Angular, from idea to store." and the paragraph starts
-  with "I'm Jesús García Pérez"
+- **THEN** the only level-one heading reads "I build mobile and full-stack apps with Angular, from
+  idea to store.", and the hero below the intro shows the eyebrow "Orihuela, Spain · remote or
+  hybrid" and a paragraph that starts with "I'm Jesús García Pérez"
 
 #### Scenario: Spanish hero copy
 
 - **WHEN** a visitor reads the top of `/es/`
-- **THEN** the eyebrow reads "Orihuela, España · remoto o híbrido", the heading reads "Desarrollo
-  apps móviles y fullstack con Angular, de la idea a la tienda." and the paragraph starts with "Soy
-  Jesús García Pérez"
+- **THEN** the heading reads "Desarrollo apps móviles y fullstack con Angular, de la idea a la
+  tienda.", the eyebrow reads "Orihuela, España · remoto o híbrido" and the paragraph starts with
+  "Soy Jesús García Pérez"
 
 #### Scenario: Job sought is stated
 
@@ -87,28 +87,28 @@ SHALL carry no camera or location metadata.
 
 ### Requirement: Hero layout per screen size
 
-On wide screens the hero SHALL place the text and the photo side by side, text first; on narrow
-screens it SHALL stack eyebrow, heading, paragraph and photo in one column. The page SHALL not
-scroll horizontally from 320 px wide upwards.
+On wide screens the hero SHALL place the text (eyebrow and paragraph) and the photo side by side,
+text first; on narrow screens it SHALL stack eyebrow, paragraph and photo in one column. The page
+SHALL not scroll horizontally from 320 px wide upwards.
 
 #### Scenario: Desktop
 
-- **WHEN** a visitor opens the home page on a 1440 px wide screen
-- **THEN** the photo sits to the right of the heading and paragraph
+- **WHEN** a visitor reaches the hero on a 1440 px wide screen
+- **THEN** the photo sits to the right of the eyebrow and paragraph
 
 #### Scenario: Phone
 
-- **WHEN** a visitor opens the home page on a 390 px wide screen
+- **WHEN** a visitor reaches the hero on a 390 px wide screen
 - **THEN** the photo appears below the paragraph and nothing overflows horizontally
 
 ### Requirement: Hero loads without layout shift
 
-The hero SHALL reserve the photo's space before the image loads, so the text does not move when it
-arrives.
+The intro and the hero SHALL reserve the space of the scene's first frame and of the photo before
+the images load, so the heading and the text do not move when they arrive.
 
 #### Scenario: Slow image
 
-- **WHEN** the photo arrives after the text has been painted
+- **WHEN** the scene's first frame or the photo arrives after the text has been painted
 - **THEN** the heading and paragraph keep their position
 
 ### Requirement: Home page metadata
