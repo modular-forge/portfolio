@@ -138,14 +138,17 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
 
   // Type scale: fluid between a 390 px phone and a 1440 px desktop
-  --text-display: clamp(3.375rem, 2.029rem + 5.524vw, 7rem);
-  --text-h2: clamp(2.5rem, 1.943rem + 2.286vw, 4rem);
-  --text-h3: clamp(1.625rem, 1.486rem + 0.571vw, 2rem);
+  // Display type (Big Shoulders Display, uppercase): hero 56-104 px, section 64 px, title 40 px.
+  --text-display: clamp(3.5rem, 7.4vw, 6.5rem);
+  --text-h2: 4rem;
+  --text-h3: 2.5rem;
+  --text-h4: 2rem; // subsection title (experience: day to day, career)
+  --text-email: clamp(2rem, 5vw, 3.5rem);
   --text-lead: clamp(1.1875rem, 1.071rem + 0.476vw, 1.5rem);
   --text-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
   --text-label: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
-  --text-brand: clamp(1.375rem, 1.304rem + 0.357vw, 1.625rem);
-  --leading-tight: 1.05;
+  --text-brand: clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem);
+  --leading-tight: 0.95;
   --leading-body: 1.6;
 
   // Spacing and layout
@@ -172,6 +175,12 @@
   --frame-offset: 0.875rem; // offset of the decorative frame behind photos, 14 px
   --border: 1.5px;
   --hairline: 1px; // frames and rules of the shell controls, as in the design
+  --frame-border: 2px; // offset frame behind the portrait
+  --radius-frame: 4px; // portrait and its frame
+  --radius-tag: 4px; // technology chips
+  --radius-control: 8px; // header buttons and the language switcher
+  --radius-panel: 10px; // Hearth panels
+  --panel-padding: clamp(1.5rem, 1rem + 2.5vw, 2.25rem);
 
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -230,20 +239,20 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--text-display);
-  letter-spacing: -0.03em;
+  font-weight: 900;
 }
 
 h2 {
   font-size: var(--text-h2);
-  letter-spacing: -0.02em;
 }
 
 h3 {
@@ -298,11 +307,37 @@ html:not(.js) :is(app-theme-toggle, app-motion-toggle, app-section-nav .control)
       inset-block-start: 100%;
       inset-inline: 0;
       z-index: 1;
-      flex-direction: column;
-      align-items: stretch;
-      padding: var(--space-4) var(--page-gutter);
-      border-block: var(--hairline) solid var(--color-ink);
-      background: var(--color-bg);
+      flex-flow: row wrap;
+      gap: 0;
+      align-items: center;
+      padding: var(--space-2) var(--page-gutter) var(--space-5);
+      border-block: var(--hairline) solid var(--color-rule);
+
+      // The panel overlays the page, so the translucent Hearth surface sits on the opaque page colour.
+      background: linear-gradient(var(--color-surface), var(--color-surface)), var(--color-bg);
+    }
+
+    // Phone menu: links are large rows; the toggles become text buttons in a row below them.
+    .menu li:not(.control) {
+      flex: 1 0 100%;
+    }
+
+    .menu a {
+      min-block-size: var(--target-size);
+      padding-block: var(--space-2);
+      font-size: 1.25rem;
+    }
+
+    .menu .control {
+      --toggle-label: inline;
+      --toggle-icon: none;
+      --toggle-padding: var(--space-4);
+
+      margin-block-start: var(--space-3);
+    }
+
+    .menu .control-theme {
+      margin-inline-end: var(--space-3);
     }
 
     .menu:not(.open) {
@@ -483,31 +518,20 @@ html[data-motion='paused'],
 }
 
 // Home page sections (experience, projects…), shared pattern from the canvas: top rule, then the
-// heading and its introduction, side by side from the desktop breakpoint. Each section component
-// puts `.home-section` on its <section> and keeps only its own content styles.
+// heading stacked over its introduction. Each section component puts `.home-section` on its
+// <section> and keeps only its own content styles.
 .home-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
   padding-block: var(--space-8);
   border-block-start: var(--hairline) solid var(--color-rule);
-
-  @media (width >= 64rem) {
-    padding-block: var(--space-9);
-  }
 }
 
 .section-heading {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-
-  @media (width >= 64rem) {
-    display: grid;
-    grid-template-columns: minmax(0, 17.5rem) minmax(0, 47.5rem);
-    gap: var(--space-8);
-    align-items: end;
-  }
+  gap: var(--space-3);
 
   h2 {
     margin: 0;

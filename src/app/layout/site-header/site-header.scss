@@ -2,6 +2,7 @@
   // The phone menu panel (styles.scss) spans the header's full width, gutters included.
   position: relative;
   display: block;
+  inline-size: 100%;
   max-inline-size: var(--content-max);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
@@ -17,14 +18,19 @@
 
 // The brand is not running text: no link underline, just the wordmark.
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
   padding: 0;
   background: none;
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-brand);
   font-weight: 900;
-  line-height: 1.6;
+  letter-spacing: 0.01em;
+  line-height: var(--leading-tight);
   text-decoration: none;
+  text-transform: uppercase;
 
   &:hover,
   &:focus-visible {
@@ -35,6 +41,10 @@
 
 .brand-dot {
   color: var(--color-accent);
+
+  // The display face draws the middle dot very small; enlarge it without growing the line.
+  font-size: 1.6em;
+  line-height: 0;
 }
 
 .controls {

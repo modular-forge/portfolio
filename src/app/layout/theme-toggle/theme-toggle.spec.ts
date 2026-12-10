@@ -61,6 +61,20 @@ describe('ThemeToggle', () => {
     expect(button.querySelector('[data-icon="moon"]')).not.toBeNull();
   });
 
+  it('shows its name as the label for the phone menu, kept out of the accessibility tree', async () => {
+    fakeSystemScheme('light');
+    const { button, settle } = await render();
+    const label = button.querySelector('.toggle-label')!;
+
+    expect(label.textContent?.trim()).toBe(button.getAttribute('aria-label'));
+    expect(label.getAttribute('aria-hidden')).toBe('true');
+
+    button.click();
+    await settle();
+
+    expect(label.textContent?.trim()).toBe('Switch to light theme');
+  });
+
   it('starts from a theme already set on the root element', async () => {
     fakeSystemScheme('light');
     root.setAttribute('data-theme', 'dark');

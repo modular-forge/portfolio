@@ -82,7 +82,7 @@
 
 ## 6. Pages in the approved design
 
-- [ ] 6.1 Restyle the header, hero, experience, education and contact sections to the approved
+- [x] 6.1 Restyle the header, hero, experience, education and contact sections to the approved
       design (design.md §7): display type scale, mono eyebrows, Hearth panels and the portrait
       frame. Verify the existing home and section specs pass, and compare in a browser with the
       approved canvas at 1440 and 390 px in both themes

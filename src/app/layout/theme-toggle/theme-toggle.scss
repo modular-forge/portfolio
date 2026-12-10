@@ -1,4 +1,6 @@
 // Shared: MotionToggle also loads this file (styleUrls), so a change here restyles both buttons.
+// A square icon button; in the phone menu (styles.scss) the custom properties turn it into a text
+// button: the label is shown, the icon hidden and the padding set.
 
 .toggle {
   display: inline-flex;
@@ -6,11 +8,14 @@
   justify-content: center;
   min-block-size: var(--target-size);
   min-inline-size: var(--target-size);
-  padding: 0;
-  border: var(--hairline) solid var(--color-ink);
-  border-radius: 0;
+  padding: 0 var(--toggle-padding, 0);
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
   cursor: pointer;
 
   &:hover {
@@ -18,7 +23,12 @@
   }
 }
 
+.toggle-label {
+  display: var(--toggle-label, none);
+}
+
 svg {
+  display: var(--toggle-icon, block);
   inline-size: var(--icon-size);
   block-size: var(--icon-size);
   fill: none;

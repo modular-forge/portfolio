@@ -7,23 +7,36 @@
   padding-inline: var(--page-gutter);
 }
 
+// A Hearth panel: the case as a card, with its eyebrow, title and four parts.
 .case {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  padding: var(--panel-padding);
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
 }
 
 .case-eyebrow {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  color: var(--color-ink-soft);
-  letter-spacing: 0.06em;
+  color: var(--color-eyebrow);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 h3 {
   margin: 0;
+}
+
+.case h3 {
+  margin-block-end: var(--space-4);
+}
+
+.later h3 {
+  font-size: var(--text-h4);
 }
 
 .parts {
@@ -33,11 +46,7 @@ h3 {
 
   @media (width >= 48rem) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (width >= 64rem) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-6);
+    gap: var(--space-5) var(--space-7);
   }
 }
 
@@ -45,14 +54,13 @@ dt {
   margin-block-end: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 600;
+  color: var(--color-ink-soft);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 dd {
   margin: 0;
-  color: var(--color-ink-soft);
 }
 
 .later {

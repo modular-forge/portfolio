@@ -6,8 +6,8 @@
   align-items: center;
   min-block-size: var(--target-size);
   padding: 0 var(--space-3);
-  border: var(--hairline) solid var(--color-ink);
-  border-radius: 0;
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
   font: inherit;
@@ -41,6 +41,15 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--target-size);
+  background-size: 0 0.16em;
+  color: var(--color-ink);
+  font-weight: 600;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 100%;
+    color: var(--color-link-hover-ink);
+  }
 }
 
 .control {

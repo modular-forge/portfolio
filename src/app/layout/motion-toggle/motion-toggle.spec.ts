@@ -72,6 +72,19 @@ describe('MotionToggle', () => {
     expect(button.getAttribute('aria-label')).toBe('Pause animations');
   });
 
+  it('shows its name as the label for the phone menu, kept out of the accessibility tree', async () => {
+    const { button, settle } = await render();
+    const label = button.querySelector('.toggle-label')!;
+
+    expect(label.textContent?.trim()).toBe(button.getAttribute('aria-label'));
+    expect(label.getAttribute('aria-hidden')).toBe('true');
+
+    button.click();
+    await settle();
+
+    expect(label.textContent?.trim()).toBe('Resume animations');
+  });
+
   it('still switches when the browser blocks storage', async () => {
     const blocked = (): never => {
       throw new DOMException('blocked', 'SecurityError');
