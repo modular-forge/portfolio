@@ -2,13 +2,15 @@
 
 ## 1. Dark-first forge palette
 
-- [ ] 1.1 Update `theme-toggle.spec.ts` and `theme-init.spec.ts` first:
+- [x] 1.1 Update `theme-toggle.spec.ts` first:
       - with no stored choice, a system that prefers light starts light;
       - one that prefers dark, or reports nothing (`matchMedia` missing), starts dark;
+      - a forced theme wins over the system scheme in both directions;
       - the toggle offers the other theme.
 
       Then make `ThemeToggle` read `(prefers-color-scheme: light)` with a dark fallback
-      (design.md §1). Verify both specs pass
+      (design.md §1). `theme-init.js` does not change for the theme, so `theme-init.spec.ts`
+      stays as it is. Verify both specs pass
 - [ ] 1.2 Replace the palette tokens and role mixins in `src/styles.scss` with the forge palette
       and the role table in design.md §2. Make dark the `:root` base, with light under
       `prefers-color-scheme: light` (unless `data-theme='dark'`) and `data-theme='light'`. Add
