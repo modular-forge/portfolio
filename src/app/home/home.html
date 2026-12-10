@@ -7,13 +7,17 @@
     <h1 id="hero-title">
       <span class="visually-hidden">{{ headline }}</span>
       <span aria-hidden="true">
-        <!-- {{ ' ' }} after each word: the template drops the whitespace between elements. -->
-        @for (word of words; track word.index) {
-          <span
-            class="word text-rise"
-            [class.emphasis]="word.emphasis"
-            [style]="'--rise-index: ' + word.index"
-            >{{ word.text }}</span>{{ ' ' }}
+        @for (phrase of phrases; track $index) {
+          <span class="phrase">
+            <!-- {{ ' ' }} after each word: the template drops the whitespace between elements. -->
+            @for (word of phrase.words; track word.index) {
+              <span
+                class="word text-rise"
+                [class.emphasis]="word.emphasis"
+                [style]="'--rise-index: ' + word.index"
+                >{{ word.text }}</span>{{ ' ' }}
+            }
+          </span>
         }
       </span>
     </h1>
