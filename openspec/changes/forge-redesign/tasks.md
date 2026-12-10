@@ -17,7 +17,7 @@
       `--color-eyebrow`. Replace the palette names in `project-gallery.scss`. Verify that
       `npm run lint:styles` passes and that no style still names `--color-indigo`.
       Check in a browser that both themes and both forced states render the approved colours
-- [ ] 1.3 Restyle the link underline, the bold marker and the focus ring to the `visual-theme`
+- [x] 1.3 Restyle the link underline, the bold marker and the focus ring to the `visual-theme`
       delta. Check the contrast pairs of the delta in a browser in both themes (link at rest, on
       hover and on focus; bold text; focus ring)
 

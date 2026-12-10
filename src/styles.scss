@@ -309,15 +309,22 @@ html:not(.js) app-theme-toggle {
   }
 }
 
+// Bold text: a marker band behind its lower half, in full ink so the marker contrast holds in both
+// themes (7.2:1 dark, 12.8:1 light) and inside softer paragraphs. Inside a link it keeps the link
+// colour.
 strong,
 b {
   background-image: linear-gradient(var(--color-mark), var(--color-mark));
   background-repeat: no-repeat;
   background-position: 0 90%;
   background-size: 100% 0.48em;
-  color: inherit;
-  font-weight: 650;
+  color: var(--color-ink);
+  font-weight: 700;
   box-decoration-break: clone;
+
+  a & {
+    color: inherit;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     animation: mark-draw 1.1s 0.7s var(--ease-out) backwards;
