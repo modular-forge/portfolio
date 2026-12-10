@@ -21,7 +21,7 @@ and palette makes the site start and end in one forge.
 - Every piece is rendered twice: lit for the dark theme and lit for the light theme. The page shows
   the one for the active theme, by system preference or by the theme toggle, and loads only that
   one.
-- The layout stays as it is: the pieces keep their order, sizes and container-query steps, and
+- The layout stays as it is: the pieces keep their order and container-query steps, and
   leave as the footer narrows until the forge and the anvil remain.
 - The glow, flames, steam and embers stay as overlays drawn by the page, still under reduced
   motion, the motion toggle and a hidden page, as today.

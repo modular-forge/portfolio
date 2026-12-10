@@ -37,8 +37,8 @@
 ### 1. One transparent image per piece, in the existing layout
 
 - Each piece is rendered alone, on a transparent background, and shown as an `<img>` in its current
-  slot. Its width rule and the container-query steps stay as they are; its height follows the
-  image's proportions.
+  slot, in the same order and with the same container-query steps. Its width comes from the render
+  (§4) and its height follows the image's proportions.
 - Alternative considered: one wide and one narrow full-scene image, as the intro does. Rejected with
   the owner: it loses the gradual steps that `site-shell` requires ("add the other elements as the
   width allows").
@@ -50,10 +50,17 @@
 - The camera is orthographic, with the same tilt for every piece (about 12° down). Pieces rendered
   separately then line up in one row with a consistent view. A perspective camera would show each
   piece from its own vanishing point.
-- The camera is framed to each piece's bounds, with a small margin.
+- The camera is framed to each piece's bounds, with a small margin, at one scale for every piece
+  (400 px per scene unit at 1×, the intro's units). The pieces keep their real proportions to each
+  other instead of each one being stretched to its old drawn width.
+- The forge is the intro's with shorter posts and chimney (`props.forge` parameters, defaults
+  unchanged): at the shared scale the intro's forge would stand twice as tall as the footer's.
 - **Engine:** Cycles, so a shadow-catcher floor bakes each piece's contact shadow into the alpha
   channel. EEVEE (the intro's engine) has no shadow catcher. Twelve stills make Cycles' time
   irrelevant, and the materials are shared, so the look matches.
+- **Light linking:** every light of both themes lights only the pieces; one soft light from straight
+  above is the only one on the floor. The floor then catches only contact shadows, never a long
+  shadow that a piece's crop would cut into a hard edge.
 - **New props in `props.py`, in the same low-poly style:**
   - the tool cabinet: a wooden body, open shelves with tools and two doors;
   - the coal pile: an irregular heap with a few glowing pieces.
@@ -70,18 +77,24 @@
 
 ### 4. Files, sizes and the pieces data
 
-- Each piece is written at 1× and 2× its CSS width:
+- Each piece is written at 1× and 2× its width:
   `public/forge-scene/<theme>/<piece>-<width>.webp`, WebP with alpha, quality 80.
-- The CSS widths in pixels are:
+- The widths at 1×, from the approved sheets, replace the drawing's CSS widths (the row is about
+  1060 px instead of about 1290 px, and the owner kept that size):
 
-  | Piece     | CSS width |
-  | --------- | --------- |
-  | cabinet   | 128       |
-  | coal      | 110       |
-  | forge     | 221       |
-  | anvil     | 196       |
-  | workbench | 340       |
-  | tub       | 153       |
+  | Piece     | Drawing (CSS) | Render (1×) |
+  | --------- | ------------- | ----------- |
+  | cabinet   | 128           | 112         |
+  | coal      | 110           | 140         |
+  | forge     | 221           | 181         |
+  | anvil     | 196           | 127         |
+  | workbench | 340           | 248         |
+  | tub       | 153           | 99          |
+
+  These are the pieces' own widths. Each image adds 6 px of room on every side, so the files and the
+  pieces data are 12 px wider, and the page's gap between images becomes 1rem (16 px + 2 × 6 px keeps
+  the 28 px between pieces of the approved sheets). The container-query steps are recomputed in task
+  2.2 from the pieces data, not from this table.
 
 - The script writes `src/app/layout/forge-scene/forge-scene.pieces.ts`. For each piece it records:
   - both widths and their heights;
@@ -126,7 +139,7 @@
 - **The anvil depends on a model outside the repository** → It is passed by path as for the intro.
   The rendered images are committed, so the site never needs it.
 - **Sharpness at fractional zoom** → 1× and 2× through `srcset` with `sizes` equal to each piece's
-  CSS width; a higher density uses the 2× image.
+  width; a higher density uses the 2× image.
 - **Footer CLS** → Every `<img>` carries `width` and `height` from the pieces data, so its box is
   reserved before load.
 

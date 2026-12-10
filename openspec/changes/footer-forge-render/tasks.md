@@ -2,7 +2,7 @@
 
 ## 1. Render
 
-- [ ] 1.1 Add the tool cabinet and the coal pile to `scripts/forge-intro/props.py` in the intro's
+- [x] 1.1 Add the tool cabinet and the coal pile to `scripts/forge-intro/props.py` in the intro's
       low-poly style (design.md §2), and write `scripts/forge-intro/footer.py`:
       - it builds the six pieces and imports the anvil from `--anvil <path>`;
       - it uses an orthographic camera with the same tilt for every piece and a shadow-catcher floor
@@ -31,7 +31,8 @@
 - [ ] 2.2 In `forge-scene.scss` and `styles.scss`:
       - show each theme's image through the `--scene-dark-display` and `--scene-light-display`
         tokens in the theme mixins (design.md §5);
-      - keep the piece widths and the container-query steps;
+      - size each piece from the pieces data and recompute the container-query steps from the new
+        row width, keeping their order (workbench, then cabinet and tub, then coal);
       - remove the `--scene-*` tokens the drawing used, keeping floor, edge and steam;
       - keep the overlays' motion rules.
 

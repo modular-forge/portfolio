@@ -249,10 +249,10 @@ def bar(length, thickness):
 
 # --- workshop -------------------------------------------------------------------------------
 
-def forge(rng):
+def forge(rng, post_h=0.30, chimney_h=0.22):
     """Brick hearth with a coal bed, an iron hood on four posts and a chimney. Local frame: origin
     at the floor below the hearth's centre, front towards -Y. Returns the object and the fire's
-    position in local coordinates."""
+    position in local coordinates. The footer scene asks for shorter posts and chimney."""
     W, D, H = 0.36, 0.32, 0.26
     bricks = [material('brick', 0.85), material('brick_dark', 0.85)]
     mortar, iron, dark = material('mortar', 0.95), material('iron', 0.55, 0.5), material('iron_dark', 0.6, 0.5)
@@ -299,7 +299,7 @@ def forge(rng):
               T((x, y, H + 0.03 + fh / 2), (rng.uniform(-12, 12), rng.uniform(-12, 12), rng.uniform(0, 72))),
               glow(rng.choice(('peach', 'amber', 'amber', 'lemon')), 9.0))
     # Posts, hood and chimney.
-    post_h, hood_h = 0.30, 0.14
+    hood_h = 0.14
     for sx in (-1, 1):
         for sy in (-1, 1):
             b.add(box((0.024, 0.024, post_h), 0.003), T((sx * (W / 2 - 0.03), sy * (D / 2 - 0.03), H + post_h / 2)), iron)
@@ -311,9 +311,9 @@ def forge(rng):
         b.add(box((0.022, 0.39, 0.03), 0.003), T((s * 0.215, 0, hz + 0.012)), dark)
     for x in (-0.15, -0.05, 0.05, 0.15):
         b.add(ico(0.006), T((x, -0.207, hz + 0.012)), material('wood_dark', 0.5, 0.6))
-    b.add(box((0.12, 0.12, 0.22), 0.004), T((0, 0, hz + hood_h + 0.11)), iron)
+    b.add(box((0.12, 0.12, chimney_h), 0.004), T((0, 0, hz + hood_h + chimney_h / 2)), iron)
     b.add(box((0.14, 0.14, 0.022), 0.003), T((0, 0, hz + hood_h + 0.012)), dark)
-    b.add(box((0.14, 0.14, 0.02), 0.003), T((0, 0, hz + hood_h + 0.215)), dark)
+    b.add(box((0.14, 0.14, 0.02), 0.003), T((0, 0, hz + hood_h + chimney_h - 0.005)), dark)
     return b.finish('forge'), Vector((0, 0, H + 0.06))
 
 
@@ -369,6 +369,71 @@ def workbench(rng, length=0.58, depth=0.27, height=0.31):
     for sx in (-1, 1):
         b.add(box((0.08, 0.006, 0.02), 0.002), T((sx * (length / 2 - 0.02), -depth / 2 - 0.001, height - 0.015)), iron)
     return b.finish('workbench'), height
+
+
+def cabinet(rng, width=0.26, depth=0.14, height=0.46):
+    """Tool cabinet: a plank body with an open upper shelf holding tongs, files and a hammer, and
+    two doors with iron pulls below. Origin at the floor, centred; front towards -Y."""
+    wood = [material('wood', 0.85), material('wood_dark', 0.85)]
+    iron, dark = material('iron', 0.55, 0.55), material('iron_dark', 0.6, 0.5)
+    b = Builder()
+    t = 0.014
+    split = height * 0.55  # top of the doors, bottom of the open shelf
+    # Back, sides, bottom, the shelf board and an overhanging top.
+    b.add(box((width, t, height), 0.002), T((0, depth / 2 - t / 2, height / 2)), wood[1])
+    for s in (-1, 1):
+        b.add(box((t, depth, height), 0.002), T((s * (width / 2 - t / 2), 0, height / 2)), wood[0])
+    b.add(box((width, depth, t), 0.002), T((0, 0, 0.03 + t / 2)), wood[0])
+    b.add(box((width - 2 * t, depth - t, t), 0.002), T((0, -t / 2, split)), wood[0])
+    b.add(box((width + 0.02, depth + 0.02, 0.02), 0.004), T((0, -0.005, height + 0.01)), wood[1])
+    b.add(box((width, 0.02, 0.03), 0.003), T((0, -depth / 2 + 0.01, 0.015)), wood[1])
+    # Doors: two panels with a frame each and an iron pull.
+    dw, dh = (width - 2 * t) / 2 - 0.004, split - 0.03 - t
+    for s in (-1, 1):
+        x = s * (dw / 2 + 0.002)
+        z = 0.03 + t + dh / 2
+        b.add(box((dw, 0.012, dh), 0.003), T((x, -depth / 2 + 0.004, z)), rng.choice(wood))
+        b.add(box((dw - 0.03, 0.004, dh - 0.03), 0.002), T((x, -depth / 2 - 0.004, z)), wood[1])
+        b.add(box((0.008, 0.012, 0.04), 0.002), T((s * 0.016, -depth / 2 - 0.008, z + 0.02)), iron)
+    for s in (-1, 1):
+        for z in (0.08, split - 0.05):
+            b.add(box((0.004, 0.006, 0.024)), T((s * (width / 2 - t - 0.002), -depth / 2 - 0.002, z)), dark)
+    # On the open shelf: tongs and two files standing against the back, a hammer lying in front.
+    base = split + t / 2
+    for i, (x, h, lean) in enumerate(((-0.075, 0.16, 6), (-0.045, 0.15, -4), (0.0, 0.13, 3))):
+        m, piece = between((x, depth / 2 - 0.03, base), (x + math.sin(math.radians(lean)) * h, depth / 2 - 0.035, base + h), 0.009)
+        b.add(piece, m, iron if i == 0 else dark)
+    b.add(box((0.02, 0.012, 0.03), 0.003), T((-0.075, depth / 2 - 0.035, base + 0.15)), iron)
+    for x, h in ((0.05, 0.12), (0.07, 0.11)):
+        b.add(box((0.012, 0.004, h), 0.001), T((x, depth / 2 - 0.03, base + h / 2), (0, 4, 0)), material('steel', 0.4, 0.8, 0.05))
+        b.add(box((0.016, 0.012, 0.035), 0.003), T((x, depth / 2 - 0.03, base + 0.017)), wood[1])
+    m, piece = between((-0.02, -0.01, base + 0.008), (0.1, -0.03, base + 0.008), 0.014)
+    b.add(piece, m, wood[0])
+    b.add(box((0.022, 0.05, 0.022), 0.003), T((0.1, -0.03, base + 0.012)), iron)
+    return b.finish('cabinet')
+
+
+def coal_pile(rng, radius=0.13, height=0.08):
+    """A heap of coal with a few lit pieces on its surface. Origin at the floor, centred. Returns
+    the object and the centre of the lit pieces in local coordinates."""
+    coal = material('coal', 0.9)
+    b = Builder()
+    lit = []
+    for _ in range(140):
+        a = rng.uniform(0, 2 * math.pi)
+        d = radius * math.sqrt(rng.uniform(0, 1))
+        top = height * (1 - (d / radius) ** 1.6)
+        z = rng.uniform(0.35, 1.0) * top
+        r = rng.uniform(0.012, 0.022)
+        b.add(ico(r), T((math.cos(a) * d * 1.25, math.sin(a) * d * 0.8, z + r * 0.5),
+                        (rng.uniform(0, 90), rng.uniform(0, 90), rng.uniform(0, 90))), coal)
+    for _ in range(7):
+        a = rng.uniform(-math.pi, 0)  # on the front half, where the camera sees them
+        d = radius * rng.uniform(0.15, 0.6)
+        p = Vector((math.cos(a) * d * 1.25, math.sin(a) * d * 0.8, height * (1 - (d / radius) ** 1.6) + 0.006))
+        b.add(ico(rng.uniform(0.008, 0.012)), T(p), glow(rng.choice(('peach', 'amber')), 5.0))
+        lit.append(p)
+    return b.finish('coal-pile'), sum(lit, Vector()) / len(lit)
 
 
 # --- things made here, on the workbench ------------------------------------------------------
