@@ -76,6 +76,22 @@
   }
 }
 
+// Sparks in the stage's side margins, over the scene and under the heading: the margin sparks'
+// layer is under the intro's opaque stage, so the intro has its own. The bands (which end before
+// the heading starts) and the sparks are the global `.spark-band` and `.spark` rules.
+.sparks {
+  // The stage is dark in both themes, so its sparks are the dark theme's (styles.scss) in both.
+  --color-spark-1: var(--color-amber);
+  --color-spark-2: var(--color-lemon);
+  --color-spark-3: var(--color-peach);
+  --spark-glow: 10px 2px;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 h1 {
   z-index: 1;
   max-inline-size: var(--measure);

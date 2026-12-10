@@ -154,7 +154,13 @@
 
 - `ForgeIntro` renders its own sparks inside the pinned stage:
   - two side bands, the same width rule as the margin bands, so none sits behind the heading;
-  - 10 sparks per band, from `sparkStyle` with offsets distinct from the margin and footer sparks.
+  - 10 sparks per band, from `sparkStyle` with offsets distinct from the margin and footer sparks
+    (46 on, after the embers' 32 to 45), spread evenly over the stage's height;
+  - the dark theme's spark colours and glow in both themes, since the stage is dark in both: the
+    light theme's sparks are tuned for Ash and look faint on Soot.
+- The band rules (width, sides, when they show) move from `AmbientSparks` into a global
+  `.spark-band` class beside `.spark`, used by both layers, so the clearance before the text is
+  written once.
 - They use the global `.spark` rules: they animate only under `html.js` and without reduced
   motion, they stop with `data-motion="paused"`, and they rest while the page is hidden (`.resting`
   on the intro's host, `injectPageHidden`). They are `aria-hidden` and ignore the pointer.

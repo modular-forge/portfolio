@@ -55,7 +55,7 @@
       Tune the zoom with the blacksmith pass's script at the six sizes of design.md §3, so no phrase
       covers the scene, and show the owner screenshots before keeping the values. Done when the
       owner approves them and phones (390 × 844) are unchanged.
-- [ ] 3.3 Update `forge-intro.spec.ts` first: the stage holds two bands of decorative sparks
+- [x] 3.3 Update `forge-intro.spec.ts` first: the stage holds two bands of decorative sparks
       (`aria-hidden`, deterministic, none focusable), and the host rests while the page is hidden.
       Then add them to the template and styles (design.md §5). Done when the spec passes and, in
       the browser, the sparks run during the intro and stop under reduced motion and paused

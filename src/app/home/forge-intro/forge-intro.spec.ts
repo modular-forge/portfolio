@@ -113,6 +113,78 @@ describe('ForgeIntro', () => {
     });
   });
 
+  describe('sparks', () => {
+    function sparkStyles(host: HTMLElement, band: 'start' | 'end'): (string | null)[] {
+      return [...host.querySelectorAll(`.stage .sparks .spark-band-${band} .spark`)].map((spark) =>
+        spark.getAttribute('style'),
+      );
+    }
+
+    function setVisibility(state: DocumentVisibilityState): void {
+      vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+
+    it('rise in each side margin of the stage: 10 sparks per band', async () => {
+      stubMotionPreference(false);
+      const host = await render();
+
+      expect(sparkStyles(host, 'start')).toHaveLength(10);
+      expect(sparkStyles(host, 'end')).toHaveLength(10);
+    });
+
+    it('are decorative: hidden from assistive technology', async () => {
+      stubMotionPreference(false);
+      const host = await render();
+
+      expect(host.querySelector('.stage .sparks')?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('are placed the same way on every render, each with its position, size, timing and colour', async () => {
+      stubMotionPreference(false);
+      const first = await render();
+      const styles = [...sparkStyles(first, 'start'), ...sparkStyles(first, 'end')];
+      fixture?.destroy();
+      const second = await render();
+
+      expect([...sparkStyles(second, 'start'), ...sparkStyles(second, 'end')]).toEqual(styles);
+      for (const style of styles) {
+        for (const property of [
+          'left',
+          'top',
+          '--size',
+          '--delay',
+          '--duration',
+          '--spark-color',
+        ]) {
+          expect(style).toContain(property);
+        }
+      }
+    });
+
+    it('start resting when the page is already hidden', async () => {
+      stubMotionPreference(false);
+      vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+      const host = await render();
+
+      expect(host.classList.contains('resting')).toBe(true);
+    });
+
+    it('rest while the page is hidden and run again when it is shown', async () => {
+      stubMotionPreference(false);
+      const host = await render();
+      expect(host.classList.contains('resting')).toBe(false);
+
+      setVisibility('hidden');
+      await fixture?.whenStable();
+      expect(host.classList.contains('resting')).toBe(true);
+
+      setVisibility('visible');
+      await fixture?.whenStable();
+      expect(host.classList.contains('resting')).toBe(false);
+    });
+  });
+
   describe('still frame', () => {
     const { wide, tall } = FORGE_INTRO_FRAMES.framings;
 

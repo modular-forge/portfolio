@@ -1,40 +1,10 @@
 // A layer over the whole page, under its content (the shell isolates it), with one band in each
-// side margin. A band ends 14 px before the text starts (the page gutter on narrow screens, the
-// space beside the content on wide ones), so no spark or glow ever sits behind text. The sparks
-// themselves (.spark, their animation and when it runs) are global, shared with the footer embers.
+// side margin. The bands and the sparks themselves (.spark-band, .spark: where they sit, their
+// animation and when it runs) are global, shared with the intro's sparks and the footer embers.
 :host {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-}
-
-.band {
-  position: absolute;
-  inset-block: 0;
-  inline-size: calc(
-    max(var(--page-gutter), (100% - var(--content-max)) / 2 + var(--page-gutter)) - 14px
-  );
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.band-start {
-  inset-inline-start: 0;
-}
-
-.band-end {
-  inset-inline-end: 0;
-}
-
-// The bands show only while the sparks run, and fade out when the visitor pauses them.
-@media (prefers-reduced-motion: no-preference) {
-  :host-context(html.js) .band {
-    opacity: 1;
-  }
-
-  :host-context(html[data-motion='paused']) .band {
-    opacity: 0;
-  }
 }
