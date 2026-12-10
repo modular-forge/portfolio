@@ -1,26 +1,9 @@
-import { Component, DOCUMENT, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { injectPageHidden } from '../page-hidden';
+import { sparkStyle } from '../sparks';
 
 /** Sparks in each side margin. */
 const PER_BAND = 16;
-
-/**
- * Inline style of spark `i`: position in its band, size (3–6 px), timing (2.8–5.6 s, staggered)
- * and one of the theme's three spark colours. `top` is a percentage of the page height.
- */
-function spark(i: number, top: number): string {
-  const left = 10 + ((i * 37) % 80);
-  const size = 3 + (i % 4);
-  const delay = (i * 0.61) % 5;
-  const duration = 2.8 + (i % 5) * 0.7;
-  return [
-    `left: ${left}%`,
-    `top: ${top.toFixed(1)}%`,
-    `--size: ${size}px`,
-    `--delay: ${delay.toFixed(2)}s`,
-    `--duration: ${duration.toFixed(1)}s`,
-    `--spark-color: var(--color-spark-${(i % 3) + 1})`,
-  ].join('; ');
-}
 
 /**
  * One margin band. The vertical position is the square root of an even spread, so the sparks
@@ -28,8 +11,9 @@ function spark(i: number, top: number): string {
  */
 function band(offset: number): readonly string[] {
   return Array.from({ length: PER_BAND }, (_, k) => {
+    const i = k + offset;
     const spread = (((k * 7) % PER_BAND) + 0.5) / PER_BAND;
-    return spark(k + offset, Math.sqrt(spread) * 97);
+    return sparkStyle(i, 10 + ((i * 37) % 80), Math.sqrt(spread) * 97);
   });
 }
 
@@ -52,16 +36,5 @@ function band(offset: number): readonly string[] {
 export class AmbientSparks {
   protected readonly start = band(0);
   protected readonly end = band(PER_BAND);
-  protected readonly resting = signal(false);
-
-  constructor() {
-    const document = inject(DOCUMENT);
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const update = (): void => this.resting.set(document.visibilityState === 'hidden');
-      update();
-      document.addEventListener('visibilitychange', update);
-      destroyRef.onDestroy(() => document.removeEventListener('visibilitychange', update));
-    });
-  }
+  protected readonly resting = injectPageHidden();
 }

@@ -67,14 +67,14 @@
 
 ## 5. Forge scene
 
-- [ ] 5.1 Write `forge-scene.spec.ts` first:
+- [x] 5.1 Write `forge-scene.spec.ts` first:
       - the scene is `aria-hidden`;
       - it contains no focusable element;
       - it draws the forge, coal, anvil, tool cabinet, quench tub and workbench.
 
       Update `site-footer.spec.ts`: the scene comes before the copyright and links, which keep
       working. Verify the specs fail
-- [ ] 5.2 Implement `ForgeScene` (design.md §6) with the 14 rising embers and the warm glow, inside
+- [x] 5.2 Implement `ForgeScene` (design.md §6) with the 14 rising embers and the warm glow, inside
       `SiteFooter`, both themes and the container-query recomposition. Verify the specs pass. In a
       browser, check 1440 (every piece), 768 (coal, forge, anvil) and 320 px (forge and anvil,
       whole, no horizontal scroll, footer links usable), plus still with reduced motion and when

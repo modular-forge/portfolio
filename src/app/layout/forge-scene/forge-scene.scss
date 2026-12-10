@@ -1,0 +1,228 @@
+// The scene is its own size container, so pieces leave as the footer narrows: below 1300 px the
+// workbench, below 1060 px the cabinet and tub, below 640 px the coal; the forge and anvil stay,
+// each at most 46 % of the width. The pieces keep the sizes of the approved design.
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.pieces {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-5) var(--page-gutter) 0;
+}
+
+svg {
+  display: block;
+  block-size: auto;
+}
+
+.cabinet {
+  inline-size: 8rem;
+}
+
+.coal-pile {
+  inline-size: 6.875rem;
+}
+
+.forge {
+  inline-size: 13.8125rem;
+  max-inline-size: 46%;
+}
+
+.anvil {
+  inline-size: 12.25rem;
+  max-inline-size: 46%;
+}
+
+.workbench {
+  inline-size: 21.25rem;
+}
+
+.tub {
+  inline-size: 9.5625rem;
+}
+
+@container (width <= 81.25rem) {
+  .workbench {
+    display: none;
+  }
+}
+
+@container (width <= 66.25rem) {
+  .cabinet,
+  .tub {
+    display: none;
+  }
+}
+
+@container (width <= 40rem) {
+  .coal-pile {
+    display: none;
+  }
+}
+
+.floor {
+  block-size: 1.75rem;
+  border-block-start: 2px solid var(--scene-edge);
+  background: var(--scene-floor);
+}
+
+// Fills and strokes: theme roles for the bodies (styles.scss), palette colours for fire, water and
+// the things on the workbench.
+.body {
+  fill: var(--scene-body);
+}
+
+.face {
+  fill: var(--scene-face);
+}
+
+.panel {
+  fill: var(--scene-panel);
+}
+
+.deep {
+  fill: var(--scene-deep);
+}
+
+.coal {
+  fill: var(--scene-coal);
+}
+
+.edge {
+  stroke: var(--scene-edge);
+}
+
+.line {
+  fill: none;
+  stroke: var(--scene-edge);
+}
+
+.tool {
+  fill: none;
+  stroke: var(--scene-face);
+}
+
+.soot-line {
+  fill: none;
+  stroke: var(--color-soot);
+}
+
+.peach {
+  fill: var(--color-peach);
+}
+
+.amber {
+  fill: var(--color-amber);
+}
+
+.green {
+  fill: var(--color-green);
+}
+
+.nile {
+  fill: var(--color-nile);
+}
+
+.stop-lemon {
+  stop-color: var(--color-lemon);
+}
+
+.stop-amber {
+  stop-color: var(--color-amber);
+}
+
+.stop-peach {
+  stop-color: var(--color-peach);
+}
+
+.steam {
+  fill: none;
+  stroke: var(--scene-steam);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+// Embers rise from the fire over the scene, above the floor. Global .spark styles.
+.embers {
+  position: absolute;
+  inset: 0 0 1.75rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+// The glow, flames, steam and embers move only with JavaScript and without reduced motion; paused
+// by the visitor the scene is still and the embers fade out; hidden, it rests (.resting sets the
+// global --motion-play-state, styles.scss).
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(html.js) {
+    .embers {
+      opacity: 1;
+    }
+
+    .glow {
+      animation: glow 2.6s ease-in-out infinite var(--motion-play-state, running);
+    }
+
+    .flame {
+      animation: glow 1.7s ease-in-out infinite var(--motion-play-state, running);
+    }
+
+    .steam {
+      animation: steam 4.5s ease-in-out infinite var(--motion-play-state, running);
+    }
+
+    .steam-2 {
+      animation-delay: 1.5s;
+    }
+
+    .steam-3 {
+      animation-delay: 3s;
+    }
+  }
+
+  :host-context(html[data-motion='paused']) {
+    .embers {
+      opacity: 0;
+    }
+
+    .glow,
+    .flame,
+    .steam {
+      animation: none;
+    }
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-0.875rem);
+  }
+}

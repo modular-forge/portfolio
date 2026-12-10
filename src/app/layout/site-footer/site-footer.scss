@@ -1,17 +1,25 @@
+// Full width: the forge scene over a warm glow from the fire, then the bar on a panel.
 :host {
   display: block;
-  max-inline-size: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
 }
 
 .footer {
+  background: radial-gradient(70% 120% at 50% 100%, var(--forge-glow), transparent 70%);
+}
+
+.bar {
+  border-block-start: var(--hairline) solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+.bar-content {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-4);
   justify-content: space-between;
-  padding-block: var(--space-6);
-  border-block-start: var(--hairline) solid var(--color-rule);
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-gutter);
   color: var(--color-ink-soft);
   font-family: var(--font-mono);
   font-size: var(--text-label);

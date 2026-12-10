@@ -35,6 +35,24 @@ describe('SiteFooter', () => {
     expect(LINKEDIN_URL).toMatch(/^https:\/\/www\.linkedin\.com\/in\//);
   });
 
+  it('shows the forge scene above the copyright and the links', async () => {
+    const footer = (await render()).querySelector('footer')!;
+    const scene = footer.querySelector('app-forge-scene');
+    const copyright = [...footer.querySelectorAll('span')].find((span) =>
+      span.textContent.includes('modular-forge'),
+    );
+
+    expect(scene).not.toBeNull();
+    expect(copyright).toBeDefined();
+    expect(
+      scene!.compareDocumentPosition(copyright!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      scene!.compareDocumentPosition(footer.querySelector('a.email')!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('is the content-info landmark', async () => {
     expect((await render()).querySelector('footer')).not.toBeNull();
   });

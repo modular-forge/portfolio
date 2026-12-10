@@ -67,6 +67,16 @@
   --color-spark-2: var(--color-lemon);
   --color-spark-3: var(--color-peach);
   --spark-glow: 10px 2px;
+
+  // Forge scene (footer): bodies in translucent Pale Lemon over Soot.
+  --scene-body: rgb(255 239 174 / 10%);
+  --scene-face: rgb(255 239 174 / 20%);
+  --scene-panel: rgb(255 239 174 / 14%);
+  --scene-edge: rgb(255 239 174 / 30%);
+  --scene-deep: var(--color-soot);
+  --scene-coal: rgb(255 239 174 / 7%);
+  --scene-floor: var(--color-hearth);
+  --scene-steam: rgb(255 239 174 / 28%);
 }
 
 @mixin light-roles {
@@ -90,6 +100,16 @@
   --color-spark-2: var(--color-amber);
   --color-spark-3: var(--color-peach);
   --spark-glow: 6px 1px;
+
+  // Forge scene (footer): Soot silhouettes, the workshop seen against the light.
+  --scene-body: rgb(23 17 13 / 86%);
+  --scene-face: rgb(23 17 13 / 68%);
+  --scene-panel: rgb(23 17 13 / 76%);
+  --scene-edge: rgb(23 17 13 / 95%);
+  --scene-deep: var(--color-soot);
+  --scene-coal: rgb(23 17 13 / 90%);
+  --scene-floor: rgb(23 17 13 / 8%);
+  --scene-steam: rgb(23 17 13 / 22%);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -105,6 +125,9 @@
   --color-amber: #ffb454;
   --color-green: #489b6e;
   --color-nile: #bce4e5;
+
+  // Warm light of the fire behind the footer scene (Peach Red at 18 %), in both themes.
+  --forge-glow: rgb(241 90 48 / 18%);
 
   // Families
   // Condensed fallbacks keep the display headings close to the font's width while it loads.
@@ -372,6 +395,80 @@ b {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+// Sparks: the margin sparks (AmbientSparks) and the footer embers (ForgeScene). A glowing dot that
+// appears in about 12 % of its life, rises and fades; only opacity and transform change, so the
+// animation stays on the compositor. Position, size, timing and colour come inline (sparks.ts).
+// They run only with JavaScript and without reduced motion; they stop when the visitor pauses them
+// (data-motion, MotionToggle) and while the page is hidden (.resting on their layer). The stop is
+// an inherited --motion-play-state read inside the animation shorthand, so no selector has to
+// outweigh the rule that starts them (the shorthand would reset a separate animation-play-state).
+.spark {
+  position: absolute;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  background: var(--spark-color);
+  box-shadow: 0 0 var(--spark-glow) var(--spark-color);
+  opacity: 0;
+
+  // Where the margin is only the page gutter, a shorter glow keeps the text clear. In px, like
+  // the margin sparks' 14 px clearance, so both scale together with the text size.
+  @media (width < 76rem) {
+    --spark-glow: 6px 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .spark {
+    animation: spark var(--duration) var(--delay) ease-out infinite
+      var(--motion-play-state, running);
+  }
+
+  html.js .spark.ember {
+    animation-name: ember;
+  }
+}
+
+html[data-motion='paused'],
+.resting {
+  --motion-play-state: paused;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-1.75rem) scale(0.5);
+  }
+}
+
+// Embers rise higher, out of the forge.
+@keyframes ember {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-5.625rem) scale(0.4);
   }
 }
 
