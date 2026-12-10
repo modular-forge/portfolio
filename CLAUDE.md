@@ -203,7 +203,8 @@ scripts/
 ├── check-translations.mjs         # i18n:check: fails on untranslated units
 ├── serve-dist.mjs                 # npm start: serves the production build on localhost, with the CSP
 ├── csp.mjs                        # the site's Content-Security-Policy (single source)
-└── check-csp.mjs                  # postbuild: fails on pages that would break under the CSP
+├── check-csp.mjs                  # postbuild: fails on pages that would break under the CSP
+└── check-hydration.mjs            # postbuild: fails on prerendered pages that would not hydrate
 ```
 
 ## Agents

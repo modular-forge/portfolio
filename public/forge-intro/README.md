@@ -6,6 +6,10 @@ number (`000.webp` …). They are rendered by `scripts/forge-intro/render.py` (w
 `props.py`) in Blender; the OpenSpec change `blacksmith-hero-intro` explains the technique, the
 budget and the fallbacks. This file is not deployed (`angular.json` excludes it from the assets).
 
+The footer's scene in `public/forge-scene/` (one transparent WebP per piece, theme and density) is
+rendered from the same sources by `scripts/forge-intro/footer.py` (OpenSpec change
+`footer-forge-render`), so the sources and licences below cover it too.
+
 ## Sources and licences
 
 Checked on 2026-12-10.

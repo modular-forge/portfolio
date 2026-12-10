@@ -1,112 +1,38 @@
 <div class="pieces">
-  <svg class="cabinet" data-piece="cabinet" viewBox="0 0 150 230" focusable="false">
-    <rect class="body edge" x="10" y="20" width="130" height="210" rx="4" />
-    <rect class="face" x="4" y="12" width="142" height="12" rx="2" />
-    <rect class="deep" x="22" y="36" width="106" height="70" />
-    <rect class="face" x="34" y="56" width="6" height="44" />
-    <rect class="face" x="26" y="46" width="22" height="12" rx="2" />
-    <path class="tool" d="M66 46 L78 100 M88 46 L76 100" stroke-width="4" />
-    <rect class="face" x="100" y="44" width="8" height="56" rx="2" />
-    <rect class="panel" x="22" y="116" width="50" height="100" rx="2" />
-    <rect class="panel" x="78" y="116" width="50" height="100" rx="2" />
-    <circle class="amber" cx="66" cy="166" r="3" />
-    <circle class="amber" cx="84" cy="166" r="3" />
-  </svg>
-
-  <svg class="coal-pile" data-piece="coal" viewBox="0 0 130 60" focusable="false">
-    <path class="coal edge" d="M0 60 Q10 30 30 34 Q42 14 62 24 Q78 8 96 26 Q114 22 130 60 Z" />
-    <circle class="peach glow" cx="40" cy="40" r="2" />
-    <circle class="amber glow" cx="74" cy="30" r="1.6" />
-    <circle class="peach glow" cx="98" cy="42" r="2" />
-  </svg>
-
-  <svg class="forge" data-piece="forge" viewBox="0 0 260 300" focusable="false">
-    <defs>
-      <radialGradient id="forge-scene-fire" cx="50%" cy="60%" r="60%">
-        <stop class="stop-lemon" offset="0" />
-        <stop class="stop-amber" offset=".35" />
-        <stop class="stop-peach" offset=".75" />
-        <stop class="stop-peach" offset="1" stop-opacity="0" />
-      </radialGradient>
-      <radialGradient id="forge-scene-halo" cx="50%" cy="50%" r="50%">
-        <stop class="stop-amber" offset="0" stop-opacity=".55" />
-        <stop class="stop-peach" offset="1" stop-opacity="0" />
-      </radialGradient>
-    </defs>
-    <rect class="body edge" x="110" y="0" width="40" height="72" />
-    <path class="panel edge" d="M60 70 L200 70 L230 130 L30 130 Z" />
-    <rect class="deep" x="40" y="130" width="180" height="32" />
-    <ellipse class="glow" cx="130" cy="146" rx="120" ry="64" fill="url(#forge-scene-halo)" />
-    <path class="amber flame" d="M104 162 Q110 132 120 150 Q126 122 136 148 Q146 132 156 162 Z" />
-    <ellipse class="glow" cx="130" cy="160" rx="62" ry="14" fill="url(#forge-scene-fire)" />
-    <rect class="face" x="10" y="160" width="240" height="14" rx="2" />
-    <rect class="body edge" x="20" y="174" width="220" height="126" />
-    <path
-      class="line"
-      d="M20 206 H240 M20 238 H240 M20 270 H240 M80 174 V206 M150 174 V206 M210 174 V206 M50 206 V238 M120 206 V238 M190 206 V238 M80 238 V270 M150 238 V270 M210 238 V270 M50 270 V300 M120 270 V300 M190 270 V300"
-      stroke-width="1.5"
-    />
-  </svg>
-
-  <svg class="anvil" data-piece="anvil" viewBox="0 0 230 170" focusable="false">
-    <!-- fill-opacity, not opacity: the glow animation drives opacity. -->
-    <ellipse class="peach glow" cx="132" cy="18" rx="54" ry="14" fill-opacity=".35" />
-    <rect class="amber" x="96" y="12" width="70" height="8" rx="3" />
-    <path
-      class="body edge"
-      d="M60 20 L200 20 L200 40 Q190 52 168 56 Q150 62 150 82 L164 100 L70 100 L84 82 Q84 62 66 56 Q40 50 14 28 Q36 22 60 20 Z"
-      stroke-width="1.5"
-    />
-    <rect class="face" x="60" y="20" width="140" height="5" />
-    <rect class="face" x="176" y="6" width="18" height="14" rx="2" />
-    <rect class="panel" x="192" y="10" width="36" height="5" rx="2" />
-    <rect class="panel edge" x="75" y="100" width="80" height="70" rx="4" />
-    <path class="line" d="M75 122 H155 M75 146 H155" />
-  </svg>
-
-  <!-- The things made here: a chip, a video, an app, a web page, a design and a 3D print. -->
-  <svg class="workbench" data-piece="workbench" viewBox="0 0 400 200" focusable="false">
-    <rect class="body edge" x="20" y="78" width="32" height="32" rx="3" stroke-width="1.5" />
-    <rect class="green" x="28" y="86" width="16" height="16" />
-    <path
-      class="line"
-      d="M14 84 H20 M14 94 H20 M14 104 H20 M52 84 H58 M52 94 H58 M52 104 H58"
-      stroke-width="2"
-    />
-    <rect class="deep edge" x="70" y="40" width="92" height="60" rx="4" stroke-width="2" />
-    <path class="peach" d="M106 58 L106 82 L126 70 Z" />
-    <rect class="body" x="110" y="100" width="12" height="10" />
-    <rect class="deep edge" x="178" y="58" width="30" height="52" rx="5" stroke-width="2" />
-    <rect class="amber" x="184" y="68" width="8" height="8" />
-    <rect class="nile" x="196" y="68" width="8" height="8" />
-    <rect class="green" x="184" y="80" width="8" height="8" />
-    <rect class="peach" x="196" y="80" width="8" height="8" />
-    <rect class="panel edge" x="222" y="52" width="84" height="58" rx="3" />
-    <rect class="body" x="222" y="52" width="84" height="10" />
-    <circle class="peach" cx="229" cy="57" r="2" />
-    <circle class="amber" cx="236" cy="57" r="2" />
-    <circle class="green" cx="243" cy="57" r="2" />
-    <path class="line" d="M230 72 H280 M230 80 H292 M230 88 H270 M230 96 H286" stroke-width="3" />
-    <rect class="nile" x="318" y="66" width="44" height="44" opacity=".85" />
-    <path class="soot-line" d="M324 76 H356 M324 84 H350 M324 92 H344" opacity=".4" />
-    <path class="soot-line" d="M326 106 L354 106 L326 78 Z" stroke-width="2" />
-    <path class="amber" d="M368 110 V96 H374 V86 H382 V76 H392 V110 Z" />
-    <path class="soot-line" d="M368 102 H392 M370 92 H392 M376 82 H392" opacity=".35" />
-    <rect class="face" x="0" y="110" width="400" height="14" rx="2" />
-    <rect class="body" x="14" y="124" width="14" height="76" />
-    <rect class="body" x="372" y="124" width="14" height="76" />
-    <rect class="body" x="14" y="176" width="372" height="8" />
-  </svg>
-
-  <svg class="tub" data-piece="tub" viewBox="0 0 180 200" focusable="false">
-    <path class="steam" d="M60 102 Q50 82 62 66 Q74 50 64 32" />
-    <path class="steam steam-2" d="M92 102 Q102 80 90 62 Q80 46 94 24" />
-    <path class="steam steam-3" d="M122 102 Q112 84 124 68" />
-    <path class="body edge" d="M20 110 L160 110 L150 200 L30 200 Z" />
-    <rect class="face" x="24" y="132" width="132" height="6" />
-    <rect class="face" x="28" y="174" width="124" height="6" />
-    <ellipse class="nile" cx="90" cy="112" rx="70" ry="8" opacity=".8" />
-  </svg>
+  @for (piece of pieces; track piece.name) {
+    <div class="piece" [attr.data-piece]="piece.name" [style.--piece-width.px]="piece.width">
+      @for (image of piece.images; track image.theme) {
+        <img
+          [class]="image.theme"
+          loading="lazy"
+          decoding="async"
+          alt=""
+          [attr.width]="piece.width"
+          [attr.height]="piece.height"
+          [attr.sizes]="piece.width + 'px'"
+          [attr.srcset]="image.srcset"
+          [attr.src]="image.src"
+        />
+      }
+      @if (piece.anchor; as anchor) {
+        @if (piece.effect === 'steam') {
+          <svg
+            class="steam-cloud"
+            viewBox="0 0 60 80"
+            focusable="false"
+            [style.left.%]="anchor.x"
+            [style.top.%]="anchor.y"
+          >
+            <path class="steam" d="M18 78 Q10 60 20 46 Q30 32 22 14" />
+            <path class="steam steam-2" d="M32 78 Q42 58 32 42 Q24 28 36 6" />
+            <path class="steam steam-3" d="M46 78 Q38 62 48 48" />
+          </svg>
+        } @else {
+          <span class="glow" [style.left.%]="anchor.x" [style.top.%]="anchor.y"></span>
+        }
+      }
+    </div>
+  }
 </div>
 <div class="floor"></div>
 <div class="embers">
