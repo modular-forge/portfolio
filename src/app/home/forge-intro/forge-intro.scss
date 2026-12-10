@@ -85,6 +85,15 @@ h1 {
   color: var(--color-lemon);
 }
 
+// Where the scene will play, the stage is pinned under the header, which stays on top with scripts
+// (site-header.scss): in the tall framing the heading starts below the header's bar. From the
+// first paint, under the same conditions as the waiting heading below.
+@media (prefers-reduced-motion: no-preference) and (aspect-ratio <= 1) {
+  :host-context(html.js:not([data-motion='paused'])) h1 {
+    padding-block-start: calc(var(--header-height) + var(--space-6));
+  }
+}
+
 .emphasis {
   color: var(--color-peach);
 }

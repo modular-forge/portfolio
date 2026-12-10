@@ -75,10 +75,13 @@
   content (`z-index`). Without scripts it stays in the flow, as today. The scrolled look carries
   the contrast over the dark intro, so a header that sticks without it would be unreadable in the
   light theme.
-- **The scrolled state.** `SiteHeader` watches a one-pixel sentinel at the very top of the page
-  with an `IntersectionObserver`, started in `afterNextRender` (browser only, so hydration is
-  unaffected). It sets `scrolled` while the sentinel is off screen; the host gets `.scrolled`.
-  - `IntersectionObserver` is Baseline Widely available.
+- **The scrolled state.** `SiteHeader` sets `scrolled` while `window.scrollY` is above 0, and
+  the host gets `.scrolled`. A passive `scroll` listener, started in `afterNextRender` (browser only,
+  so hydration is unaffected), updates it; the signal changes only when the page leaves or reaches
+  the top.
+  - This is the fallback the browser guidance gives for scroll-linked looks. It works everywhere and
+    needs no extra element. An `IntersectionObserver` on a sentinel at the top of the page would do
+    the same, but it adds a node to the shell only for this.
   - The rejected alternatives: scroll-state container queries are Limited availability, and
     scroll-driven animations are Newly available. Neither may carry a state that readability
     depends on.
@@ -90,7 +93,19 @@
     scroll anchoring fights it;
   - under `prefers-reduced-motion: reduce` it has no transition;
   - its colours are new tokens in both theme mixins, chosen so the header's text and controls keep
-    4.5:1 over the bar, measured in the browser over the dark intro in the light theme.
+    4.5:1 over the bar, measured in the browser.
+- **Over the intro.** The intro's stage is dark in both themes, so a light bar over it stood out in
+  the light theme. While a part of the page marked `data-dark-backdrop` (today only the intro's
+  section) is under the bar's middle line, the same scroll listener sets `onDark`, and the host
+  gets `.on-dark`. A global rule in `styles.scss` gives that host the dark theme's roles
+  (`dark-roles`, `color-scheme: dark`), so the bar, its text, its controls and the phone menu
+  panel look as in the dark theme. The bar is light again once the intro has scrolled past it.
+  - The check also runs on `resize` and, after each navigation, on the next frame: the intro can
+    move under the bar without a scroll (its height changes with the screen, and going back to the
+    home page can keep the same scroll position).
+  - The check reads two boxes per event, and no style is written in between.
+  - **Rejected:** a separate dark set of bar tokens. The text and controls would need their own
+    overrides too, while the dark roles already carry them.
 - **What stays visible.**
   - `html` gets `scroll-padding-block-start` equal to the header's height plus `--space-3`, so focus
     moved by the keyboard and the browser's own anchor jumps clear the header (WCAG 2.4.11).

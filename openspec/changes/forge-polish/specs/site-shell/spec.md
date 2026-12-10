@@ -59,11 +59,11 @@ tub, then the cabinet as the width allows.
 
 ### Requirement: Header stays in reach
 
-When scripts run, the header SHALL stay at the top of the screen while the visitor scrolls. Once
-the page has scrolled it SHALL turn into a rounded bar with a subtle gradient, and back at the top it
-SHALL look as it does in the page. Its text and controls SHALL keep their contrast over any content,
-and nothing reached from a section link or by keyboard SHALL be hidden under it. Without scripts the
-header SHALL scroll with the page.
+With scripts, the header SHALL stay at the top of the screen. Once the page has scrolled it SHALL
+turn into a rounded bar with a subtle gradient, dark in both themes over the home page's dark intro,
+and back at the top it SHALL look as it does in the page. Its text and controls SHALL keep their
+contrast, and nothing reached from a section link or by keyboard SHALL be hidden under it. Without
+scripts it SHALL scroll with the page.
 
 #### Scenario: Scrolling down a page
 
@@ -79,7 +79,9 @@ header SHALL scroll with the page.
 #### Scenario: Over the intro in the light theme
 
 - **WHEN** a visitor in the light theme scrolls into the home page's dark intro
-- **THEN** the header's text and controls keep at least 4.5:1 contrast against the bar
+- **THEN** the bar turns dark, as in the dark theme, and the header's text and controls keep at
+  least 4.5:1 contrast against it
+- **AND** once the intro has scrolled past the bar, the bar is light again
 
 #### Scenario: Section link
 

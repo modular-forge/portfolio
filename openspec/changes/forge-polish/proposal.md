@@ -16,8 +16,8 @@ blow sooner, and show the forge's sparks while it plays.
   the row: the fire lights the workbench beside it, and the cabinet at the far end is darker.
 - **Sticky header:** the header stays at the top of the screen while the page scrolls. At the top
   of the page it looks as it does today. Once the page has scrolled it turns into a rounded bar
-  with a subtle gradient, with a short transition, so it does not stand out over the content. That
-  includes the dark intro. Section links and keyboard focus never land under it. Without scripts
+  with a subtle gradient, with a short transition, so it does not stand out over the content. Over
+  the dark intro the bar is dark in both themes. Section links and keyboard focus never land under it. Without scripts
   the header scrolls away as today.
 - **Intro framing:** on tablets and desktops the scene is shown larger. Part of the frame's empty
   dark sky is cropped, the space phones need for the heading, so less empty stage is left above
@@ -33,7 +33,7 @@ blow sooner, and show the forge's sparks while it plays.
   - the header's content and controls;
   - the motion and theme toggles' behaviour;
   - any change to the Content-Security-Policy;
-  - new dependencies (none needed: CSS and the browser's `IntersectionObserver` cover the header).
+  - new dependencies (none needed: CSS and a scroll listener cover the header).
 
 ## Capabilities
 
@@ -60,5 +60,5 @@ None.
 - Render tooling: `scripts/forge-intro/footer.py` changes only the pieces' order; the pieces and
   `forge-scene.pieces.ts` are rendered again, relit for their new places.
 - Assets: the same footer images, relit; the intro frames are unchanged.
-- Performance: no new requests. The header's state is one `IntersectionObserver`, and its
+- Performance: no new requests. The header's state is one passive scroll listener, and its
   transition animates only opacity and transform.

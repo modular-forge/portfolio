@@ -16,14 +16,14 @@
 
 ## 2. Sticky header
 
-- [ ] 2.1 Update `site-header.spec.ts` first:
-      - the host gets `.scrolled` when the top sentinel leaves the viewport, and loses it when the
-        sentinel returns (mocked `IntersectionObserver`);
-      - nothing is observed during prerender;
+- [x] 2.1 Update `site-header.spec.ts` first:
+      - the host gets `.scrolled` once the page has scrolled, and loses it back at the top; it
+        starts scrolled on a page opened scrolled, and stops listening once destroyed;
+      - nothing is listened to during prerender (`afterNextRender`);
       - the router's anchor offset is the header's height plus the space.
 
       Then implement it in `SiteHeader` (design.md §2). Done when the spec passes.
-- [ ] 2.2 Styles:
+- [x] 2.2 Styles:
       - in `site-header.scss` and `styles.scss`: sticky only with `html.js`, the scrolled bar's
         layer and its transition (none under reduced motion), the new bar tokens in both theme
         mixins, `--header-height` and `scroll-padding-block-start`;
@@ -32,6 +32,12 @@
       Done when lint passes and, in the browser, the bar keeps 4.5:1 contrast over the intro in
       both themes, a section link lands below the header and the header scrolls away without
       JavaScript.
+- [x] 2.3 Owner's review: the bar is dark over the intro in both themes. First, in
+      `site-header.spec.ts`: the host gets `.on-dark` while a `data-dark-backdrop` element is under
+      the bar's middle line, loses it once that element has scrolled past, follows it after a resize
+      or a navigation that keeps the scroll position, and never gets it at the top. Then mark the intro's section, set `onDark` in `SiteHeader` and add the dark roles to
+      `app-site-header.on-dark` (design.md §2). Done when the spec passes and, in the light theme,
+      the bar and the phone menu are dark over the intro and light past it.
 
 ## 3. Intro
 

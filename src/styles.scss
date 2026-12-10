@@ -74,6 +74,13 @@
   --scene-edge: rgb(255 239 174 / 30%);
   --scene-floor: var(--color-hearth);
   --scene-steam: rgb(255 239 174 / 28%);
+
+  // Header once the page has scrolled: a Hearth-to-Soot bar, almost opaque, so its text keeps its
+  // contrast over anything below it.
+  --header-bar-top: rgb(35 25 19 / 94%);
+  --header-bar-bottom: rgb(23 17 13 / 94%);
+  --header-bar-edge: rgb(255 239 174 / 12%);
+  --header-bar-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
 }
 
 @mixin light-roles {
@@ -104,6 +111,13 @@
   --scene-edge: rgb(23 17 13 / 95%);
   --scene-floor: rgb(23 17 13 / 8%);
   --scene-steam: rgb(23 17 13 / 22%);
+
+  // Header once the page has scrolled: Ash a shade lighter on top and darker below, almost opaque,
+  // so its text keeps its contrast over the page. Over the dark intro it takes the dark roles.
+  --header-bar-top: rgb(248 241 229 / 95%);
+  --header-bar-bottom: rgb(236 224 203 / 95%);
+  --header-bar-edge: rgb(23 17 13 / 10%);
+  --header-bar-shadow: 0 0.5rem 1.5rem rgb(23 17 13 / 12%);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -167,6 +181,12 @@
 
   // Block padding of the header: 16 px on phones up to 28 px on desktop.
   --header-block: clamp(1rem, 0.786rem + 1.071vw, 1.75rem);
+
+  // The header's height (its controls plus that padding): what it covers while it stays on top.
+  // It assumes one row of controls, as the header keeps from 320 px up once its fonts are in;
+  // the router's anchor offset measures the real header instead (SiteHeader).
+  --header-height: calc(var(--target-size) + 2 * var(--header-block));
+  --header-bar-duration: 0.25s; // the header turning into the scrolled bar
   --measure: 38em;
   --target-size: 2.75rem; // minimum touch target, 44 px
   --icon-size: 1.125rem;
@@ -230,6 +250,21 @@ html {
   background: var(--color-bg);
   color: var(--color-ink);
   font-size-adjust: from-font;
+}
+
+// The header's bar over a backdrop that is dark in both themes (the home intro): the dark theme's
+// roles, so in the light theme it looks like the dark one there, text and controls included.
+app-site-header.on-dark {
+  @include dark-roles;
+
+  color-scheme: dark;
+  color: var(--color-ink);
+}
+
+// With scripts the header stays on top (SiteHeader): focus moved by the keyboard and the browser's
+// own jumps to an anchor land below it. The router's anchor scrolling uses the same offset.
+html.js {
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-3));
 }
 
 body {
