@@ -39,6 +39,10 @@ const HEADLINE = [
   host: {
     // Present only while the player runs: the tall section and the phrases waiting for their blow.
     '[attr.data-blow]': 'playing() ? blow() : null',
+    // Each framing's proportions, from the rendered frames: the styles fit the scene's overlay to
+    // the frame as drawn.
+    '[style.--frame-ratio-wide]': 'framings.wide.width / framings.wide.height',
+    '[style.--frame-ratio-tall]': 'framings.tall.width / framings.tall.height',
   },
 })
 export class ForgeIntro {

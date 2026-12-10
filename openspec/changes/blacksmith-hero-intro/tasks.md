@@ -56,7 +56,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 Run `npm start` and go through `/en/` and `/es/`:
+- [x] 6.1 Run `npm start` and go through `/en/` and `/es/`:
       - both themes at 320, 768 and 1440 px;
       - the phrases land on the blows, and scrolling back plays backwards;
       - the header links jump past the intro;
@@ -66,6 +66,9 @@
       - each phrase keeps 4.5:1 contrast on the impact frames.
 
       Fix what fails in the group that owns it
+
+      Done, with one exception: the load-time CLS is not 0, but it predates this change (the live
+      site has it too, from hydration of the lazy route) and is tracked as PF-23.
 - [ ] 6.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass
 
 ## Workflow follow-up

@@ -134,6 +134,18 @@ describe('ForgeIntro', () => {
       expect(source?.getAttribute('width')).toBe(String(tall.width));
       expect(source?.getAttribute('height')).toBe(String(tall.height));
     });
+
+    it('gives the styles each framing’s proportions, to fit the overlay to the drawn frame', async () => {
+      await render();
+      const host = (fixture?.nativeElement as HTMLElement).style;
+
+      expect(Number(host.getPropertyValue('--frame-ratio-wide'))).toBeCloseTo(
+        wide.width / wide.height,
+      );
+      expect(Number(host.getPropertyValue('--frame-ratio-tall'))).toBeCloseTo(
+        tall.width / tall.height,
+      );
+    });
   });
 
   describe('heading', () => {

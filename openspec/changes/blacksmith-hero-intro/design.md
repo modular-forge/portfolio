@@ -142,6 +142,12 @@ Alternative: render in headless Chrome with Three.js. Rejected for lighting qual
   - in the tall framing, the empty top of the frame above the blacksmith's head, with the frame
     anchored to the bottom of the screen. Below the anvil was the first idea, but only about a tenth
     of the tall frame is empty there, too little for the heading on a phone.
+  - The whole frame is always shown (`object-fit: contain`, anchored to the bottom), never cropped:
+    with `cover`, screens of another shape than the frame cut its empty part away and put the lit
+    scene behind the heading (Peach Red fell to about 1.6:1 at 768 and 1440 px). The frames are
+    rendered on Soot, so the stage around them is seamless; an overlay sized to the drawn frame,
+    from each framing's proportions in the frame data, fades the lit floor into the stage at the
+    sides.
 - The text is Pale Lemon with the emphasis in Peach Red, which keeps contrast on Soot in both
   themes.
 

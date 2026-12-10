@@ -187,6 +187,7 @@
   // Forge intro while it plays: the section's height, so the scroll through it plays the frames.
   --intro-scroll-length: 400svh;
   --intro-heading-share: 48%; // wide intro: the heading ends before the middle, where the scene is
+  --intro-edge-fade: 6%; // intro frames: how far in from each side the lit floor fades out
 
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
