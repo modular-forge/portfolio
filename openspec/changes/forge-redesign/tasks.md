@@ -11,7 +11,7 @@
       Then make `ThemeToggle` read `(prefers-color-scheme: light)` with a dark fallback
       (design.md §1). `theme-init.js` does not change for the theme, so `theme-init.spec.ts`
       stays as it is. Verify both specs pass
-- [ ] 1.2 Replace the palette tokens and role mixins in `src/styles.scss` with the forge palette
+- [x] 1.2 Replace the palette tokens and role mixins in `src/styles.scss` with the forge palette
       and the role table in design.md §2. Make dark the `:root` base, with light under
       `prefers-color-scheme: light` (unless `data-theme='dark'`) and `data-theme='light'`. Add
       `--color-eyebrow`. Replace the palette names in `project-gallery.scss`. Verify that

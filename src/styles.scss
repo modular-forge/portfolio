@@ -1,5 +1,5 @@
 // Global styles: fonts, design tokens, themes, base elements, emphasis and motion.
-// Decisions: openspec/changes/design-tokens/design.md. Palette: Haishoku Soukan, March 013.
+// Palette and roles: the visual-theme spec and the forge-redesign design (OpenSpec).
 
 // ---------------------------------------------------------------------------------------------
 // Fonts (self-hosted, Latin subset; sources and licences in public/fonts/README.md)
@@ -53,49 +53,55 @@
 // ---------------------------------------------------------------------------------------------
 // Themes: semantic colour roles built on the raw palette
 // ---------------------------------------------------------------------------------------------
-// Translucent rgb() values mirror the palette hexes (color-mix() is below the Baseline target).
-// --color-accent is decoration only: never text on --color-bg in the light theme (2.9:1).
-@mixin light-roles {
-  --color-bg: var(--color-lemon);
-  --color-surface: var(--color-nile);
-  --color-ink: var(--color-indigo);
-  --color-ink-soft: rgb(5 18 48 / 78%);
-  --color-rule: rgb(5 18 48 / 20%);
-  --color-link: var(--color-indigo);
-  --color-link-line: var(--color-peach);
-  --color-link-hover-ink: var(--color-indigo);
-  --color-mark: var(--color-nile);
-  --color-tag-bg: var(--color-green);
-  --color-tag-ink: var(--color-indigo);
-  --color-accent: var(--color-peach);
-  --color-focus: var(--color-indigo);
-}
-
+// Dark is the primary theme and the base; light applies when the system prefers it or the visitor
+// chooses it. Translucent rgb() values mirror the palette hexes (color-mix() is below the Baseline
+// target). Peach Red, Amber and Green are never text on Ash (Peach Red on Ash is 2.8:1).
 @mixin dark-roles {
-  --color-bg: var(--color-indigo);
-  --color-surface: rgb(188 228 229 / 8%);
+  --color-bg: var(--color-soot);
+  --color-surface: var(--color-hearth);
   --color-ink: var(--color-lemon);
-  --color-ink-soft: rgb(255 239 174 / 80%);
-  --color-rule: rgb(255 239 174 / 20%);
+  --color-ink-soft: rgb(255 239 174 / 78%);
+  --color-rule: rgb(255 239 174 / 16%);
   --color-link: var(--color-peach);
   --color-link-line: var(--color-peach);
-  --color-link-hover-ink: var(--color-indigo);
-  --color-mark: rgb(72 155 110 / 60%);
-  --color-tag-bg: var(--color-green);
-  --color-tag-ink: var(--color-indigo);
+  --color-link-hover-ink: var(--color-soot);
+  --color-mark: rgb(72 155 110 / 50%);
+  --color-tag-bg: rgb(188 228 229 / 12%);
+  --color-tag-ink: var(--color-lemon);
   --color-accent: var(--color-peach);
+  --color-eyebrow: var(--color-amber);
   --color-focus: var(--color-lemon);
+}
+
+@mixin light-roles {
+  --color-bg: var(--color-ash);
+  --color-surface: rgb(23 17 13 / 5%);
+  --color-ink: var(--color-soot);
+  --color-ink-soft: rgb(23 17 13 / 78%);
+  --color-rule: rgb(23 17 13 / 16%);
+  --color-link: var(--color-soot);
+  --color-link-line: var(--color-peach);
+  --color-link-hover-ink: var(--color-soot);
+  --color-mark: rgb(255 180 84 / 50%);
+  --color-tag-bg: rgb(23 17 13 / 7%);
+  --color-tag-ink: var(--color-soot);
+  --color-accent: var(--color-peach);
+  --color-eyebrow: var(--color-soot);
+  --color-focus: var(--color-soot);
 }
 
 // ---------------------------------------------------------------------------------------------
 // Tokens
 // ---------------------------------------------------------------------------------------------
 :root {
-  // Raw palette: use the semantic roles below, not these, in components.
-  --color-indigo: #051230;
-  --color-green: #489b6e;
+  // Raw palette (forge): use the semantic roles above, not these, in components.
+  --color-soot: #17110d;
+  --color-hearth: #231913;
+  --color-ash: #f4ead8;
   --color-lemon: #ffefae;
   --color-peach: #f15a30;
+  --color-amber: #ffb454;
+  --color-green: #489b6e;
   --color-nile: #bce4e5;
 
   // Families
@@ -142,13 +148,15 @@
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  @include light-roles;
+  @include dark-roles;
 
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  @media (prefers-color-scheme: dark) {
-    &:not([data-theme='light']) {
-      @include dark-roles;
+  @media (prefers-color-scheme: light) {
+    &:not([data-theme='dark']) {
+      @include light-roles;
+
+      color-scheme: light;
     }
   }
 
@@ -269,7 +277,7 @@ html:not(.js) app-theme-toggle {
 
 ::selection {
   background: var(--color-peach);
-  color: var(--color-indigo);
+  color: var(--color-soot);
 }
 
 // ---------------------------------------------------------------------------------------------
