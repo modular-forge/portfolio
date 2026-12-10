@@ -93,12 +93,12 @@
 
 ## 7. Integration
 
-- [ ] 7.1 Run `npm start` and go through `/en/` and `/es/` and a project page in both themes at
+- [x] 7.1 Run `npm start` and go through `/en/` and `/es/` and a project page in both themes at
       320, 768 and 1440 px, with reduced motion, with animations paused and with JavaScript off.
       Check the forced themes against the system preference, the remembered pause across a
       language switch, that no page scrolls sideways, and that there are no CSP errors in the
       console. Fix what fails in the group that owns it
-- [ ] 7.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass
+- [x] 7.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass
 
 ## Workflow follow-up
 
