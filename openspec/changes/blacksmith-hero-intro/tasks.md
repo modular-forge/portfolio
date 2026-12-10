@@ -50,7 +50,7 @@
 
 ## 5. Hero after the intro
 
-- [ ] 5.1 Keep the eyebrow, paragraph and photo in the hero (its heading moved to the intro in
+- [x] 5.1 Keep the eyebrow, paragraph and photo in the hero (its heading moved to the intro in
       4.3, so the page keeps one `h1`), make the photo lazy without `fetchpriority`, and update
       `home.spec.ts` and the hero layout styles (home-page delta)
 

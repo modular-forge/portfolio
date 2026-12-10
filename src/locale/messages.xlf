@@ -428,7 +428,7 @@
       </trans-unit>
       <trans-unit id="6782179569610319291" datatype="html">
         <source> Orihuela, Spain · remote or hybrid </source>
-        <note priority="1" from="description">Location and work mode above the home page heading</note>
+        <note priority="1" from="description">Location and work mode shown above the introduction paragraph</note>
         <note priority="1" from="meaning">home eyebrow</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.html</context>
@@ -508,7 +508,7 @@
       </trans-unit>
       <trans-unit id="7622763599576349691" datatype="html">
         <source> I&apos;m <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Jesús García Pérez<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, a software engineer specialised in hybrid apps built with Angular and Ionic, published on the App Store and Google Play. I own each feature end to end, from the interface and the database to the release, and I work with generative AI tools. I&apos;m looking for a team where I can keep doing this, remotely or hybrid near Orihuela. Here are <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;projects&quot;&gt;"/>the projects I&apos;ve built<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;experience&quot;&gt;"/>how I&apos;ve worked on real cases<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> and <x id="START_LINK_2" equiv-text="&lt;a routerLink=&quot;/&quot; fragment=&quot;contact&quot;&gt;"/>how to reach me<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
-        <note priority="1" from="description">Paragraph under the home page heading that introduces the owner</note>
+        <note priority="1" from="description">Paragraph after the forge intro that introduces the owner</note>
         <note priority="1" from="meaning">home introduction</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.html</context>

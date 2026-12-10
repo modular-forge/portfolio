@@ -78,7 +78,9 @@ describe('Home', () => {
     // Space reserved before the image loads (4:5).
     expect(img?.getAttribute('width')).toBe('584');
     expect(img?.getAttribute('height')).toBe('730');
-    expect(img?.getAttribute('fetchpriority')).toBe('high');
+    // Below the intro, whose first frame is the page's first image: loaded lazily, default priority.
+    expect(img?.getAttribute('loading')).toBe('lazy');
+    expect(img?.hasAttribute('fetchpriority')).toBe(false);
     // Desktop column (340 px minus the frame offset), capped portrait on tablets, full width on phones.
     expect(img?.getAttribute('sizes')).toBe(
       '(min-width: 64rem) 326px, (min-width: 25rem) 340px, calc(100vw - 54px)',
