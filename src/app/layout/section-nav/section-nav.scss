@@ -27,6 +27,27 @@
   }
 }
 
+// On the smallest phones the button shows only its icon, so the brand and the header controls
+// keep one row (site-shell); the word stays in the page as the button's accessible name (the
+// declarations of the global .visually-hidden, which cannot be applied by width: keep in sync).
+@media (width < 24rem) {
+  .menu-button {
+    justify-content: center;
+    min-inline-size: var(--target-size);
+    padding: 0;
+  }
+
+  .menu-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .menu {
   display: flex;
   flex-wrap: wrap;

@@ -53,4 +53,9 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
+
+  // With the icon-only menu button (SectionNav), a narrower gap keeps one row from 320 px.
+  @media (width < 24rem) {
+    column-gap: var(--space-2);
+  }
 }
