@@ -10,6 +10,9 @@ const THEMES = ['dark', 'light'] as const;
 
 const ROOT = resolve(process.cwd(), 'public', 'forge-scene');
 
+/** The scene's styles, whose container-query steps follow the rendered widths. */
+const SCSS = 'src/app/layout/forge-scene/forge-scene.scss';
+
 function file(theme: (typeof THEMES)[number], name: string, width: number): string {
   return resolve(ROOT, theme, `${name}-${width}.webp`);
 }
@@ -51,6 +54,31 @@ describe('FORGE_SCENE_PIECES', () => {
 
   it('keeps one folder per theme and nothing else', () => {
     expect(readdirSync(ROOT).sort()).toEqual([...THEMES]);
+  });
+
+  it('hides pieces at container widths where the rest still fit, down to the forge and anvil', () => {
+    // The row in forge-scene.scss: pieces 1rem apart, between the widest page gutters (3rem each,
+    // --page-gutter in styles.scss), at 16px per rem.
+    const rem = 16;
+    const gap = 1 * rem;
+    const gutters = 2 * 3 * rem;
+    const scss = readFileSync(resolve(process.cwd(), SCSS), 'utf8');
+    const steps = [...scss.matchAll(/@container \(width <= ([\d.]+)rem\) \{([^}]*)\}/g)].map(
+      ([, width, body]) => ({
+        width: Number(width) * rem,
+        hides: [...body.matchAll(/\[data-piece='(\w+)'\]/g)].map(([, name]) => name),
+      }),
+    );
+
+    expect(steps.map((step) => step.hides)).toEqual([['workbench'], ['cabinet', 'tub'], ['coal']]);
+    let shown = [...FORGE_SCENE_PIECES];
+    for (const step of steps) {
+      const row =
+        shown.reduce((sum, piece) => sum + piece.width, 0) + gap * (shown.length - 1) + gutters;
+      expect(row, `row above ${step.width}px`).toBeLessThanOrEqual(step.width);
+      shown = shown.filter((piece) => !step.hides.includes(piece.name));
+    }
+    expect(shown.map((piece) => piece.name)).toEqual(['forge', 'anvil']);
   });
 
   describe.each(THEMES)('%s theme', (theme) => {

@@ -5,8 +5,8 @@
 - [x] 1.1 Add the tool cabinet and the coal pile to `scripts/forge-intro/props.py` in the intro's
       low-poly style (design.md §2), and write `scripts/forge-intro/footer.py`:
       - it builds the six pieces and imports the anvil from `--anvil <path>`;
-      - it uses an orthographic camera with the same tilt for every piece and a shadow-catcher floor
-        in Cycles;
+      - it uses an orthographic camera with the same tilt for every piece, in Cycles (the floor
+        and its contact shadows moved to the page, design.md §2);
       - it has the two lightings of design.md §3;
       - `--sheet` renders one review sheet per theme with the six pieces in a row.
 
@@ -19,16 +19,16 @@
 
 ## 2. Footer scene
 
-- [ ] 2.1 Update `forge-scene.spec.ts` first:
+- [x] 2.1 Update `forge-scene.spec.ts` first:
       - each piece, in order, holds two decorative images, one per theme, each with `alt=""`, lazy
         loading, `width` and `height` from the pieces data, and a 1×/2× `srcset`;
       - the scene holds no SVG drawing of the pieces, and nothing focusable;
       - the embers and the resting rule are unchanged.
 
-      Then replace the inline SVGs in `forge-scene.html` with the images and the glow, flame and
-      steam overlays at their anchors (design.md §6). Done when the spec passes.
+      Then replace the inline SVGs in `forge-scene.html` with the images and the glow and steam
+      overlays at their anchors (design.md §6). Done when the spec passes.
 
-- [ ] 2.2 In `forge-scene.scss` and `styles.scss`:
+- [x] 2.2 In `forge-scene.scss` and `styles.scss`:
       - show each theme's image through the `--scene-dark-display` and `--scene-light-display`
         tokens in the theme mixins (design.md §5);
       - size each piece from the pieces data and recompute the container-query steps from the new

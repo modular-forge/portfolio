@@ -66,13 +66,12 @@
   --color-spark-3: var(--color-peach);
   --spark-glow: 10px 2px;
 
-  // Forge scene (footer): bodies in translucent Pale Lemon over Soot.
-  --scene-body: rgb(255 239 174 / 10%);
-  --scene-face: rgb(255 239 174 / 20%);
-  --scene-panel: rgb(255 239 174 / 14%);
+  // Forge scene (footer): the pieces rendered for the dark theme, on a Hearth floor.
+  --scene-dark-display: block;
+  --scene-light-display: none;
+  --scene-glow: rgb(255 180 84 / 45%);
+  --scene-shadow: rgb(0 0 0 / 55%);
   --scene-edge: rgb(255 239 174 / 30%);
-  --scene-deep: var(--color-soot);
-  --scene-coal: rgb(255 239 174 / 7%);
   --scene-floor: var(--color-hearth);
   --scene-steam: rgb(255 239 174 / 28%);
 }
@@ -97,13 +96,12 @@
   --color-spark-3: var(--color-peach);
   --spark-glow: 6px 1px;
 
-  // Forge scene (footer): Soot silhouettes, the workshop seen against the light.
-  --scene-body: rgb(23 17 13 / 86%);
-  --scene-face: rgb(23 17 13 / 68%);
-  --scene-panel: rgb(23 17 13 / 76%);
+  // Forge scene (footer): the pieces rendered for the light theme, in daylight.
+  --scene-dark-display: none;
+  --scene-light-display: block;
+  --scene-glow: rgb(241 90 48 / 22%);
+  --scene-shadow: rgb(23 17 13 / 35%);
   --scene-edge: rgb(23 17 13 / 95%);
-  --scene-deep: var(--color-soot);
-  --scene-coal: rgb(23 17 13 / 90%);
   --scene-floor: rgb(23 17 13 / 8%);
   --scene-steam: rgb(23 17 13 / 22%);
 }

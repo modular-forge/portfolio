@@ -36,15 +36,15 @@ for it. The scene SHALL be hidden from assistive technology and hold no link or 
 
 ### Requirement: Forge scene loads without delaying the page
 
-The footer scene's images SHALL NOT delay the page: they SHALL load only when the footer comes near
-the screen, and only the images for the active theme. Their space SHALL be reserved, so nothing in
-the footer moves when they arrive. Each image SHALL be offered at a size suited to the screen's
-pixel density, and the images of one theme SHALL stay within the weight budget recorded in the
-design.
+The footer scene's images SHALL NOT delay the page. When scripts run, they SHALL load only when the
+footer comes near the screen, and only those of the active theme. Their space SHALL be reserved, so
+nothing in the footer moves when they arrive. Each image SHALL be offered at a size suited to the
+screen's pixel density, and one theme's images SHALL stay within the design's weight budget.
 
 #### Scenario: Opening a long page
 
-- **WHEN** a visitor opens the home page and has not scrolled near the footer
+- **WHEN** a visitor with JavaScript enabled opens the home page and has not scrolled near the
+  footer
 - **THEN** none of the scene's images has been requested
 
 #### Scenario: Reaching the footer
@@ -52,6 +52,12 @@ design.
 - **WHEN** a visitor in the dark theme scrolls to the footer
 - **THEN** only the dark theme's images are requested, and the footer's links and copyright keep
   their position while the images arrive
+
+#### Scenario: No scripts
+
+- **WHEN** a visitor with JavaScript disabled reaches the footer
+- **THEN** the scene shows the images for the system's theme, whole and in place; the images of
+  both themes may have loaded with the page, since browsers do not defer images without scripts
 
 #### Scenario: Images not loaded
 

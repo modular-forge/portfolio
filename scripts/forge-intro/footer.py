@@ -2,9 +2,10 @@
 
 Builds the six pieces of the footer in a row, in the order and with the gaps of the page (tool
 cabinet, coal pile, forge, anvil, workbench with the things made here, quench tub), from the same
-props as the home intro and its generated anvil, at one scale. Each piece is rendered alone, on
-transparency, with its contact shadow caught by the floor (Cycles), under the lighting of each theme:
-the forge fire with a dim fill for the dark theme, daylight with the fire still lit for the light one.
+props as the home intro and its generated anvil, at one scale. Each piece is rendered alone in
+Cycles, on transparency with no floor (the page draws its contact shadow), under the lighting of
+each theme: the forge fire with a dim fill for the dark theme, daylight with the fire still lit for
+the light one.
 
 Usage:
   blender -b --factory-startup --python scripts/forge-intro/footer.py -- \\
@@ -156,14 +157,9 @@ def light(name, kind, rgb, energy, loc, size=0.05, aim=None):
     return o
 
 
-def lights(pieces, fire, coal, bar, middle, span):
-    """Both lightings; `use(theme)` switches between them. Every light but one lights only the
-    pieces, so the floor catches no long shadows that a piece's crop would cut: a soft light from
-    straight above is the only one on the floor, and leaves just the contact shadows."""
-    lit = bpy.data.collections.new('lit')
-    for objs in pieces.values():
-        for o in objs:
-            lit.objects.link(o)
+def lights(fire, coal, bar, middle, span):
+    """Both lightings; `use(theme)` switches between them. A soft light from straight above, in both,
+    models the tops the way the review sheets were approved."""
     common = [
         light('fire', 'POINT', (1.0, 0.42, 0.13), 60.0, fire + Vector((0, -0.02, 0.06)), 0.08),
         light('coal', 'POINT', (1.0, 0.45, 0.15), 1.5, coal + Vector((0, -0.04, 0.05)), 0.04),
@@ -178,9 +174,7 @@ def lights(pieces, fire, coal, bar, middle, span):
         light('sky', 'AREA', (0.85, 0.92, 1.0), 40.0, middle + Vector((0.6, -1.8, 1.2)), 3.0, aim=middle),
     ]
 
-    for o in common + dark + light_theme:
-        o.light_linking.receiver_collection = lit
-    contact = light('contact', 'AREA', (1.0, 1.0, 1.0), 1.0, middle + Vector((0, 0, 1.5)), span, aim=middle - Vector((0, 0, 1)))
+    contact = light('top', 'AREA', (1.0, 1.0, 1.0), 1.0, middle + Vector((0, 0, 1.5)), span, aim=middle - Vector((0, 0, 1)))
     contact.data.shape = 'RECTANGLE'
     contact.data.size_y = 0.8
 
@@ -242,16 +236,6 @@ def setup_render(scene, report):
                 break
             except TypeError:
                 continue
-
-
-def floor(lo, hi):
-    """A floor under the whole row that only catches shadows."""
-    b = props.Builder()
-    b.add(props.box((hi.x - lo.x + 2, hi.y - lo.y + 2, 0.002)), props.T(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, -0.001)),
-          props.material('ground', 0.9))
-    obj = b.finish('floor')
-    obj.is_shadow_catcher = True
-    return obj
 
 
 def camera(scene, lo, hi, report):
@@ -327,9 +311,8 @@ def main(a, report):
     origin = lay_out(pieces)
     world_anchor = {n: origin[n] + p for n, p in anchors.items()}
     lo_all, hi_all = extent([o for n in ORDER for o in pieces[n]])
-    floor(lo_all, hi_all)
     setup_render(scene, report)
-    use = lights(pieces, world_anchor['forge'], world_anchor['coal'], world_anchor['anvil'], (lo_all + hi_all) / 2,
+    use = lights(world_anchor['forge'], world_anchor['coal'], world_anchor['anvil'], (lo_all + hi_all) / 2,
                  hi_all.x - lo_all.x)
     for n in ORDER:
         lo, hi = extent(pieces[n])

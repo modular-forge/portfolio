@@ -23,8 +23,8 @@ and palette makes the site start and end in one forge.
   one.
 - The layout stays as it is: the pieces keep their order and container-query steps, and
   leave as the footer narrows until the forge and the anvil remain.
-- The glow, flames, steam and embers stay as overlays drawn by the page, still under reduced
-  motion, the motion toggle and a hidden page, as today.
+- The glow, steam and embers stay as overlays drawn by the page (the rendered fire has its own
+  flames), still under reduced motion, the motion toggle and a hidden page, as today.
 - The images load lazily, with their space reserved, within a weight budget fixed in the design.
 - New procedural props for the render scripts: the tool cabinet and the coal pile, which the intro
   scene does not have.

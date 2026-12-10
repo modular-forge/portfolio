@@ -55,12 +55,14 @@
   other instead of each one being stretched to its old drawn width.
 - The forge is the intro's with shorter posts and chimney (`props.forge` parameters, defaults
   unchanged): at the shared scale the intro's forge would stand twice as tall as the footer's.
-- **Engine:** Cycles, so a shadow-catcher floor bakes each piece's contact shadow into the alpha
-  channel. EEVEE (the intro's engine) has no shadow catcher. Twelve stills make Cycles' time
-  irrelevant, and the materials are shared, so the look matches.
-- **Light linking:** every light of both themes lights only the pieces; one soft light from straight
-  above is the only one on the floor. The floor then catches only contact shadows, never a long
-  shadow that a piece's crop would cut into a hard edge.
+- **Engine:** Cycles. The materials are shared, so the look matches the intro's EEVEE frames, and
+  twelve stills make the render time irrelevant.
+- **No floor in the renders; the page draws the contact shadow.** The first full render baked a
+  shadow-catcher floor into each image, with light linking so only a soft light from above reached
+  it. Seen at a 12° tilt, though, that floor fills each image's whole background, and the light's
+  broad shadow behind each piece showed as a tinted rectangle around it on the page. The pieces are
+  now rendered on pure transparency, and each one gets a soft elliptical shadow in CSS on the
+  footer's floor strip (a `--scene-shadow` token per theme), which no crop can cut.
 - **New props in `props.py`, in the same low-poly style:**
   - the tool cabinet: a wooden body, open shelves with tools and two doors;
   - the coal pile: an irregular heap with a few glowing pieces.
@@ -121,13 +123,16 @@
 
 ### 6. Overlays drawn by the page
 
-- The glow, flame and steam become small absolutely positioned SVG overlays inside each piece's box,
-  placed at the anchors from the pieces data and sized in percentages of the box. They scale with
-  the piece.
+- The glow and the steam become small absolutely positioned overlays inside each piece's box,
+  placed at the anchors from the pieces data and sized in percentages of the box, so they scale
+  with the piece: the glow is a radial gradient over the fire, the lit coal and the hot bar, and the
+  steam over the tub stays an SVG drawing. No flame is drawn: the rendered fire already has its
+  flames.
 - The embers stay as they are. Their CSS and its motion rules (`html.js`, reduced motion, paused,
   `.resting`) are kept unchanged.
 - The `--scene-*` fill tokens that only the SVG drawing used are removed. `--scene-floor`,
-  `--scene-edge` (the floor's top line) and `--scene-steam` stay.
+  `--scene-edge` (the floor's top line) and `--scene-steam` stay, and `--scene-glow` and
+  `--scene-shadow` are added.
 
 ## Risks / Trade-offs
 
