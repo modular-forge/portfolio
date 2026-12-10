@@ -22,7 +22,7 @@
 
 ## 3. Heading in three phrases
 
-- [ ] 3.1 Update `home.spec.ts` first:
+- [x] 3.1 Update `home.spec.ts` first:
       - the `h1` holds the three phrases in order and reads as one sentence in English and Spanish;
       - the third phrase carries the emphasis;
       - the heading is the page's only `h1`.
@@ -39,7 +39,7 @@
       - all three phrases visible with no player;
       - the player stays off without motion: reduced motion, `data-motion='paused'` and server
         rendering
-- [ ] 4.2 Write the specs for the frame player first: scroll progress to frame index, impact frames
+- [x] 4.2 Write the specs for the frame player first: scroll progress to frame index, impact frames
       to `data-blow`, nearest loaded frame, framing by aspect ratio, and stopping when paused or
       hidden. Then implement the player (design.md §4)
 - [ ] 4.3 Implement the intro component with its styles. The sticky stage, the tall section only
