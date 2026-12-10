@@ -33,9 +33,10 @@ describe('SiteHeader', () => {
     ]);
   });
 
-  it('keeps the theme toggle in the banner, inside the section navigation', async () => {
+  it('keeps the theme and motion toggles in the banner, inside the section navigation', async () => {
     const header = (await render()).querySelector('header')!;
     expect(header.querySelector('nav[aria-label="Sections"] app-theme-toggle')).not.toBeNull();
+    expect(header.querySelector('nav[aria-label="Sections"] app-motion-toggle')).not.toBeNull();
   });
 
   it('links only to the sections that exist on the home page', async () => {

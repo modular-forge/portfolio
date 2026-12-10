@@ -13,7 +13,7 @@
   @media (width >= 64rem) {
     grid-template-columns: minmax(0, 1fr) var(--portrait-width);
     gap: var(--space-8);
-    align-items: end;
+    align-items: center;
     padding-block: var(--space-8) var(--space-9);
   }
 }
@@ -29,25 +29,23 @@
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-label);
+  color: var(--color-eyebrow);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.italic {
-  font-style: italic;
-  font-variation-settings: 'SOFT' 100;
+// The closing words of the headline: Peach Red in the dark theme; Soot with a Peach Red underline
+// in the light theme, where Peach Red cannot be text.
+.emphasis {
+  color: var(--color-emphasis);
+  text-decoration: underline var(--color-emphasis-line) 0.09em;
+  text-underline-offset: 0.1em;
 }
 
 .lead {
-  max-inline-size: 34em;
+  max-inline-size: var(--measure);
   margin: 0;
   color: var(--color-ink-soft);
-  font-size: var(--text-lead);
-  line-height: 1.55;
-
-  strong {
-    color: var(--color-ink);
-  }
 }
 
 // The frame sits behind the photo, offset down and to the right; the margin keeps it on screen.
@@ -62,7 +60,8 @@
     inset: var(--frame-offset) calc(-1 * var(--frame-offset)) calc(-1 * var(--frame-offset))
       var(--frame-offset);
     z-index: -1;
-    border: var(--hairline) solid var(--color-accent);
+    border: var(--frame-border) solid var(--color-accent);
+    border-radius: var(--radius-frame);
     content: '';
   }
 
@@ -71,7 +70,7 @@
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 4 / 5;
-    border: var(--hairline) solid var(--color-ink);
+    border-radius: var(--radius-frame);
     background: var(--color-surface);
     object-fit: cover;
   }

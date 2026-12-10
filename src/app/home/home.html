@@ -11,7 +11,7 @@
         @for (word of words; track word.index) {
           <span
             class="word text-rise"
-            [class.italic]="word.italic"
+            [class.emphasis]="word.emphasis"
             [style]="'--rise-index: ' + word.index"
             >{{ word.text }}</span>{{ ' ' }}
         }

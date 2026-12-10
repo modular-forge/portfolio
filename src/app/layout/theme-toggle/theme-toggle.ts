@@ -16,8 +16,9 @@ const STORAGE_KEY = 'theme';
 /**
  * Switches between the light and the dark theme by setting `data-theme` on the root element, and
  * remembers the choice in the visitor's browser. Until the visitor chooses, it mirrors the system
- * colour scheme. The theme is only known in the browser, so prerendered HTML shows the light state
- * until the first render there; `html.js` (set by theme-init.js) keeps it hidden without JavaScript.
+ * colour scheme: light when the system asks for it, dark otherwise (dark is the primary theme). The
+ * theme is only known in the browser, so prerendered HTML shows the dark state until the first
+ * render there; `html.js` (set by theme-init.js) keeps it hidden without JavaScript.
  */
 @Component({
   selector: 'app-theme-toggle',
@@ -28,7 +29,7 @@ export class ThemeToggle {
   private readonly document = inject(DOCUMENT);
   private readonly root = this.document.documentElement;
   private readonly window = this.document.defaultView;
-  private readonly theme = signal<Theme>('light');
+  private readonly theme = signal<Theme>('dark');
 
   protected readonly isDark = computed(() => this.theme() === 'dark');
   protected readonly label = computed(() =>
@@ -41,9 +42,9 @@ export class ThemeToggle {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const forced = this.root.getAttribute('data-theme');
-      // Every supported browser has matchMedia; test DOMs may not, so treat its absence as light.
-      const system = this.window?.matchMedia?.('(prefers-color-scheme: dark)');
-      const initial = system ? this.schemeOf(system) : 'light';
+      // Every supported browser has matchMedia; test DOMs may not, so treat its absence as dark.
+      const system = this.window?.matchMedia?.('(prefers-color-scheme: light)');
+      const initial = system ? this.schemeOf(system) : 'dark';
       this.theme.set(forced === 'dark' || forced === 'light' ? forced : initial);
       if (!system) return;
 
@@ -67,6 +68,6 @@ export class ThemeToggle {
   }
 
   private schemeOf(query: { matches: boolean }): Theme {
-    return query.matches ? 'dark' : 'light';
+    return query.matches ? 'light' : 'dark';
   }
 }

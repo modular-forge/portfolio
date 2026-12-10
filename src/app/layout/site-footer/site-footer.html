@@ -1,11 +1,16 @@
 <footer class="footer">
-  <span>© {{ year }} modular-forge</span>
-  <!-- Brand names, not translated. -->
-  <ul class="links" role="list">
-    <li>
-      <a class="email" [href]="mailto">{{ email }}</a>
-    </li>
-    <li><a appExternalLink [href]="linkedin">LinkedIn</a></li>
-    <li><a appExternalLink [href]="github">GitHub</a></li>
-  </ul>
+  <app-forge-scene />
+  <div class="bar">
+    <div class="bar-content">
+      <span>© {{ year }} modular-forge</span>
+      <!-- Brand names, not translated. -->
+      <ul class="links" role="list">
+        <li>
+          <a class="email" [href]="mailto">{{ email }}</a>
+        </li>
+        <li><a appExternalLink [href]="linkedin">LinkedIn</a></li>
+        <li><a appExternalLink [href]="github">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>

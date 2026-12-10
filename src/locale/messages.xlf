@@ -172,7 +172,7 @@
       </trans-unit>
       <trans-unit id="2792329694786259555" datatype="html">
         <source>Menu</source>
-        <note priority="1" from="description">Visible text of the button that opens the header menu on phones</note>
+        <note priority="1" from="description">Name of the button that opens the header menu on phones, shown beside its icon except on the smallest screens</note>
         <note priority="1" from="meaning">section navigation</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/section-nav/section-nav.html</context>
@@ -220,7 +220,7 @@
       </trans-unit>
       <trans-unit id="4087982804883613494" datatype="html">
         <source>from idea to store.</source>
-        <note priority="1" from="description">Closing words of the home page heading, shown in italics</note>
+        <note priority="1" from="description">Closing words of the home page heading, shown with emphasis</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.ts</context>
@@ -240,6 +240,14 @@
         <note priority="1" from="meaning">projects carousel</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4417117731102964692" datatype="html">
+        <source>Pause animations</source>
+        <note priority="1" from="description">Accessible name of the animation button while the animations run</note>
+        <note priority="1" from="meaning">motion toggle</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/motion-toggle/motion-toggle.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4441881854348414563" datatype="html">
@@ -450,6 +458,14 @@
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7057928286258705389" datatype="html">
+        <source>Resume animations</source>
+        <note priority="1" from="description">Accessible name of the animation button while the animations are paused</note>
+        <note priority="1" from="meaning">motion toggle</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/motion-toggle/motion-toggle.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7214126935132241634" datatype="html">
         <source>Project website</source>
         <note priority="1" from="description">Link to the website of the project</note>
@@ -580,7 +596,7 @@
       </trans-unit>
       <trans-unit id="8672367778508994683" datatype="html">
         <source>I build mobile and full-stack apps with Angular,</source>
-        <note priority="1" from="description">First part of the home page heading, before the italic words</note>
+        <note priority="1" from="description">First part of the home page heading, before the emphasised words</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.ts</context>

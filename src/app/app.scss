@@ -1,5 +1,8 @@
-// Shell: header, the routed page and footer. The footer stays at the bottom on short pages.
+// Shell: header, the routed page and footer. The footer stays at the bottom on short pages. The
+// shell is positioned and isolated so the ambient sparks span the whole page, under its content.
 :host {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-block-size: 100dvb;

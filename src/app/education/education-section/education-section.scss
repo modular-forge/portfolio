@@ -37,12 +37,23 @@ h4,
   margin: 0;
 }
 
-h4 {
+// The column titles are mono eyebrows; the group titles are plain bold text, as in the canvas.
+h3 {
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 600;
+  font-weight: 400;
+  color: var(--color-eyebrow);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: var(--leading-body);
+}
+
+h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: var(--leading-body);
+  text-transform: none;
 }
 
 ol,

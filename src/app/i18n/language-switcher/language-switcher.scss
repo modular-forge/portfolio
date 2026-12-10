@@ -1,7 +1,9 @@
 // Two cells framed together; the current one is filled. Each cell is a 44 px touch target.
 .switcher {
   display: flex;
-  border: var(--hairline) solid var(--color-ink);
+  overflow: hidden;
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-control);
 }
 
 .cell {

@@ -28,8 +28,8 @@
   min-block-size: var(--target-size);
   min-inline-size: var(--target-size);
   padding: 0;
-  border: var(--hairline) solid var(--color-ink);
-  border-radius: 0;
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
   cursor: pointer;
@@ -43,6 +43,7 @@
   // Only where hover is real: on touch screens it would stay on after a tap.
   @media (hover: hover) {
     &:hover:not(:disabled) {
+      border-color: var(--color-ink);
       background: var(--color-surface);
     }
   }
@@ -84,8 +85,12 @@
   }
 }
 
-// One card at a time on a narrow row, with the edge of the next one in view.
+// One card at a time on a narrow row, with the edge of the next one in view. Positioned so the
+// card's absolutely positioned descendants (the links' visually hidden names) stay inside the
+// scrolling track: otherwise they take .carousel as containing block and widen the page whenever
+// the scroll animation (whose scale also makes a containing block) is off.
 .slide {
+  position: relative;
   display: grid;
   flex: 0 0 85%;
   scroll-snap-align: start;

@@ -15,6 +15,7 @@ describe('theme-init.js', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     root.removeAttribute('data-theme');
+    root.removeAttribute('data-motion');
     root.classList.remove('js');
     localStorage.clear();
   });
@@ -36,12 +37,25 @@ describe('theme-init.js', () => {
     expect(root.hasAttribute('data-theme')).toBe(false);
   });
 
+  it('applies stored paused animations', () => {
+    localStorage.setItem('motion', 'paused');
+    run();
+    expect(root.getAttribute('data-motion')).toBe('paused');
+  });
+
+  it('leaves the animations running without a stored pause', () => {
+    localStorage.setItem('motion', 'running');
+    run();
+    expect(root.hasAttribute('data-motion')).toBe(false);
+  });
+
   it('keeps the system preference when storage is blocked', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new DOMException('blocked', 'SecurityError');
     });
     expect(run).not.toThrow();
     expect(root.hasAttribute('data-theme')).toBe(false);
+    expect(root.hasAttribute('data-motion')).toBe(false);
     expect(root.classList.contains('js')).toBe(true);
   });
 });

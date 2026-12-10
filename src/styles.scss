@@ -1,5 +1,5 @@
 // Global styles: fonts, design tokens, themes, base elements, emphasis and motion.
-// Decisions: openspec/changes/design-tokens/design.md. Palette: Haishoku Soukan, March 013.
+// Palette and roles: the visual-theme spec and the forge-redesign design (OpenSpec).
 
 // ---------------------------------------------------------------------------------------------
 // Fonts (self-hosted, Latin subset; sources and licences in public/fonts/README.md)
@@ -7,22 +7,12 @@
 // root-absolute /fonts/ URL would miss the /en/ and /es/ builds.
 // ---------------------------------------------------------------------------------------------
 @font-face {
-  font-family: Fraunces;
+  font-family: 'Big Shoulders Display';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 700 900;
   font-display: swap;
-  src: url('../public/fonts/fraunces/fraunces-roman-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: Fraunces;
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../public/fonts/fraunces/fraunces-italic-latin.woff2') format('woff2');
+  src: url('../public/fonts/big-shoulders-display/big-shoulders-display-latin.woff2')
+    format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -53,65 +43,112 @@
 // ---------------------------------------------------------------------------------------------
 // Themes: semantic colour roles built on the raw palette
 // ---------------------------------------------------------------------------------------------
-// Translucent rgb() values mirror the palette hexes (color-mix() is below the Baseline target).
-// --color-accent is decoration only: never text on --color-bg in the light theme (2.9:1).
-@mixin light-roles {
-  --color-bg: var(--color-lemon);
-  --color-surface: var(--color-nile);
-  --color-ink: var(--color-indigo);
-  --color-ink-soft: rgb(5 18 48 / 78%);
-  --color-rule: rgb(5 18 48 / 20%);
-  --color-link: var(--color-indigo);
-  --color-link-line: var(--color-peach);
-  --color-link-hover-ink: var(--color-indigo);
-  --color-mark: var(--color-nile);
-  --color-tag-bg: var(--color-green);
-  --color-tag-ink: var(--color-indigo);
-  --color-accent: var(--color-peach);
-  --color-focus: var(--color-indigo);
-}
-
+// Dark is the primary theme and the base; light applies when the system prefers it or the visitor
+// chooses it. Translucent rgb() values mirror the palette hexes (color-mix() is below the Baseline
+// target). Peach Red, Amber and Green are never text on Ash (Peach Red on Ash is 2.8:1).
 @mixin dark-roles {
-  --color-bg: var(--color-indigo);
-  --color-surface: rgb(188 228 229 / 8%);
+  --color-bg: var(--color-soot);
+  --color-surface: var(--color-hearth);
   --color-ink: var(--color-lemon);
-  --color-ink-soft: rgb(255 239 174 / 80%);
-  --color-rule: rgb(255 239 174 / 20%);
+  --color-ink-soft: rgb(255 239 174 / 78%);
+  --color-rule: rgb(255 239 174 / 16%);
   --color-link: var(--color-peach);
   --color-link-line: var(--color-peach);
-  --color-link-hover-ink: var(--color-indigo);
-  --color-mark: rgb(72 155 110 / 60%);
-  --color-tag-bg: var(--color-green);
-  --color-tag-ink: var(--color-indigo);
+  --color-link-hover-ink: var(--color-soot);
+  --color-mark: rgb(72 155 110 / 50%);
+  --color-tag-bg: rgb(188 228 229 / 12%);
+  --color-tag-ink: var(--color-lemon);
   --color-accent: var(--color-peach);
+  --color-eyebrow: var(--color-amber);
+  --color-emphasis: var(--color-peach);
+  --color-emphasis-line: transparent;
   --color-focus: var(--color-lemon);
+  --color-spark-1: var(--color-amber);
+  --color-spark-2: var(--color-lemon);
+  --color-spark-3: var(--color-peach);
+  --spark-glow: 10px 2px;
+
+  // Forge scene (footer): bodies in translucent Pale Lemon over Soot.
+  --scene-body: rgb(255 239 174 / 10%);
+  --scene-face: rgb(255 239 174 / 20%);
+  --scene-panel: rgb(255 239 174 / 14%);
+  --scene-edge: rgb(255 239 174 / 30%);
+  --scene-deep: var(--color-soot);
+  --scene-coal: rgb(255 239 174 / 7%);
+  --scene-floor: var(--color-hearth);
+  --scene-steam: rgb(255 239 174 / 28%);
+}
+
+@mixin light-roles {
+  --color-bg: var(--color-ash);
+  --color-surface: rgb(23 17 13 / 5%);
+  --color-ink: var(--color-soot);
+  --color-ink-soft: rgb(23 17 13 / 78%);
+  --color-rule: rgb(23 17 13 / 16%);
+  --color-link: var(--color-soot);
+  --color-link-line: var(--color-peach);
+  --color-link-hover-ink: var(--color-soot);
+  --color-mark: rgb(255 180 84 / 50%);
+  --color-tag-bg: rgb(23 17 13 / 7%);
+  --color-tag-ink: var(--color-soot);
+  --color-accent: var(--color-peach);
+  --color-eyebrow: var(--color-soot);
+  --color-emphasis: var(--color-soot);
+  --color-emphasis-line: var(--color-peach);
+  --color-focus: var(--color-soot);
+  --color-spark-1: var(--color-peach);
+  --color-spark-2: var(--color-amber);
+  --color-spark-3: var(--color-peach);
+  --spark-glow: 6px 1px;
+
+  // Forge scene (footer): Soot silhouettes, the workshop seen against the light.
+  --scene-body: rgb(23 17 13 / 86%);
+  --scene-face: rgb(23 17 13 / 68%);
+  --scene-panel: rgb(23 17 13 / 76%);
+  --scene-edge: rgb(23 17 13 / 95%);
+  --scene-deep: var(--color-soot);
+  --scene-coal: rgb(23 17 13 / 90%);
+  --scene-floor: rgb(23 17 13 / 8%);
+  --scene-steam: rgb(23 17 13 / 22%);
 }
 
 // ---------------------------------------------------------------------------------------------
 // Tokens
 // ---------------------------------------------------------------------------------------------
 :root {
-  // Raw palette: use the semantic roles below, not these, in components.
-  --color-indigo: #051230;
-  --color-green: #489b6e;
+  // Raw palette (forge): use the semantic roles above, not these, in components.
+  --color-soot: #17110d;
+  --color-hearth: #231913;
+  --color-ash: #f4ead8;
   --color-lemon: #ffefae;
   --color-peach: #f15a30;
+  --color-amber: #ffb454;
+  --color-green: #489b6e;
   --color-nile: #bce4e5;
 
+  // Warm light of the fire behind the footer scene (Peach Red at 18 %), in both themes.
+  --forge-glow: rgb(241 90 48 / 18%);
+
   // Families
-  --font-display: 'Fraunces', georgia, 'Times New Roman', serif;
+  // Condensed fallbacks keep the display headings close to the font's width while it loads.
+  --font-display:
+    'Big Shoulders Display', 'Avenir Next Condensed', 'Arial Narrow', 'Roboto Condensed',
+    sans-serif-condensed, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
 
   // Type scale: fluid between a 390 px phone and a 1440 px desktop
-  --text-display: clamp(3.375rem, 2.029rem + 5.524vw, 7rem);
-  --text-h2: clamp(2.5rem, 1.943rem + 2.286vw, 4rem);
-  --text-h3: clamp(1.625rem, 1.486rem + 0.571vw, 2rem);
+  // Display type (Big Shoulders Display, uppercase): hero 56-104 px, section 64 px, title 40 px.
+  --text-display: clamp(3.5rem, 7.4vw, 6.5rem);
+  --text-h2: 4rem;
+  --text-h3: 2.5rem;
+  --text-h4: 2rem; // subsection title (experience: day to day, career)
+  --text-email: clamp(2rem, 5vw, 3.5rem);
   --text-lead: clamp(1.1875rem, 1.071rem + 0.476vw, 1.5rem);
   --text-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
   --text-label: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
-  --text-brand: clamp(1.375rem, 1.304rem + 0.357vw, 1.625rem);
-  --leading-tight: 1.05;
+  --text-brand: clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem);
+  --leading-tight: 0.95;
   --leading-body: 1.6;
 
   // Spacing and layout
@@ -138,17 +175,26 @@
   --frame-offset: 0.875rem; // offset of the decorative frame behind photos, 14 px
   --border: 1.5px;
   --hairline: 1px; // frames and rules of the shell controls, as in the design
+  --frame-border: 2px; // offset frame behind the portrait
+  --radius-frame: 4px; // portrait and its frame
+  --radius-tag: 4px; // technology chips
+  --radius-control: 8px; // header buttons and the language switcher
+  --radius-panel: 10px; // Hearth panels
+  --radius-pill: 999px; // status pill
+  --panel-padding: clamp(1.5rem, 1rem + 2.5vw, 2.25rem);
 
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  @include light-roles;
+  @include dark-roles;
 
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  @media (prefers-color-scheme: dark) {
-    &:not([data-theme='light']) {
-      @include dark-roles;
+  @media (prefers-color-scheme: light) {
+    &:not([data-theme='dark']) {
+      @include light-roles;
+
+      color-scheme: light;
     }
   }
 
@@ -194,21 +240,20 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 600;
+  font-weight: 800;
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--text-display);
-  letter-spacing: -0.03em;
+  font-weight: 900;
 }
 
 h2 {
   font-size: var(--text-h2);
-  letter-spacing: -0.02em;
 }
 
 h3 {
@@ -235,10 +280,19 @@ time {
   border: 0;
 }
 
-// Without JavaScript the theme toggle could not work, so it is not shown (theme-init.js sets
-// html.js before the first paint).
-html:not(.js) app-theme-toggle {
+// Without JavaScript the toggles could not work, so they are not shown, nor the list items that hold
+// them in the section navigation (theme-init.js sets html.js before the first paint). The motion
+// toggle is also hidden with reduced motion, where the animations never run.
+html:not(.js) :is(app-theme-toggle, app-motion-toggle, app-section-nav .control) {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  app-motion-toggle,
+  // Two classes, to outweigh the section navigation's own encapsulated .control rule.
+  app-section-nav .control.control-motion {
+    display: none;
+  }
 }
 
 // Phone layout of the header's section navigation (SectionNav), only with JavaScript: a menu
@@ -254,11 +308,37 @@ html:not(.js) app-theme-toggle {
       inset-block-start: 100%;
       inset-inline: 0;
       z-index: 1;
-      flex-direction: column;
-      align-items: stretch;
-      padding: var(--space-4) var(--page-gutter);
-      border-block: var(--hairline) solid var(--color-ink);
-      background: var(--color-bg);
+      flex-flow: row wrap;
+      gap: 0;
+      align-items: center;
+      padding: var(--space-2) var(--page-gutter) var(--space-5);
+      border-block: var(--hairline) solid var(--color-rule);
+
+      // The panel overlays the page, so the translucent Hearth surface sits on the opaque page colour.
+      background: linear-gradient(var(--color-surface), var(--color-surface)), var(--color-bg);
+    }
+
+    // Phone menu: links are large rows; the toggles become text buttons in a row below them.
+    .menu li:not(.control) {
+      flex: 1 0 100%;
+    }
+
+    .menu a {
+      min-block-size: var(--target-size);
+      padding-block: var(--space-2);
+      font-size: 1.25rem;
+    }
+
+    .menu .control {
+      --toggle-label: inline;
+      --toggle-icon: none;
+      --toggle-padding: var(--space-4);
+
+      margin-block-start: var(--space-3);
+    }
+
+    .menu .control-theme {
+      margin-inline-end: var(--space-3);
     }
 
     .menu:not(.open) {
@@ -269,7 +349,7 @@ html:not(.js) app-theme-toggle {
 
 ::selection {
   background: var(--color-peach);
-  color: var(--color-indigo);
+  color: var(--color-soot);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -301,15 +381,22 @@ html:not(.js) app-theme-toggle {
   }
 }
 
+// Bold text: a marker band behind its lower half, in full ink so the marker contrast holds in both
+// themes (7.2:1 dark, 12.8:1 light) and inside softer paragraphs. Inside a link it keeps the link
+// colour.
 strong,
 b {
   background-image: linear-gradient(var(--color-mark), var(--color-mark));
   background-repeat: no-repeat;
   background-position: 0 90%;
   background-size: 100% 0.48em;
-  color: inherit;
-  font-weight: 650;
+  color: var(--color-ink);
+  font-weight: 700;
   box-decoration-break: clone;
+
+  a & {
+    color: inherit;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     animation: mark-draw 1.1s 0.7s var(--ease-out) backwards;
@@ -339,17 +426,85 @@ b {
   from {
     opacity: 0;
     transform: translateY(0.35em);
-    font-variation-settings:
-      'wght' 300,
-      'SOFT' 100;
   }
 
   to {
     opacity: 1;
     transform: none;
-    font-variation-settings:
-      'wght' 600,
-      'SOFT' 0;
+  }
+}
+
+// Sparks: the margin sparks (AmbientSparks) and the footer embers (ForgeScene). A glowing dot that
+// appears in about 12 % of its life, rises and fades; only opacity and transform change, so the
+// animation stays on the compositor. Position, size, timing and colour come inline (sparks.ts).
+// They run only with JavaScript and without reduced motion; they stop when the visitor pauses them
+// (data-motion, MotionToggle) and while the page is hidden (.resting on their layer). The stop is
+// an inherited --motion-play-state read inside the animation shorthand, so no selector has to
+// outweigh the rule that starts them (the shorthand would reset a separate animation-play-state).
+.spark {
+  position: absolute;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  background: var(--spark-color);
+  box-shadow: 0 0 var(--spark-glow) var(--spark-color);
+  opacity: 0;
+
+  // Where the margin is only the page gutter, a shorter glow keeps the text clear. In px, like
+  // the margin sparks' 14 px clearance, so both scale together with the text size.
+  @media (width < 76rem) {
+    --spark-glow: 6px 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .spark {
+    animation: spark var(--duration) var(--delay) ease-out infinite
+      var(--motion-play-state, running);
+  }
+
+  html.js .spark.ember {
+    animation-name: ember;
+  }
+}
+
+html[data-motion='paused'],
+.resting {
+  --motion-play-state: paused;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-1.75rem) scale(0.5);
+  }
+}
+
+// Embers rise higher, out of the forge.
+@keyframes ember {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-5.625rem) scale(0.4);
   }
 }
 
@@ -364,31 +519,20 @@ b {
 }
 
 // Home page sections (experience, projects…), shared pattern from the canvas: top rule, then the
-// heading and its introduction, side by side from the desktop breakpoint. Each section component
-// puts `.home-section` on its <section> and keeps only its own content styles.
+// heading stacked over its introduction. Each section component puts `.home-section` on its
+// <section> and keeps only its own content styles.
 .home-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
   padding-block: var(--space-8);
   border-block-start: var(--hairline) solid var(--color-rule);
-
-  @media (width >= 64rem) {
-    padding-block: var(--space-9);
-  }
 }
 
 .section-heading {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-
-  @media (width >= 64rem) {
-    display: grid;
-    grid-template-columns: minmax(0, 17.5rem) minmax(0, 47.5rem);
-    gap: var(--space-8);
-    align-items: end;
-  }
+  gap: var(--space-3);
 
   h2 {
     margin: 0;
