@@ -5,39 +5,44 @@
   display: block;
 }
 
+// A Hearth panel with the cover bleeding to its edges; the other parts keep the panel's padding.
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   block-size: 100%;
-  padding: var(--space-5);
-  border: var(--hairline) solid var(--color-ink);
+  padding-block-end: var(--space-5);
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-panel);
   background: var(--color-surface);
+
+  > :not(.cover-link) {
+    margin-inline: var(--space-5);
+  }
 }
 
-// The cover as a plain block: none of the running-text link underline or hover fill.
+// The cover as a plain block: none of the running-text link underline or hover fill. It bleeds to
+// the card's edges, so the card's border frames it; its top corners follow the card's inner radius
+// (the card itself does not clip, so focus outlines inside it are never cut).
 .cover-link {
+  --cover-border: 0;
+  --cover-radius: calc(var(--radius-panel) - var(--hairline))
+    calc(var(--radius-panel) - var(--hairline)) 0 0;
+
   display: block;
+  margin-block-end: var(--space-2);
   padding: 0;
   background: none;
 }
 
+// The status reads as the card's eyebrow.
 .status {
-  align-self: start;
   margin: 0;
-  padding: var(--space-1) var(--space-3);
-  border: var(--hairline) solid var(--color-ink);
-  background: var(--color-bg);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  color: var(--color-eyebrow);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-
-  &.published {
-    background: var(--color-tag-bg);
-    color: var(--color-tag-ink);
-  }
 }
 
 h3,

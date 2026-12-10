@@ -28,8 +28,8 @@
   min-block-size: var(--target-size);
   min-inline-size: var(--target-size);
   padding: 0;
-  border: var(--hairline) solid var(--color-ink);
-  border-radius: 0;
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
   cursor: pointer;
@@ -43,6 +43,7 @@
   // Only where hover is real: on touch screens it would stay on after a tap.
   @media (hover: hover) {
     &:hover:not(:disabled) {
+      border-color: var(--color-ink);
       background: var(--color-surface);
     }
   }

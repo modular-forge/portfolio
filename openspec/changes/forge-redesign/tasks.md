@@ -86,7 +86,7 @@
       design (design.md §7): display type scale, mono eyebrows, Hearth panels and the portrait
       frame. Verify the existing home and section specs pass, and compare in a browser with the
       approved canvas at 1440 and 390 px in both themes
-- [ ] 6.2 Restyle the project cards and carousel controls (no behaviour change) and the detail
+- [x] 6.2 Restyle the project cards and carousel controls (no behaviour change) and the detail
       page (status pill, gallery viewer, thumbnails, facts, pager). Verify the existing carousel,
       card, detail and gallery specs pass, and compare in a browser with the approved canvas at
       1440 and 390 px

@@ -3,6 +3,9 @@
   --badge-height: 3rem;
   --cover-ratio: 21 / 9;
 
+  // Grows with the viewport so a name that wraps still fits the short phone cover.
+  --cover-name-size: clamp(var(--text-h3), 12vw, var(--text-h2));
+
   display: block;
   max-inline-size: var(--content-max);
   margin-inline: auto;
@@ -40,17 +43,16 @@ h1,
   text-transform: uppercase;
 }
 
+// A mono pill outlined in the eyebrow colour; a published project's pill is also filled.
 .status {
   padding: var(--space-1) var(--space-3);
-  border: var(--hairline) solid var(--color-ink);
-  background: var(--color-bg);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--color-ink);
+  border: var(--hairline) solid var(--color-eyebrow);
+  border-radius: var(--radius-pill);
+  color: var(--color-eyebrow);
+  letter-spacing: 0.08em;
 
   &.published {
     background: var(--color-tag-bg);
-    color: var(--color-tag-ink);
   }
 }
 
@@ -92,7 +94,8 @@ h1 {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 600;
+  font-weight: 400;
+  color: var(--color-eyebrow);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 
@@ -140,6 +143,21 @@ h1 {
   border-block-start: var(--hairline) solid var(--color-rule);
 }
 
+// The links to the neighbouring projects are display type, as in the canvas.
+.previous,
+.next {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+
+  @media (width >= 48rem) {
+    font-size: var(--text-h3);
+  }
+}
+
 .next {
   margin-inline-start: auto;
+  text-align: end;
 }

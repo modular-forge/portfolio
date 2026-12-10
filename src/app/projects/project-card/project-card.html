@@ -9,7 +9,7 @@
     <app-project-cover [cover]="project().cover" [name]="project().name" />
   </a>
 
-  <p class="status" [class.published]="project().status === 'published'">{{ status() }}</p>
+  <p class="status">{{ status() }}</p>
   <h3>{{ project().name }}</h3>
   <p class="summary">{{ summary() }}</p>
 
