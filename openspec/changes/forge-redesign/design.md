@@ -57,22 +57,24 @@ The palette names are replaced: `--color-soot` `#17110d`, `--color-hearth` `#231
 `#ffb454`, `--color-green` `#489b6e` and `--color-nile` `#bce4e5`. The roles keep their names, so
 components do not change:
 
-| Role                   | Dark                        | Light                     |
-| ---------------------- | --------------------------- | ------------------------- |
-| `--color-bg`           | soot                        | ash                       |
-| `--color-surface`      | hearth                      | soot 5 %                  |
-| `--color-ink`          | lemon                       | soot                      |
-| `--color-ink-soft`     | lemon 78 %                  | soot 78 %                 |
-| `--color-rule`         | lemon 16 %                  | soot 16 %                 |
-| `--color-link`         | peach                       | soot                      |
-| `--color-link-line`    | peach                       | peach                     |
-| `--color-link-hover-ink` | soot                      | soot                      |
-| `--color-mark`         | green 50 %                  | amber 50 %                |
-| `--color-tag-bg`       | nile 12 %                   | soot 7 %                  |
-| `--color-tag-ink`      | lemon                       | soot                      |
-| `--color-accent`       | peach                       | peach                     |
-| `--color-eyebrow` (new) | amber                      | soot                      |
-| `--color-focus`        | lemon                       | soot                      |
+| Role                          | Dark        | Light      |
+| ----------------------------- | ----------- | ---------- |
+| `--color-bg`                  | soot        | ash        |
+| `--color-surface`             | hearth      | soot 5 %   |
+| `--color-ink`                 | lemon       | soot       |
+| `--color-ink-soft`            | lemon 78 %  | soot 78 %  |
+| `--color-rule`                | lemon 16 %  | soot 16 %  |
+| `--color-link`                | peach       | soot       |
+| `--color-link-line`           | peach       | peach      |
+| `--color-link-hover-ink`      | soot        | soot       |
+| `--color-mark`                | green 50 %  | amber 50 % |
+| `--color-tag-bg`              | nile 12 %   | soot 7 %   |
+| `--color-tag-ink`             | lemon       | soot       |
+| `--color-accent`              | peach       | peach      |
+| `--color-eyebrow` (new)       | amber       | soot       |
+| `--color-emphasis` (new)      | peach       | soot       |
+| `--color-emphasis-line` (new) | transparent | peach      |
+| `--color-focus`               | lemon       | soot       |
 
 Contrast was computed for every text pair (`visual-theme` delta). The weakest ones are Peach Red
 links on Hearth (5.1:1) and Pale Lemon on 60 % Green over Soot (5.9:1). The marker uses 50 %, which

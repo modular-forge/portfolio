@@ -29,13 +29,18 @@ describe('Home', () => {
     expect(spoken).toBe('I build mobile and full-stack apps with Angular, from idea to store.');
   });
 
-  it('shows the heading word by word, with the closing words in italics', async () => {
+  it('shows the heading word by word, with the closing words emphasised', async () => {
     const words = [...(await render()).querySelectorAll('h1 [aria-hidden] .word')];
     expect(words.map((word) => word.textContent.trim()).join(' ')).toBe(
       'I build mobile and full-stack apps with Angular, from idea to store.',
     );
-    const italic = words.filter((word) => word.classList.contains('italic'));
-    expect(italic.map((word) => word.textContent.trim())).toEqual(['from', 'idea', 'to', 'store.']);
+    const emphasised = words.filter((word) => word.classList.contains('emphasis'));
+    expect(emphasised.map((word) => word.textContent.trim())).toEqual([
+      'from',
+      'idea',
+      'to',
+      'store.',
+    ]);
     expect(words[3].getAttribute('style')).toContain('--rise-index: 3');
   });
 

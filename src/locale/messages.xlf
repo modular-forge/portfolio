@@ -220,7 +220,7 @@
       </trans-unit>
       <trans-unit id="4087982804883613494" datatype="html">
         <source>from idea to store.</source>
-        <note priority="1" from="description">Closing words of the home page heading, shown in italics</note>
+        <note priority="1" from="description">Closing words of the home page heading, shown with emphasis</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.ts</context>
@@ -580,7 +580,7 @@
       </trans-unit>
       <trans-unit id="8672367778508994683" datatype="html">
         <source>I build mobile and full-stack apps with Angular,</source>
-        <note priority="1" from="description">First part of the home page heading, before the italic words</note>
+        <note priority="1" from="description">First part of the home page heading, before the emphasised words</note>
         <note priority="1" from="meaning">home headline</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.ts</context>

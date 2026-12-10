@@ -29,7 +29,7 @@
       command in `public/fonts/README.md`. Verify that `npm run build` serves the file from the
       site's own origin and that the licence is published under `fonts/big-shoulders-display/` in
       both locales
-- [ ] 2.2 Ask the user, then delete `public/fonts/fraunces/` and its `@font-face` rules. Replace
+- [x] 2.2 Ask the user, then delete `public/fonts/fraunces/` and its `@font-face` rules. Replace
       the italic emphasis in the brand and the hero's closing words with the colour or underline
       emphasis (design.md §3), keeping the translation units' text and meaning. Verify that
       `npm run i18n:check` passes, that `home.spec.ts` still reads the heading as one sentence,

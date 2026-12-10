@@ -22,9 +22,7 @@
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-brand);
-  font-style: italic;
-  font-variation-settings: 'SOFT' 100;
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1.6;
   text-decoration: none;
 
@@ -37,7 +35,6 @@
 
 .brand-dot {
   color: var(--color-accent);
-  font-style: normal;
 }
 
 .controls {
