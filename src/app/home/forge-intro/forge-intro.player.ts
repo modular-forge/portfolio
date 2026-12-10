@@ -43,9 +43,22 @@ export function scrollProgress(top: number, height: number, viewportHeight: numb
   return distance > 0 ? clamp(-top / distance, 0, 1) : 0;
 }
 
-/** The frame shown at a scroll progress, from the first to the last of `count`. */
-export function frameAt(progress: number, count: number): number {
-  return Math.round(clamp(progress, 0, 1) * (count - 1));
+/**
+ * Share of the scroll progress that plays the run-up, the hammer's first rise up to the first
+ * impact. The rendered run-up is a long stretch of the sequence; played in proportion, it held the
+ * first blow back for most of a screen of scrolling (design.md §4).
+ */
+export const RUN_UP_SHARE = 0.08;
+
+/**
+ * The frame shown at a scroll progress, from the first to the last of `count`: frames 0 to
+ * `firstImpact` over the first `RUN_UP_SHARE` of the progress, then the rest linearly.
+ */
+export function frameAt(progress: number, count: number, firstImpact: number): number {
+  const p = clamp(progress, 0, 1);
+  if (p <= RUN_UP_SHARE) return Math.round((p / RUN_UP_SHARE) * firstImpact);
+  const rest = (p - RUN_UP_SHARE) / (1 - RUN_UP_SHARE);
+  return Math.round(firstImpact + rest * (count - 1 - firstImpact));
 }
 
 /** How many of the impact frames a frame has reached. */
@@ -198,7 +211,8 @@ export class FramePlayer {
     if (framing !== this.framing) this.useFraming(framing);
 
     const { top, height } = this.options.section.getBoundingClientRect();
-    this.frame = frameAt(scrollProgress(top, height, this.view.innerHeight), count);
+    const progress = scrollProgress(top, height, this.view.innerHeight);
+    this.frame = frameAt(progress, count, impacts[0] ?? 0);
     const blow = blowAt(this.frame, impacts);
     if (blow !== this.blow) {
       this.blow = blow;

@@ -2,12 +2,14 @@ import {
   FramePlayer,
   PlayerState,
   blowAt,
+  RUN_UP_SHARE,
   frameAt,
   framingFor,
   loadOrder,
   nearestLoaded,
   scrollProgress,
 } from './forge-intro.player';
+import { FORGE_INTRO_FRAMES } from './forge-intro.frames';
 
 const FRAMES = {
   count: 10,
@@ -30,16 +32,32 @@ describe('scrollProgress', () => {
 });
 
 describe('frameAt', () => {
-  it('maps the scroll progress to the nearest frame, first to last', () => {
-    expect(frameAt(0, 10)).toBe(0);
-    expect(frameAt(0.5, 10)).toBe(5);
-    expect(frameAt(0.52, 10)).toBe(5);
-    expect(frameAt(1, 10)).toBe(9);
+  it('plays the run-up to the first impact over the first 8 % of the progress', () => {
+    expect(RUN_UP_SHARE).toBe(0.08);
+    expect(frameAt(0, 10, 3)).toBe(0);
+    expect(frameAt(0.06, 10, 3)).toBe(2);
+    expect(frameAt(0.08, 10, 3)).toBe(3);
+  });
+
+  it('plays the rest from the first impact to the last frame, linearly', () => {
+    expect(frameAt(0.54, 10, 3)).toBe(6);
+    expect(frameAt(1, 10, 3)).toBe(9);
   });
 
   it('stays within the sequence', () => {
-    expect(frameAt(-0.2, 10)).toBe(0);
-    expect(frameAt(1.4, 10)).toBe(9);
+    expect(frameAt(-0.2, 10, 3)).toBe(0);
+    expect(frameAt(1.4, 10, 3)).toBe(9);
+  });
+
+  it('reaches every blow of the rendered intro at its progress', () => {
+    const { count, impacts } = FORGE_INTRO_FRAMES;
+    const progressOf = (impact: number): number =>
+      RUN_UP_SHARE + ((1 - RUN_UP_SHARE) * (impact - impacts[0])) / (count - 1 - impacts[0]);
+
+    for (const impact of impacts) {
+      expect(frameAt(progressOf(impact), count, impacts[0])).toBe(impact);
+      expect(frameAt(progressOf(impact) - 0.01, count, impacts[0])).toBeLessThan(impact);
+    }
   });
 });
 
@@ -101,6 +119,12 @@ function frameName(frame: number): string {
 }
 
 const ALL = Array.from({ length: 10 }, (_, i) => i);
+
+/**
+ * The section's top, with 2000 px of scroll through it, where frame 5 of 0 to 9 shows: the run-up
+ * (frames 0 to 3) takes the first 8 %, frames 3 to 9 the rest.
+ */
+const FRAME_5_TOP = -773;
 
 describe('FramePlayer', () => {
   let states: PlayerState[];
@@ -242,8 +266,8 @@ describe('FramePlayer', () => {
     await loadAll();
     drawn = [];
 
-    // 1000 px of 2000 px of scroll: frame 5 of 0 to 9, the second blow.
-    scrollSectionTo(-1000);
+    // About 39 % of 2000 px of scroll: frame 5 of 0 to 9, the second blow.
+    scrollSectionTo(FRAME_5_TOP);
     expect(drawn).toEqual(['forge-intro/wide/005.webp']);
     expect(states.at(-1)).toEqual({ playing: true, blow: 2 });
 
@@ -262,7 +286,7 @@ describe('FramePlayer', () => {
     await loadAll();
     drawn = [];
 
-    top = -1000;
+    top = FRAME_5_TOP;
     window.dispatchEvent(new Event('scroll'));
     window.dispatchEvent(new Event('scroll'));
     window.dispatchEvent(new Event('scroll'));
@@ -270,14 +294,14 @@ describe('FramePlayer', () => {
     expect(frameCallbacks).toHaveLength(1);
 
     nextFrame();
-    scrollSectionTo(-1010);
+    scrollSectionTo(FRAME_5_TOP - 10);
     expect(drawn).toEqual(['forge-intro/wide/005.webp']);
   });
 
   it('measures again once the section has grown for playing', async () => {
     // One screen tall until the page lays it out for playing, and already scrolled into.
     height = 1000;
-    top = -1000;
+    top = FRAME_5_TOP;
     start();
     await loadAll();
     drawn = [];
@@ -293,7 +317,7 @@ describe('FramePlayer', () => {
     await load(6);
     drawn = [];
 
-    scrollSectionTo(-1000);
+    scrollSectionTo(FRAME_5_TOP);
     expect(drawn).toEqual(['forge-intro/wide/006.webp']);
 
     await load(5);
@@ -306,7 +330,7 @@ describe('FramePlayer', () => {
     await settle('fail', [5]);
     drawn = [];
 
-    scrollSectionTo(-1000);
+    scrollSectionTo(FRAME_5_TOP);
     expect(drawn).toEqual(['forge-intro/wide/004.webp']);
     expect(requests(5)).toBe(1);
   });
@@ -349,7 +373,7 @@ describe('FramePlayer', () => {
     await vi.waitFor(() => expect(states.at(-1)).toEqual({ playing: false, blow: 0 }));
 
     drawn = [];
-    scrollSectionTo(-1000);
+    scrollSectionTo(FRAME_5_TOP);
     expect(drawn).toEqual([]);
 
     root.removeAttribute('data-motion');
@@ -388,7 +412,7 @@ describe('FramePlayer', () => {
     drawn = [];
 
     setVisibility('hidden');
-    scrollSectionTo(-1000);
+    scrollSectionTo(FRAME_5_TOP);
     expect(drawn).toEqual([]);
 
     setVisibility('visible');
@@ -405,7 +429,7 @@ describe('FramePlayer', () => {
     const created = FakeImage.created.length;
 
     await load(1);
-    scrollSectionTo(-1000);
+    scrollSectionTo(FRAME_5_TOP);
     expect(drawn).toEqual([]);
     expect(FakeImage.created).toHaveLength(created);
     expect(states).toEqual([

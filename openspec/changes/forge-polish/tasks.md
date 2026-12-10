@@ -41,7 +41,7 @@
 
 ## 3. Intro
 
-- [ ] 3.1 Update `forge-intro.player.spec.ts` first:
+- [x] 3.1 Update `forge-intro.player.spec.ts` first:
       - `frameAt` plays frames 0 to the first impact over the first 8 % of the progress, then the
         rest linearly;
       - the first and last frames and the impacts are reached at the expected progress.
