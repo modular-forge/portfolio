@@ -52,3 +52,7 @@ CLAUDE.local.md
 
 # Local output of the Playwright MCP browser (snapshots, screenshots)
 /.playwright-mcp/
+
+# Working sources for the forge intro (generated images, models): not redistributable until
+# their licence is checked (openspec/changes/blacksmith-hero-intro, task 1.2)
+/new design/
