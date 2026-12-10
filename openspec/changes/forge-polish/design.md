@@ -134,6 +134,17 @@
   that every phrase stays beside the scene on its brightest frame. The check is the blacksmith
   pass's script, at 768 × 1024, 1024 × 768, 1280 × 800, 1440 × 900, 1920 × 1080 and 2560 × 1080.
   The owner approves screenshots before the values are kept.
+- **Tuned values:** `--intro-zoom-wide: 1.08` and `--intro-zoom-tall: 1.12`, the largest that keep
+  every phrase off the scene on every frame checked (the brightest pixel behind the heading stays
+  stage dark, about 16:1 against the heading), in both locales, at the six sizes above and at
+  1280 × 720, 1366 × 768, 1536 × 864, 1600 × 900, 1180 × 820, 820 × 1180, 1112 × 834 and
+  834 × 1112. At 1.10 wide the heading touches the end pose at 1280 and 1440 px; at 1.15 to 1.2 it
+  covers the scene (2.9 to 4.3:1).
+  - Empty stage above the frame: 192 to 146 px at 1024 × 768, 80 to 22 px at 1280 × 800, 90 to
+    25 px at 1440 × 900. At 1920 × 1080 the frame already fills the screen and nothing changes.
+    Phones are unchanged.
+  - The heading, not the space above, caps the zoom. A larger gain needs a tighter wide render or a
+    narrower heading; the owner approved these values as they are.
 - **Rejected:** re-rendering a tighter wide framing in Blender. It means 72 more frames per
   framing to render and ship, for a gain the CSS zoom gets with the existing frames. It stays the
   fallback if the zoomed frames look soft (risks).

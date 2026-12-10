@@ -48,7 +48,7 @@
 
       Then change the mapping in `forge-intro.player.ts` (design.md §4). Done when the spec passes
       and, at 1440 × 900, the first phrase appears before 450 px of scroll.
-- [ ] 3.2 Frame the scene larger on tablets and desktops (design.md §3):
+- [x] 3.2 Frame the scene larger on tablets and desktops (design.md §3):
       - the frame's box for the `img`, the `canvas` and the edge fade;
       - the zoom tokens.
 
