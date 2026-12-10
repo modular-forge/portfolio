@@ -22,9 +22,9 @@ scroll away.
   with the whole heading visible and nothing is pinned.
 - The first frame is prerendered as the page's main image, so the intro does not delay the first
   paint or move the layout; the other frames load after it.
-- The scene (character, anvil, hammer, glowing bar, forge light and sparks) is modelled and animated
-  outside the repository and rendered with Blender by a script kept in the repository, so the frames
-  can be rendered again.
+- The blacksmith and the anvil are generated outside the repository with image-to-3D tools. Scripts
+  kept in the repository rig, pose and animate them, model the other props, light the scene and
+  render it with Blender, so the frames can be rendered again.
 - The headline's two translated texts become three, one per blow.
 
 ## Capabilities
@@ -46,15 +46,15 @@ scroll away.
 - Code: `src/app/home/` (heading, hero), a new intro component and its frame player, `$localize`
   texts for the three phrases and `src/locale/messages.es.xlf`.
 - Assets: a frame sequence in two widths under `public/` (WebP), committed; the page weight grows by
-  a budget fixed in `design.md`. Source models (GLB or FBX) are committed only if their licence
-  allows redistribution.
+  a budget fixed in `design.md`. The two generated models (GLB) are committed only if their
+  licence allows redistribution.
 - Tooling: Blender, installed locally by the owner, runs the render script; it is not a dependency
   of the site or of `package.json`. No new npm package: the frame player is plain TypeScript, since
   CSS scroll-driven animations are not Baseline Widely available.
 - Content-Security-Policy: unchanged; frames are same-origin images.
-- Licences: the character, its animation and the props come from generative tools or asset
-  libraries; each must allow commercial use in a public repository before its renders are
-  committed.
+- Licences: the blacksmith and the anvil come from generative tools; each must allow commercial
+  use in a public repository before its renders are committed. The other props are modelled by the
+  scripts.
 
 ## Out of scope
 
@@ -62,5 +62,5 @@ scroll away.
   exists and done in a separate change if needed.
 - Real-time 3D in the browser (Three.js or similar).
 - The intro on any page other than the home page.
-- Generating the character, its animation and the props: the owner does it with external tools.
+- Generating the blacksmith and anvil models: the owner does it with external tools.
 - Changing the headline's wording.

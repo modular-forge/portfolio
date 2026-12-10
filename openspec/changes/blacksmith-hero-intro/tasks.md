@@ -2,16 +2,16 @@
 
 ## 1. Scene sources
 
-- [ ] 1.1 Review the owner's T-pose image of the blacksmith against the forge palette and the
+- [x] 1.1 Review the owner's T-pose image of the blacksmith against the forge palette and the
       style of the footer scene before it goes to the 3D tool, and note any change in the prompt
-- [ ] 1.2 Receive the rigged blacksmith with the strike clip and the props (GLB or FBX, hammer and
-      bar as separate objects). Check each source's licence for commercial use and
+- [ ] 1.2 Rig the owner's blacksmith model with `scripts/forge-intro/rig.py` (design.md §2a) and
+      receive the anvil (GLB). Check both generated models' licences for commercial use and
       redistribution, record the result in `public/forge-intro/README.md` and decide whether the
       sources can be committed (design.md, Open Questions)
 
 ## 2. Render
 
-- [ ] 2.1 Write `scripts/forge-intro/render.py` (design.md §2 and §3). Import the sources from a
+- [x] 2.1 Write `scripts/forge-intro/render.py` (design.md §2 and §3). Import the sources from a
       path argument and attach the hammer to the hand. Build the forge lighting, the glowing bar
       and the impact sparks, and set up the wide and tall cameras. Render one review still per
       framing at the third impact. The owner approves the stills before the full render
@@ -43,7 +43,8 @@
       to `data-blow`, nearest loaded frame, framing by aspect ratio, and stopping when paused or
       hidden. Then implement the player (design.md §4)
 - [ ] 4.3 Implement the intro component with its styles. The sticky stage, the tall section only
-      under `html.js` with motion allowed and not paused, the scrim and phrase colours, and the
+      under `html.js` with motion allowed and not paused, the dark stage, the phrases placed
+      off the scene per framing (design.md §5) in their colours, and the
       phrases shown up to `data-blow`. Place it in `Home` before the hero. Verify the specs from
       4.1 and 4.2 pass
 
@@ -71,6 +72,7 @@
 
 - Run the `code-reviewer` agent on each task and commit after the owner's OK (CLAUDE.md "Commits and
   review").
-- Review the footer forge scene against the finished character; redraw it in a separate change if
-  it no longer matches.
+- Redraw the footer forge scene in a separate change to match the finished character, reusing the
+  workbench and the things made here from `scripts/forge-intro/props.py` (`workbench`,
+  `made_things`), which the owner approved on this change's review stills (design.md §2b).
 - Archive the change with `/opsx:archive` after the merge.

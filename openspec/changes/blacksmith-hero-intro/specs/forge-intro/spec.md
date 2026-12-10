@@ -9,8 +9,8 @@ The intro SHALL be the first thing below the header and SHALL appear only on the
 #### Scenario: Opening the home page
 
 - **WHEN** a visitor opens `/en/` on a 1440 px wide screen
-- **THEN** the first screen below the header shows the blacksmith at the anvil filling the viewport,
-  and the hero follows below it
+- **THEN** the first screen below the header shows the blacksmith at the anvil in the forge, with
+  the heading in the space beside the scene, and the hero follows below it
 
 #### Scenario: Other pages
 
@@ -59,15 +59,17 @@ it SHALL stay visible while the visitor scrolls forward.
 - **THEN** "Desarrollo apps móviles y fullstack", "con Angular," and "de la idea a la tienda." appear
   on the first, second and third blows
 
-### Requirement: Heading readable over the scene
+### Requirement: Heading readable beside the scene
 
-Every phrase of the heading SHALL keep at least 4.5:1 contrast against the part of the scene behind
-it, at every point of the scroll and in both themes.
+The intro's stage SHALL be dark in both themes. Every phrase of the heading SHALL sit beside the
+scene, never over the blacksmith, the anvil or the forge, and SHALL keep at least 4.5:1 contrast
+against the stage behind it at every point of the scroll and in both themes.
 
-#### Scenario: Readable over the fire
+#### Scenario: Readable on the brightest frame
 
-- **WHEN** a phrase appears over the brightest part of the scene, in either theme
-- **THEN** its text keeps at least 4.5:1 contrast against what is behind it
+- **WHEN** the third blow lands, in either theme
+- **THEN** each visible phrase keeps at least 4.5:1 contrast against the stage behind it and covers
+  none of the blacksmith, the anvil or the forge
 
 ### Requirement: Still intro without motion
 
