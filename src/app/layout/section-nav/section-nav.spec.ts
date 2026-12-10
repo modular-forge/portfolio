@@ -51,10 +51,12 @@ describe('SectionNav', () => {
     ]);
   });
 
-  it('holds the theme toggle at the end of the list', async () => {
+  it('holds the theme toggle and then the motion toggle at the end of the list', async () => {
     const { nav } = await render();
+    const items = list(nav).children;
 
-    expect(list(nav).lastElementChild?.querySelector('app-theme-toggle')).not.toBeNull();
+    expect(items[items.length - 2]?.querySelector('app-theme-toggle')).not.toBeNull();
+    expect(items[items.length - 1]?.querySelector('app-motion-toggle')).not.toBeNull();
   });
 
   it('has a menu button that controls the list and starts closed', async () => {

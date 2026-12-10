@@ -37,7 +37,7 @@
 
 ## 3. Motion toggle
 
-- [ ] 3.1 Write `motion-toggle.spec.ts` first:
+- [x] 3.1 Write `motion-toggle.spec.ts` first:
       - its name is "Pause animations" or "Resume animations" by state, and the Spanish build gives
         "Pausar animaciones" or "Reanudar animaciones";
       - activating it sets or removes `data-motion='paused'` on the root element and
@@ -46,7 +46,7 @@
 
       Extend `theme-init.spec.ts`: a stored `motion=paused` sets `data-motion` before render.
       Verify the specs fail
-- [ ] 3.2 Implement `MotionToggle` (design.md §5) and place it after the theme toggle in
+- [x] 3.2 Implement `MotionToggle` (design.md §5) and place it after the theme toggle in
       `SectionNav`. Hide it without script and under reduced motion. Extend `public/theme-init.js`.
       Run `npm run extract-i18n` and translate the new units in `messages.es.xlf`. Update
       `site-header.spec.ts` / `section-nav.spec.ts` so that the header lists the motion toggle.

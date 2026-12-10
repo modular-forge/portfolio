@@ -1,4 +1,4 @@
-// Wide layout and the no-JavaScript fallback: the links (and the theme toggle) in a row. The phone
+// Wide layout and the no-JavaScript fallback: the links (and the toggles) in a row. The phone
 // menu (button and panel) only exists with JavaScript; its rules are global in styles.scss.
 .menu-button {
   display: none;
@@ -43,6 +43,6 @@
   min-block-size: var(--target-size);
 }
 
-.theme {
+.control {
   display: flex;
 }

@@ -1,3 +1,5 @@
+// Shared: MotionToggle also loads this file (styleUrls), so a change here restyles both buttons.
+
 .toggle {
   display: inline-flex;
   align-items: center;

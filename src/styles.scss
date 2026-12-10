@@ -239,10 +239,19 @@ time {
   border: 0;
 }
 
-// Without JavaScript the theme toggle could not work, so it is not shown (theme-init.js sets
-// html.js before the first paint).
-html:not(.js) app-theme-toggle {
+// Without JavaScript the toggles could not work, so they are not shown, nor the list items that hold
+// them in the section navigation (theme-init.js sets html.js before the first paint). The motion
+// toggle is also hidden with reduced motion, where the animations never run.
+html:not(.js) :is(app-theme-toggle, app-motion-toggle, app-section-nav .control) {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  app-motion-toggle,
+  // Two classes, to outweigh the section navigation's own encapsulated .control rule.
+  app-section-nav .control.control-motion {
+    display: none;
+  }
 }
 
 // Phone layout of the header's section navigation (SectionNav), only with JavaScript: a menu

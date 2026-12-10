@@ -1,20 +1,22 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MotionToggle } from '../motion-toggle/motion-toggle';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { SECTION_LINKS } from './section-links';
 
 /**
  * The header's section navigation: links to the home page's sections and, at the end of the list,
- * the theme toggle. On narrow screens a menu button shows and hides the list (global styles in
- * `styles.scss`, because they depend on `html.js`); without JavaScript the list stays visible.
+ * the theme and motion toggles. On narrow screens a menu button shows and hides the list (global
+ * styles in `styles.scss`, because they depend on `html.js`); without JavaScript the list stays
+ * visible.
  */
 @Component({
   selector: 'app-section-nav',
-  imports: [RouterLink, ThemeToggle],
+  imports: [RouterLink, ThemeToggle, MotionToggle],
   templateUrl: './section-nav.html',
   styleUrl: './section-nav.scss',
   host: {
-    // Escape from any control inside (a link, the theme toggle, the button) closes the menu, and
+    // Escape from any control inside (a link, a toggle, the menu button) closes the menu, and
     // so does moving focus or clicking outside it, so the panel never stays open over the page.
     '(keydown.escape)': 'close(true)',
     '(focusout)': 'closeIfOutside($event.relatedTarget)',

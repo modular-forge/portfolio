@@ -242,6 +242,14 @@
           <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4417117731102964692" datatype="html">
+        <source>Pause animations</source>
+        <note priority="1" from="description">Accessible name of the animation button while the animations run</note>
+        <note priority="1" from="meaning">motion toggle</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/motion-toggle/motion-toggle.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4441881854348414563" datatype="html">
         <source>Jesús García Pérez smiling, outdoors among trees</source>
         <note priority="1" from="description">Description of the owner&apos;s photo on the home page</note>
@@ -448,6 +456,14 @@
         <note priority="1" from="meaning">experience section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7057928286258705389" datatype="html">
+        <source>Resume animations</source>
+        <note priority="1" from="description">Accessible name of the animation button while the animations are paused</note>
+        <note priority="1" from="meaning">motion toggle</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layout/motion-toggle/motion-toggle.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7214126935132241634" datatype="html">
