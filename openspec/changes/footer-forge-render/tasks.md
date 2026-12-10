@@ -12,7 +12,7 @@
 
       Done when the owner approves both sheets.
 
-- [ ] 1.2 Render every piece in both themes at 1× and 2× its CSS width into
+- [x] 1.2 Render every piece in both themes at 1× and 2× its rendered width into
       `public/forge-scene/<theme>/`, and write `src/app/layout/forge-scene/forge-scene.pieces.ts`
       (sizes and overlay anchors, design.md §4). Done when the script reports each theme's 2× set
       within the 150 KB budget and fails when a set goes over it.
