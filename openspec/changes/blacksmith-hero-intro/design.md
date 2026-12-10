@@ -64,9 +64,11 @@ Alternative: render in headless Chrome with Three.js. Rejected for lighting qual
 ### 2b. The things made here, modelled in the script, kept for the footer
 
 - The intro renders the blacksmith, the anvil, the forge, the quench tub and, behind the tub on the
-  right, the workbench. There is no room around them (no walls), and the background is
-  transparent. The stage behind the frames is the site's dark background (Soot) in both themes, so
-  the scene blends into it with no edge.
+  right, the workbench. There is no room around them (no walls). The stage is the site's dark
+  background (Soot) in both themes. Each frame is rendered on a transparent background, then laid
+  on Soot and saved without an alpha channel, so the scene blends into the stage with no edge.
+  Alternative: frames with alpha over the stage. Rejected: the alpha channel made each set about six
+  times heavier, over the budget in §3, for no visible difference on a stage of one colour.
 - A floor under the scene catches the shadows and the fire's glow and fades to transparent towards
   its edges, so the figures stand on the ground without a visible floor plane. It is a neutral dark
   grey so it does not draw the eye.

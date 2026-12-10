@@ -2,7 +2,7 @@
 
 Builds the scene around the rigged blacksmith and the generated anvil: the hammer in the right
 hand, tongs holding the glowing bar on the anvil in the left, the forge, the quench tub and the
-workbench with the things made here, on a transparent background. Animates three blows (the third
+workbench with the things made here, laid on the stage colour. Animates three blows (the third
 the hardest) between two identical rest poses, with sparks and a flash on each impact, and sets up
 both framings.
 
@@ -11,7 +11,12 @@ Usage:
       --blacksmith <model.glb> --anvil <anvil.glb> --out <dir> --stills
 
 Every run saves the scene as <dir>/forge-intro.blend and a report. --stills also renders one review
-still per framing at the third impact (task 2.1); without it nothing is rendered.
+still per framing at the third impact (task 2.1); without it or --frames nothing is rendered.
+
+Full render (task 2.2), failing with exit code 1 when a set is over its budget:
+  blender -b --factory-startup --python-exit-code 1 --python scripts/forge-intro/render.py -- \\
+      --blacksmith <model.glb> --anvil <anvil.glb> --out <dir> \\
+      --frames public/forge-intro --frames-ts src/app/home/forge-intro/forge-intro.frames.ts
 """
 import argparse
 import math
@@ -44,6 +49,10 @@ KEYS = [
     (72, 'rest', 1.0),
 ]
 IMPACTS = (17, 30, 47)
+# Most bytes each framing's frames may weigh together (design.md §3); forge-intro.frames.spec.ts
+# checks the committed frames against the same numbers.
+BUDGET = {'wide': 3_000_000, 'tall': 2_000_000}
+WEBP_QUALITY = 80
 BAR_T = 0.014
 
 FRAMINGS = {
@@ -64,6 +73,8 @@ def parse():
     p.add_argument('--anvil', required=True)
     p.add_argument('--out', required=True)
     p.add_argument('--stills', action='store_true')
+    p.add_argument('--frames', metavar='DIR', help='render every frame of both framings as WebP into DIR')
+    p.add_argument('--frames-ts', metavar='FILE', help='with --frames, the TypeScript file to write')
     return p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 
 
@@ -275,7 +286,7 @@ def main(a, report):
     # --- render settings ---------------------------------------------------------------------
     scene.frame_start, scene.frame_end = 1, FRAMES
     scene.render.engine = 'BLENDER_EEVEE'
-    # The page's background shows behind the scene.
+    # Rendered on transparency; render_frames lays each frame on the stage colour.
     scene.render.film_transparent = True
     scene.render.image_settings.color_mode = 'RGBA'
     scene.eevee.taa_render_samples = 64
@@ -346,13 +357,116 @@ def main(a, report):
         scene.frame_set(IMPACTS[-1])
         for name, cam in cameras.items():
             scene.camera = cam
-            for o in scene.objects:
-                if o.name in ('tub', 'workbench', 'made-things'):
-                    o.hide_render = o.name in FRAMINGS[name]['hide']
+            show_for(scene, name)
             scene.render.resolution_x, scene.render.resolution_y = FRAMINGS[name]['res']
             scene.render.filepath = os.path.join(a.out, f'still-{name}.png')
             bpy.ops.render.render(write_still=True)
             report(f'still: {name}')
+    if a.frames:
+        render_frames(scene, cameras, a.frames, a.frames_ts, a.out, report)
+
+
+def show_for(scene, name):
+    for o in scene.objects:
+        if o.name in ('tub', 'workbench', 'made-things'):
+            o.hide_render = o.name in FRAMINGS[name]['hide']
+
+
+def render_frames(scene, cameras, out_dir, ts_path, work_dir, report):
+    """Render every frame of both framings (frame k of the scene is file k - 1), lay each one on the
+    stage colour and save it as WebP, report each set's weight, then publish the sets and write the
+    frames file for the site. If a set is over its budget it fails and leaves out_dir and the frames
+    file as they were.
+
+    The stage is Soot in both themes (design.md §2b), so a frame laid on Soot looks the same as a
+    transparent one over the stage, and dropping the alpha channel makes the set several times
+    lighter."""
+    import shutil
+
+    import numpy as np
+
+    # The render is an 8-bit RGBA PNG, which Blender loads as a byte buffer: its pixels are
+    # sRGB-encoded with straight alpha. The stage colour and the new image are sRGB too, so the
+    # "over" below is the same blend the browser would make over the stage.
+    stage = np.array([int(props.PALETTE['soot'][i:i + 2], 16) / 255 for i in (1, 3, 5)], dtype=np.float32)
+    s = scene.render.image_settings
+    s.file_format, s.color_mode, s.color_depth = 'PNG', 'RGBA', '8'
+    scene.render.resolution_percentage = 100  # the pixel buffers below assume the full size
+    raw = os.path.join(work_dir, 'frame.png')
+    staging = os.path.join(work_dir, 'frames')
+    over = []
+    for name, cam in cameras.items():
+        folder = os.path.join(staging, name)
+        shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(folder)
+        scene.camera = cam
+        show_for(scene, name)
+        w, h = FRAMINGS[name]['res']
+        scene.render.resolution_x, scene.render.resolution_y = w, h
+        scene.render.filepath = raw
+        total = 0
+        for frame in range(1, FRAMES + 1):
+            scene.frame_set(frame)
+            bpy.ops.render.render(write_still=True)
+            src = bpy.data.images.load(raw)
+            px = np.empty(w * h * 4, dtype=np.float32)
+            src.pixels.foreach_get(px)
+            px = px.reshape(-1, 4)
+            alpha = px[:, 3:4]
+            px[:, :3] = px[:, :3] * alpha + stage * (1 - alpha)
+            px[:, 3] = 1.0
+            dst = bpy.data.images.new('frame', w, h, alpha=False)
+            dst.pixels.foreach_set(px.ravel())
+            dst.file_format = 'WEBP'
+            path = os.path.join(folder, f'{frame - 1:03d}.webp')
+            dst.save(filepath=path, quality=WEBP_QUALITY)
+            bpy.data.images.remove(src)
+            bpy.data.images.remove(dst)
+            total += os.path.getsize(path)
+        report(f'frames: {name} {FRAMES} x {w}x{h}, {total / 1e6:.2f} MB of {BUDGET[name] / 1e6:.0f} MB')
+        if total > BUDGET[name]:
+            over.append(name)
+    if over:
+        raise RuntimeError(f'over budget: {", ".join(over)}; {out_dir} and the frames file left unchanged')
+    # Blender resolves a relative output path against the .blend file, not the working directory.
+    out_dir = os.path.abspath(out_dir)
+    for name in cameras:
+        folder = os.path.join(out_dir, name)
+        os.makedirs(folder, exist_ok=True)
+        # Only this script writes here: clear earlier frames so a shorter sequence leaves none behind.
+        for old in os.listdir(folder):
+            if old.endswith('.webp'):
+                os.remove(os.path.join(folder, old))
+        for file in sorted(os.listdir(os.path.join(staging, name))):
+            shutil.move(os.path.join(staging, name, file), os.path.join(folder, file))
+    if ts_path:
+        write_frames_ts(ts_path)
+        report(f'wrote {ts_path}')
+
+
+def write_frames_ts(path):
+    sizes = '\n'.join(
+        f'    {name}: {{ width: {f["res"][0]}, height: {f["res"][1]} }},' for name, f in FRAMINGS.items())
+    impacts = ', '.join(str(f - 1) for f in IMPACTS)
+    text = f"""// Written by scripts/forge-intro/render.py from the render: do not edit by hand.
+
+/**
+ * The forge intro's frame sequences: frame `i` of a framing is
+ * `public/forge-intro/<framing>/<i, three digits>.webp`.
+ */
+export const FORGE_INTRO_FRAMES = {{
+  /** Frames in each sequence; the first and the last show the same rest pose. */
+  count: {FRAMES},
+  /** Frames where the hammer lands, in order; each one shows the next phrase of the heading. */
+  impacts: [{impacts}],
+  /** Size of each framing's frames, in pixels. */
+  framings: {{
+{sizes}
+  }},
+}} as const;
+"""
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(text)
 
 
 if __name__ == '__main__':

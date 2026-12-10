@@ -15,7 +15,7 @@
       path argument and attach the hammer to the hand. Build the forge lighting, the glowing bar
       and the impact sparks, and set up the wide and tall cameras. Render one review still per
       framing at the third impact. The owner approves the stills before the full render
-- [ ] 2.2 Render both frame sets as WebP into `public/forge-intro/`, starting and ending at rest,
+- [x] 2.2 Render both frame sets as WebP into `public/forge-intro/`, starting and ending at rest,
       and write `src/app/home/forge-intro/forge-intro.frames.ts` (frame count, the three impact
       frames, sizes). The script reports each set's weight and fails over the budget in
       design.md §3
