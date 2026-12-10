@@ -46,8 +46,8 @@ scroll away.
 - Code: `src/app/home/` (heading, hero), a new intro component and its frame player, `$localize`
   texts for the three phrases and `src/locale/messages.es.xlf`.
 - Assets: a frame sequence in two widths under `public/` (WebP), committed; the page weight grows by
-  a budget fixed in `design.md`. The two generated models (GLB) are committed only if their
-  licence allows redistribution.
+  a budget fixed in `design.md`. The two generated models (GLB) stay out of the repository
+  (decided in `design.md`, Licences).
 - Tooling: Blender, installed locally by the owner, runs the render script; it is not a dependency
   of the site or of `package.json`. No new npm package: the frame player is plain TypeScript, since
   CSS scroll-driven animations are not Baseline Widely available.

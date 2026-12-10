@@ -4,7 +4,7 @@
 
 - [x] 1.1 Review the owner's T-pose image of the blacksmith against the forge palette and the
       style of the footer scene before it goes to the 3D tool, and note any change in the prompt
-- [ ] 1.2 Rig the owner's blacksmith model with `scripts/forge-intro/rig.py` (design.md §2a) and
+- [x] 1.2 Rig the owner's blacksmith model with `scripts/forge-intro/rig.py` (design.md §2a) and
       receive the anvil (GLB). Check both generated models' licences for commercial use and
       redistribution, record the result in `public/forge-intro/README.md` and decide whether the
       sources can be committed (design.md, Open Questions)
@@ -69,7 +69,7 @@
 
       Done, with one exception: the load-time CLS is not 0, but it predates this change (the live
       site has it too, from hydration of the lazy route) and is tracked as PF-23.
-- [ ] 6.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass
+- [x] 6.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass
 
 ## Workflow follow-up
 

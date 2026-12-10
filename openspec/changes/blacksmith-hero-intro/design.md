@@ -168,7 +168,7 @@ image: it loses `fetchpriority="high"` and loads lazily.
   the rigged model before rendering; a still review frame is checked against the palette before the
   full sequence.
 - **Licences of generated or bought assets** → Each source's terms are checked for commercial use
-  and redistribution before its renders are committed; sources stay out of the repository otherwise.
+  and redistribution before its renders are committed (see Licences).
 - **Contrast over the fire** → The text is placed off the scene on the dark stage, in fixed colours,
   and is verified on the brightest impact frames.
 
@@ -176,7 +176,22 @@ image: it loses `fetchpriority="high"` and loads lazily.
 
 No data or URL changes. Deploying the change replaces the hero; rollback is reverting the merge.
 
+## Licences
+
+Checked on 2026-12-10; the record, with the sources checked, is in `public/forge-intro/README.md`
+(not deployed).
+
+- The character and reference images come from Nano Banana in Google Gemini / AI Studio. Google's
+  Terms of Service say Google does not claim ownership of generated content and ask for no
+  attribution; they forbid presenting generated content as made by a person.
+- The blacksmith and anvil models come from Microsoft TRELLIS (its Hugging Face demo); the TRELLIS
+  and TRELLIS.2 model weights are under the MIT License.
+- No restriction was found that prevents commercial use or redistribution of the rendered frames,
+  and no visible credit is required. The site makes no claim about who made the scene, so it adds
+  no visitor-facing note about generative tools; the README states their origin.
+- The sources could be committed, but they are not: they are large binaries that only the render
+  needs, so the render takes their paths as arguments and only the rendered frames are committed.
+
 ## Open Questions
 
 - Exact frame count, sizes and per-set weight, fixed after the first render within the budget.
-- Whether the sources are committed, decided by their licences.
