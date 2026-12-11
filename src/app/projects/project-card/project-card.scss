@@ -35,14 +35,23 @@
   background: none;
 }
 
-// The status reads as the card's eyebrow.
-.status {
+// The type label and the status (or the date) read as the card's eyebrow. The type is framed as a
+// tag, so a project and an article tell apart at a glance and no separator is needed.
+.meta {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-label);
   color: var(--color-eyebrow);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.type {
+  display: inline-block;
+  margin-inline-end: var(--space-1);
+  padding: 0 var(--space-1);
+  border: var(--hairline) solid currentcolor;
+  border-radius: var(--radius-tag);
 }
 
 h3,

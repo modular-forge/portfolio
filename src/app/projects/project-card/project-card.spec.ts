@@ -34,6 +34,18 @@ describe('ProjectCard', () => {
     expect(text(card.querySelector('.summary'))).toBe(anvil.summary.en);
   });
 
+  it('labels the card as a project, then its status, before the heading', async () => {
+    const card = await render(anvil);
+    const meta = card.querySelector('.meta')!;
+
+    expect(text(meta.querySelector('.type'))).toBe('Project');
+    expect(text(meta.querySelector('.status'))).toBe('In development');
+    expect(text(meta)).toBe('Project In development');
+    expect(meta.compareDocumentPosition(card.querySelector('h3')!)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
   it('shows the summary in the build language', async () => {
     const card = await render(anvil, 'es');
 

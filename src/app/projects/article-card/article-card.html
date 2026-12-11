@@ -1,0 +1,39 @@
+<article class="card">
+  <!-- A larger target for pointer and touch only; keyboard and screen readers use "Read article". -->
+  <a
+    class="cover-link"
+    [routerLink]="['/projects', article().slug]"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <app-project-cover [cover]="article().cover" [name]="title()" />
+  </a>
+
+  <p class="meta">
+    <span class="type">{{ type }}</span>&ngsp;<time [attr.datetime]="article().date">{{
+      article().date
+    }}</time>
+  </p>
+  <h3>{{ title() }}</h3>
+  <p class="summary">{{ summary() }}</p>
+
+  <ul class="technologies">
+    @for (id of article().technologies; track id) {
+      <li><app-technology-badge [technology]="id" /></li>
+    }
+  </ul>
+
+  <ul class="links">
+    <li>
+      <a
+        class="detail"
+        [routerLink]="['/projects', article().slug]"
+        i18n="
+          article card|Link from an article card to the article's page; the hidden part is the
+          article title
+        "
+        >Read article <span class="visually-hidden">{{ title() }}</span></a
+      >
+    </li>
+  </ul>
+</article>

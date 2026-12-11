@@ -15,7 +15,7 @@
 
 ## 2. Cards and the row
 
-- [ ] 2.1 Write the specs first, then implement:
+- [x] 2.1 Write the specs first, then implement:
       - `project-card.spec.ts`: the "Project" label before the status;
       - a new `article-card.spec.ts`: the label, date, title (`h3`), summary, technologies, a
         single "Read article *title*" link, the cover link hidden from assistive technology, and

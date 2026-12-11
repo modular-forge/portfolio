@@ -194,6 +194,14 @@
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3144744001599114549" datatype="html">
+        <source>Project</source>
+        <note priority="1" from="description">Label on a card or page that tells it is about a project, not an article</note>
+        <note priority="1" from="meaning">entry type</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3529136224996597384" datatype="html">
         <source>Sections</source>
         <note priority="1" from="description">Name of the header navigation to the home page sections</note>
@@ -584,6 +592,14 @@
         <note priority="1" from="meaning">contact section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8323494285715179082" datatype="html">
+        <source>Article</source>
+        <note priority="1" from="description">Label on a card or page that tells it is an article, not a project</note>
+        <note priority="1" from="meaning">entry type</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8340951558846364045" datatype="html">
