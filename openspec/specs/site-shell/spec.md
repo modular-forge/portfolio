@@ -191,8 +191,8 @@ screen's pixel density, and one theme's images SHALL stay within the design's we
 #### Scenario: No scripts
 
 - **WHEN** a visitor with JavaScript disabled reaches the footer
-- **THEN** the scene shows the images for the system's theme, whole and in place; the images of
-  both themes may have loaded with the page, since browsers do not defer images without scripts
+- **THEN** the scene shows the dark theme's images, whole and in place; the images of both
+  themes may have loaded with the page, since browsers do not defer images without scripts
 
 #### Scenario: Images not loaded
 

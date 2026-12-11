@@ -37,8 +37,8 @@ export const SECTIONS: readonly ArticleSection[] = [
       {
         type: 'paragraph',
         text: {
-          en: 'The theme starts from the dark. Soot and Hearth, two warm near-black browns, are the backgrounds; Pale Lemon is the text, Peach Red the links and accents, and a new Amber the sparks and the glow. A pale Ash is the light theme’s background. Dark is now the default, and the light theme follows the visitor’s system preference or the theme toggle.',
-          es: 'El tema parte de lo oscuro. Soot y Hearth, dos marrones cálidos casi negros, son los fondos; Pale Lemon es el texto, Peach Red los enlaces y los acentos, y un nuevo Amber las chispas y el resplandor. Un Ash pálido es el fondo del tema claro. El oscuro es ahora el tema por defecto, y el claro sigue la preferencia del sistema del visitante o el selector de tema.',
+          en: 'The theme starts from the dark. Soot and Hearth, two warm near-black browns, are the backgrounds; Pale Lemon is the text, Peach Red the links and accents, and a new Amber the sparks and the glow. A pale Ash is the light theme’s background. Dark is now the theme of every visit, whatever the system prefers, and the light theme is one click away on the theme toggle.',
+          es: 'El tema parte de lo oscuro. Soot y Hearth, dos marrones cálidos casi negros, son los fondos; Pale Lemon es el texto, Peach Red los enlaces y los acentos, y un nuevo Amber las chispas y el resplandor. Un Ash pálido es el fondo del tema claro. El oscuro es ahora el tema de cada visita, prefiera lo que prefiera el sistema, y el claro está a un clic en el selector de tema.',
         },
       },
       {

@@ -22,32 +22,30 @@ of these colours are allowed for rules, soft text, markers and glows; other hues
   the palette colours or translucent mixes of them, and no other hue appears in the site's own
   styles
 
-### Requirement: Theme follows the system preference
+### Requirement: Dark theme by default
 
-The site SHALL show a dark theme (Soot background, Pale Lemon text) by default and a light theme
-(Ash background, Soot text) when the visitor's system prefers a light colour scheme. Browser UI
-such as scrollbars and the page canvas SHALL follow the active theme.
+The site SHALL show the dark theme (Soot background, Pale Lemon text) on every visit until the
+visitor picks the light theme (Ash background, Soot text) with the theme toggle. The visitor's
+system colour scheme preference SHALL NOT choose the theme. Browser UI such as scrollbars and the
+page canvas SHALL follow the active theme.
 
 #### Scenario: System in light mode
 
-- **WHEN** a visitor whose system prefers a light colour scheme opens a page
-- **THEN** the page has an Ash background with Soot text
-
-#### Scenario: System in dark mode
-
-- **WHEN** a visitor whose system prefers a dark colour scheme opens a page
+- **WHEN** a visitor whose system prefers a light colour scheme opens a page without having picked
+  a theme
 - **THEN** the page has a Soot background with Pale Lemon text, and the browser's scrollbars and
   canvas render in their dark variant
 
-#### Scenario: No colour scheme preference
+#### Scenario: System in dark mode or no preference
 
-- **WHEN** a visitor whose browser reports no colour scheme preference opens a page
+- **WHEN** a visitor whose system prefers a dark colour scheme, or reports no preference, opens a
+  page without having picked a theme
 - **THEN** the page shows the dark theme
 
 #### Scenario: The preference changes while the page is open
 
 - **WHEN** the visitor switches the system colour scheme with the page open
-- **THEN** the page switches theme without a reload
+- **THEN** the page keeps its theme
 
 ### Requirement: Themed scrollbars
 
@@ -69,19 +67,19 @@ more contrast, the thumb SHALL be the text colour on the page colour.
 
 ### Requirement: Theme can be forced from the root element
 
-The site SHALL let the theme toggle force either theme, overriding the system preference, by setting
-a single attribute on the root element, without changing any other style.
+The site SHALL let the theme toggle pick either theme by setting a single attribute on the root
+element, without changing any other style. The visitor's pick SHALL be remembered in their browser
+and applied before the first paint of later pages.
 
-#### Scenario: Dark theme forced on a light system
+#### Scenario: Light theme picked
 
-- **WHEN** the root element is marked as dark while the system prefers light
-- **THEN** the page renders the dark theme, including the browser's dark UI variant
+- **WHEN** the root element is marked as light
+- **THEN** the page renders the light theme, including the browser's light UI variant
 
-#### Scenario: Forced theme ignores later system changes
+#### Scenario: Light theme remembered
 
-- **WHEN** the visitor has forced the light theme and then switches the system to dark with the page
-  open
-- **THEN** the page stays in the light theme
+- **WHEN** a visitor who picked the light theme opens another page
+- **THEN** the page renders the light theme from its first paint
 
 ### Requirement: Text contrast
 
@@ -223,8 +221,8 @@ language, and its icon SHALL show a moon in the light theme and a sun in the dar
 
 A theme chosen with the toggle SHALL be stored only in the visitor's own browser and SHALL apply to
 every later page load, in both languages, until the visitor chooses again or clears the site data.
-Nothing about the choice SHALL leave the browser. Without a stored choice, the system preference
-SHALL apply.
+Nothing about the choice SHALL leave the browser. Without a stored choice, the dark theme SHALL
+apply.
 
 #### Scenario: Choice survives a language switch
 
@@ -239,7 +237,7 @@ SHALL apply.
 #### Scenario: No choice made
 
 - **WHEN** a visitor who never used the toggle opens a page
-- **THEN** the page follows the system colour scheme
+- **THEN** the page shows the dark theme, whatever the system prefers
 
 ### Requirement: Stored theme applies before the first paint
 
@@ -247,15 +245,15 @@ A remembered theme SHALL be in place before the page is first painted, so the pa
 other theme first, and it SHALL be applied without inline scripts so a policy that only allows
 same-origin script files keeps working.
 
-#### Scenario: Reload in dark on a light system
+#### Scenario: Reload in light on a dark system
 
-- **WHEN** a visitor who chose dark reloads a page while the system prefers light
-- **THEN** the first frame painted is already dark
+- **WHEN** a visitor who chose light reloads a page while the system prefers dark
+- **THEN** the first frame painted is already light
 
 #### Scenario: JavaScript disabled
 
 - **WHEN** a visitor with JavaScript disabled opens a page
-- **THEN** the page follows the system colour scheme and shows no theme toggle that would do nothing
+- **THEN** the page shows the dark theme and no theme toggle that would do nothing
 
 ### Requirement: Ambient sparks
 
