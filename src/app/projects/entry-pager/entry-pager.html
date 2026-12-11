@@ -1,0 +1,42 @@
+@if (previous() || next()) {
+  <nav
+    class="pager"
+    aria-label="Other projects"
+    i18n-aria-label="project page|Name of the navigation to the previous and next projects"
+  >
+    @if (previous(); as previous) {
+      @if (previous.type === 'project') {
+        <a
+          class="previous"
+          [routerLink]="['/projects', previous.slug]"
+          i18n="project page|Link to the previous project in the list; the name follows"
+          ><span aria-hidden="true">←</span> Previous project: {{ previous.name }}</a
+        >
+      } @else {
+        <a
+          class="previous"
+          [routerLink]="['/projects', previous.slug]"
+          i18n="project page|Link to the previous entry in the list, an article; its title follows"
+          ><span aria-hidden="true">←</span> Previous article: {{ title(previous) }}</a
+        >
+      }
+    }
+    @if (next(); as next) {
+      @if (next.type === 'project') {
+        <a
+          class="next"
+          [routerLink]="['/projects', next.slug]"
+          i18n="project page|Link to the next project in the list; the name follows"
+          >Next project: {{ next.name }} <span aria-hidden="true">→</span></a
+        >
+      } @else {
+        <a
+          class="next"
+          [routerLink]="['/projects', next.slug]"
+          i18n="project page|Link to the next entry in the list, an article; its title follows"
+          >Next article: {{ title(next) }} <span aria-hidden="true">→</span></a
+        >
+      }
+    }
+  </nav>
+}

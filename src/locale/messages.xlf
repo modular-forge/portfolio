@@ -95,7 +95,7 @@
         <note priority="1" from="description">Name of the navigation to the previous and next projects</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2126095114636516000" datatype="html">
@@ -194,6 +194,14 @@
           <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2986209096501019353" datatype="html">
+        <source>Next article: <x id="INTERPOLATION" equiv-text="{{ title(next) }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <note priority="1" from="description">Link to the next entry in the list, an article; its title follows</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3132569670707803646" datatype="html">
         <source> Project not found </source>
         <note priority="1" from="description">Heading of a project page whose address matches no project</note>
@@ -256,6 +264,14 @@
         <note priority="1" from="meaning">project kind</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4226487665746814437" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Previous article: <x id="INTERPOLATION" equiv-text="{{ title(previous) }}"/></source>
+        <note priority="1" from="description">Link to the previous entry in the list, an article; its title follows</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4335877304306636530" datatype="html">
@@ -423,7 +439,7 @@
         <note priority="1" from="description">Link to the next project in the list; the name follows</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6471239988506044146" datatype="html">
@@ -559,7 +575,7 @@
         <note priority="1" from="description">Link to the previous project in the list; the name follows</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8023357068523884073" datatype="html">

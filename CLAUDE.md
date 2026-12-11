@@ -278,10 +278,12 @@ scripts/
   "Article", `typeLabel()` in `project-labels.ts`); a project's card adds its status, an article's
   its date. The carousel announces where it rests by type ("Project 2 of 4", "Article 4 of 4").
 - One detail page (`ProjectDetail`) for every project; it shows projects only for now
-  (`ENTRIES.filter(isProject)`). `/en/projects/<slug>` and `/es/projects/<slug>` are prerendered
-  in their locale build with `getPrerenderParams` and `fallback: PrerenderFallback.Client`;
-  resolvers (`project.resolvers.ts`) give the page its project, title and description, and an
-  unknown slug shows a client-side "not found" with `noindex`.
+  (`ENTRIES.filter(isProject)`). It ends with `EntryPager`: the previous and next entries of
+  `ENTRIES`, each link saying whether it leads to a project or an article ("Next article: …").
+  `/en/projects/<slug>` and `/es/projects/<slug>` are prerendered in their locale build with
+  `getPrerenderParams` and `fallback: PrerenderFallback.Client`; resolvers
+  (`project.resolvers.ts`) give the page its project, title and description, and an unknown slug
+  shows a client-side "not found" with `noindex`.
 - `projects.data.spec.ts` checks: the order, unique and valid slugs across all entries, `date` as
   `YYYY-MM`, both languages in every text, at least one of `web`, `android`, `ios` or `code` in
   every `published` project, at most nine screenshots per gallery and every gallery image present

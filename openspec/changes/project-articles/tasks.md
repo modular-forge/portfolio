@@ -36,7 +36,7 @@
 
       Move the not-found branch out of `ProjectDetail` and adjust its spec. Done when the
       resolvers, `EntryPage` and `ProjectDetail` specs pass.
-- [ ] 3.2 Write the spec first, then implement `EntryPager`: the previous and next links over
+- [x] 3.2 Write the spec first, then implement `EntryPager`: the previous and next links over
       `ENTRIES`, with texts by the target's type. `ProjectDetail` uses it. Done when its spec passes
       and the two existing pager units keep their ids (no new Spanish target for them in
       `extract-i18n`).

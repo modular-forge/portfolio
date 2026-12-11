@@ -4,15 +4,12 @@ import { RouterLink } from '@angular/router';
 import { injectLocalized } from '../localized';
 import { Project } from '../project';
 import { kindLabel, statusLabel } from '../project-labels';
+import { EntryPager } from '../entry-pager/entry-pager';
 import { ProjectCover } from '../project-cover/project-cover';
 import { ProjectGallery } from '../project-gallery/project-gallery';
-import { isProject } from '../entry';
-import { ENTRIES } from '../projects.data';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
 import { ExternalLink } from '../../layout/external-link/external-link';
-
-const PROJECTS = ENTRIES.filter(isProject);
 
 /**
  * Detail page of one project (`projects/:slug`). The project comes from `projectResolver` through
@@ -20,7 +17,15 @@ const PROJECTS = ENTRIES.filter(isProject);
  */
 @Component({
   selector: 'app-project-detail',
-  imports: [ExternalLink, RouterLink, ProjectCover, ProjectGallery, StoreBadges, TechnologyBadge],
+  imports: [
+    EntryPager,
+    ExternalLink,
+    RouterLink,
+    ProjectCover,
+    ProjectGallery,
+    StoreBadges,
+    TechnologyBadge,
+  ],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })
@@ -52,20 +57,6 @@ export class ProjectDetail {
   protected readonly hasLinks = computed(() => {
     const links = this.project()?.links;
     return Boolean(links?.web ?? links?.code);
-  });
-
-  private readonly index = computed(() =>
-    PROJECTS.findIndex(({ slug }) => slug === this.project()?.slug),
-  );
-
-  protected readonly previous = computed(() => {
-    const index = this.index();
-    return index > 0 ? PROJECTS[index - 1] : null;
-  });
-
-  protected readonly next = computed(() => {
-    const index = this.index();
-    return index >= 0 && index < PROJECTS.length - 1 ? PROJECTS[index + 1] : null;
   });
 
   constructor() {
