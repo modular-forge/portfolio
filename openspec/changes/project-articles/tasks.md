@@ -1,6 +1,6 @@
 ## 1. Entries model and data
 
-- [ ] 1.1 In `projects.data.spec.ts` first, write the entry rules of design.md §7:
+- [x] 1.1 In `projects.data.spec.ts` first, write the entry rules of design.md §7:
       - the order of anvil, ci-web and Dianto, then the article;
       - unique slugs across both kinds, dates and both languages;
       - every section with a heading and blocks, every list with items, and every figure's three

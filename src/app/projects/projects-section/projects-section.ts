@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ProjectsCarousel } from '../projects-carousel/projects-carousel';
-import { PROJECTS } from '../projects.data';
+import { isProject } from '../entry';
+import { ENTRIES } from '../projects.data';
 
 /** The home page's projects section: heading, introduction and the projects carousel. */
 @Component({
@@ -10,5 +11,5 @@ import { PROJECTS } from '../projects.data';
   styleUrl: './projects-section.scss',
 })
 export class ProjectsSection {
-  protected readonly projects = PROJECTS;
+  protected readonly projects = ENTRIES.filter(isProject);
 }

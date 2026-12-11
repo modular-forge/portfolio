@@ -1,9 +1,11 @@
 /// <reference types="node" />
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Article, ArticleSection } from './article';
+import { Entry, isProject } from './entry';
 import { GALLERY_WIDTHS, resized } from './gallery';
 import { GalleryImage, Localized, Project } from './project';
-import { PROJECTS } from './projects.data';
+import { ENTRIES } from './projects.data';
 
 /** Most screenshots a project's gallery may have. */
 const MAX_SCREENSHOTS = 9;
@@ -11,10 +13,16 @@ const MAX_SCREENSHOTS = 9;
 /** Projects whose source code is private: they must never link to it. */
 const PRIVATE_REPOSITORIES = ['dianto', 'cash-flow'];
 
-function texts(project: Project): Localized[] {
-  const cover = 'alt' in project.cover ? [project.cover.alt] : [];
+const PROJECTS = ENTRIES.filter(isProject);
+const ARTICLES = ENTRIES.filter((entry): entry is Article => entry.type === 'article');
+
+function coverTexts({ cover }: Entry): Localized[] {
+  return 'alt' in cover ? [cover.alt] : [];
+}
+
+function projectTexts(project: Project): Localized[] {
   const gallery = galleryImages(project).map(({ alt }) => alt);
-  return [project.summary, ...project.description, ...cover, ...gallery];
+  return [project.summary, ...project.description, ...coverTexts(project), ...gallery];
 }
 
 function galleryImages({ gallery }: Project): GalleryImage[] {
@@ -22,86 +30,172 @@ function galleryImages({ gallery }: Project): GalleryImage[] {
   return [...(gallery.video ? [gallery.video.thumbnail] : []), ...gallery.screenshots];
 }
 
-describe('PROJECTS', () => {
-  it('lists anvil, ci-web and Dianto in that order', () => {
-    expect(PROJECTS.map(({ slug }) => slug)).toEqual(['anvil', 'ci-web', 'dianto']);
+/** Every translated text of an article's body, in reading order. */
+function bodyTexts(sections: readonly ArticleSection[]): Localized[] {
+  return sections.flatMap(({ heading, blocks }) => [
+    heading,
+    ...blocks.flatMap((block): Localized[] => {
+      switch (block.type) {
+        case 'paragraph':
+          return [block.text];
+        case 'list':
+          return [...block.items];
+        case 'figure':
+          return [block.image.alt, block.caption];
+        case 'code':
+          return block.label ? [block.label] : [];
+      }
+    }),
+  ]);
+}
+
+function figureImages(sections: readonly ArticleSection[]): GalleryImage[] {
+  return sections.flatMap(({ blocks }) =>
+    blocks.flatMap((block) => (block.type === 'figure' ? [block.image] : [])),
+  );
+}
+
+function expectInBothLanguages(texts: readonly Localized[], where: string): void {
+  for (const text of texts) {
+    expect(text.en.trim(), where).not.toBe('');
+    expect(text.es.trim(), where).not.toBe('');
+  }
+}
+
+function expectInEveryWidth({ image }: GalleryImage): void {
+  expect(image).toMatch(/\.webp$/);
+  for (const file of [image, ...GALLERY_WIDTHS.map((width) => resized(image, width))]) {
+    expect(existsSync(resolve(process.cwd(), 'public', file)), file).toBe(true);
+  }
+}
+
+describe('ENTRIES', () => {
+  it('lists anvil, ci-web and Dianto in that order, then the article', () => {
+    expect(ENTRIES.map(({ type, slug }) => `${type}:${slug}`)).toEqual([
+      'project:anvil',
+      'project:ci-web',
+      'project:dianto',
+      'article:forging-the-portfolio',
+    ]);
   });
 
-  it('gives every project a unique lowercase slug', () => {
-    const slugs = PROJECTS.map(({ slug }) => slug);
+  it('gives every entry, project or article, a unique lowercase slug', () => {
+    const slugs = ENTRIES.map(({ slug }) => slug);
 
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it('dates every project as YYYY-MM', () => {
-    for (const { date } of PROJECTS) expect(date).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+  it('dates every entry as YYYY-MM', () => {
+    for (const { date } of ENTRIES) expect(date).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
   });
 
-  it('writes every visible text in English and Spanish', () => {
-    for (const project of PROJECTS) {
-      expect(project.name.trim()).not.toBe('');
-      expect(project.description.length).toBeGreaterThan(0);
-      for (const text of texts(project)) {
-        expect(text.en.trim()).not.toBe('');
-        expect(text.es.trim()).not.toBe('');
-      }
-    }
-  });
-
-  it('lists at least one technology per project, without repeats', () => {
-    for (const { technologies } of PROJECTS) {
+  it('lists at least one technology per entry, without repeats', () => {
+    for (const { technologies } of ENTRIES) {
       expect(technologies.length).toBeGreaterThan(0);
       expect(new Set(technologies).size).toBe(technologies.length);
     }
   });
 
-  it('gives every published project at least one link', () => {
-    for (const { status, links } of PROJECTS.filter((p) => p.status === 'published')) {
-      expect(Object.keys(links).length, status).toBeGreaterThan(0);
-    }
-  });
-
-  it('never links to private source code', () => {
-    for (const project of PROJECTS.filter(({ slug }) => PRIVATE_REPOSITORIES.includes(slug))) {
-      expect(project.links.code).toBeUndefined();
-    }
-  });
-
-  it('gives a gallery at most nine screenshots', () => {
-    for (const { slug, gallery } of PROJECTS) {
-      if (gallery) expect(gallery.screenshots.length, slug).toBeLessThanOrEqual(MAX_SCREENSHOTS);
-    }
-  });
-
-  it('keeps every gallery image in public/ in its full and smaller widths', () => {
-    for (const project of PROJECTS) {
-      for (const { image } of galleryImages(project)) {
-        for (const file of [image, ...GALLERY_WIDTHS.map((width) => resized(image, width))]) {
-          expect(existsSync(resolve(process.cwd(), 'public', file)), file).toBe(true);
-        }
-      }
-    }
-  });
-
   it('keeps every cover image in public/', () => {
-    for (const { cover } of PROJECTS) {
+    for (const { cover } of ENTRIES) {
       if ('image' in cover) {
         expect(existsSync(resolve(process.cwd(), 'public', cover.image)), cover.image).toBe(true);
       }
     }
   });
 
-  it('shows anvil with a screenshot cover on its card', () => {
-    const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
+  describe('projects', () => {
+    it('writes every visible text in English and Spanish', () => {
+      for (const project of PROJECTS) {
+        expect(project.name.trim()).not.toBe('');
+        expect(project.description.length).toBeGreaterThan(0);
+        expectInBothLanguages(projectTexts(project), project.slug);
+      }
+    });
 
-    expect(anvil?.cover).toMatchObject({ image: 'projects/anvil/03-panel-960.webp' });
+    it('gives every published project at least one link', () => {
+      for (const { status, links } of PROJECTS.filter((p) => p.status === 'published')) {
+        expect(Object.keys(links).length, status).toBeGreaterThan(0);
+      }
+    });
+
+    it('never links to private source code', () => {
+      for (const project of PROJECTS.filter(({ slug }) => PRIVATE_REPOSITORIES.includes(slug))) {
+        expect(project.links.code).toBeUndefined();
+      }
+    });
+
+    it('gives a gallery at most nine screenshots', () => {
+      for (const { slug, gallery } of PROJECTS) {
+        if (gallery) expect(gallery.screenshots.length, slug).toBeLessThanOrEqual(MAX_SCREENSHOTS);
+      }
+    });
+
+    it('keeps every gallery image in public/ in its full and smaller widths', () => {
+      for (const project of PROJECTS) galleryImages(project).forEach(expectInEveryWidth);
+    });
+
+    it('shows anvil with a screenshot cover on its card', () => {
+      const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
+
+      expect(anvil?.cover).toMatchObject({ image: 'projects/anvil/03-panel-960.webp' });
+    });
+
+    it('gives anvil a gallery with its video and nine screenshots', () => {
+      const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
+
+      expect(anvil?.gallery?.video?.url).toBe('https://youtu.be/FhcKbI_Xdoo');
+      expect(anvil?.gallery?.screenshots).toHaveLength(MAX_SCREENSHOTS);
+    });
   });
 
-  it('gives anvil a gallery with its video and nine screenshots', () => {
-    const anvil = PROJECTS.find(({ slug }) => slug === 'anvil');
+  describe('articles', () => {
+    it('has at least one article, so the checks below run on real data', () => {
+      expect(ARTICLES.length).toBeGreaterThan(0);
+    });
 
-    expect(anvil?.gallery?.video?.url).toBe('https://youtu.be/FhcKbI_Xdoo');
-    expect(anvil?.gallery?.screenshots).toHaveLength(MAX_SCREENSHOTS);
+    it('writes the title, summary and cover description in English and Spanish', () => {
+      for (const article of ARTICLES) {
+        expectInBothLanguages(
+          [article.title, article.summary, ...coverTexts(article)],
+          article.slug,
+        );
+      }
+    });
+
+    it('gives every body at least one section, and every section a heading and blocks', async () => {
+      for (const article of ARTICLES) {
+        const sections = await article.body();
+
+        expect(sections.length, article.slug).toBeGreaterThan(0);
+        for (const { heading, blocks } of sections) {
+          expect(blocks.length, heading.en).toBeGreaterThan(0);
+        }
+      }
+    });
+
+    it('writes every text of the body in English and Spanish', async () => {
+      for (const article of ARTICLES) {
+        expectInBothLanguages(bodyTexts(await article.body()), article.slug);
+      }
+    });
+
+    it('gives every list at least one item and every code block some code', async () => {
+      for (const article of ARTICLES) {
+        for (const { heading, blocks } of await article.body()) {
+          for (const block of blocks) {
+            if (block.type === 'list') expect(block.items.length, heading.en).toBeGreaterThan(0);
+            if (block.type === 'code') expect(block.code.trim(), heading.en).not.toBe('');
+          }
+        }
+      }
+    });
+
+    it('keeps every figure in public/ as WebP in its full and smaller widths', async () => {
+      for (const article of ARTICLES) {
+        figureImages(await article.body()).forEach(expectInEveryWidth);
+      }
+    });
   });
 });

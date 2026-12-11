@@ -1,7 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { PROJECTS } from '../projects.data';
+import { isProject } from '../entry';
+import { ENTRIES } from '../projects.data';
 import { ProjectsCarousel } from './projects-carousel';
+
+const PROJECTS = ENTRIES.filter(isProject);
 
 interface Rendered {
   fixture: ComponentFixture<ProjectsCarousel>;

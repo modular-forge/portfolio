@@ -6,10 +6,13 @@ import { Project } from '../project';
 import { kindLabel, statusLabel } from '../project-labels';
 import { ProjectCover } from '../project-cover/project-cover';
 import { ProjectGallery } from '../project-gallery/project-gallery';
-import { PROJECTS } from '../projects.data';
+import { isProject } from '../entry';
+import { ENTRIES } from '../projects.data';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
 import { ExternalLink } from '../../layout/external-link/external-link';
+
+const PROJECTS = ENTRIES.filter(isProject);
 
 /**
  * Detail page of one project (`projects/:slug`). The project comes from `projectResolver` through

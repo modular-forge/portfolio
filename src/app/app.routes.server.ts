@@ -1,5 +1,6 @@
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
-import { PROJECTS } from './projects/projects.data';
+import { isProject } from './projects/entry';
+import { ENTRIES } from './projects/projects.data';
 
 export const serverRoutes: ServerRoute[] = [
   {
@@ -7,7 +8,8 @@ export const serverRoutes: ServerRoute[] = [
     // where the detail page says the project was not found.
     path: 'projects/:slug',
     renderMode: RenderMode.Prerender,
-    getPrerenderParams: () => Promise.resolve(PROJECTS.map(({ slug }) => ({ slug }))),
+    getPrerenderParams: () =>
+      Promise.resolve(ENTRIES.filter(isProject).map(({ slug }) => ({ slug }))),
     fallback: PrerenderFallback.Client,
   },
   {

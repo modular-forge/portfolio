@@ -2,11 +2,13 @@ import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
 import { OWNER_NAME } from '../i18n/locales';
 import { injectLocalized } from './localized';
 import { Project } from './project';
-import { PROJECTS } from './projects.data';
+import { isProject } from './entry';
+import { ENTRIES } from './projects.data';
 
 function projectOf(route: ActivatedRouteSnapshot): Project | null {
   const slug = route.paramMap.get('slug');
-  return PROJECTS.find((project) => project.slug === slug) ?? null;
+  const entry = ENTRIES.find((candidate) => candidate.slug === slug);
+  return entry && isProject(entry) ? entry : null;
 }
 
 /** The project of the `:slug` parameter, or `null` when no project has that slug. */
