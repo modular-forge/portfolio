@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-eyebrow);
+  overflow-wrap: anywhere;
+}
+
+// The box scrolls sideways on its own; the page never does. Line breaks come from the code. Its
+// focus ring is the global `:focus-visible` one.
+.scroll {
+  overflow-x: auto;
+  border: var(--hairline) solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+// As wide as its longest line (and at least the box), so the end padding scrolls into view too.
+pre {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--leading-body);
+  white-space: pre;
+}

@@ -1,0 +1,13 @@
+@if (label(); as label) {
+  <p class="label" [id]="labelId()">{{ label }}</p>
+}
+<div
+  #box
+  class="scroll"
+  role="group"
+  [attr.aria-labelledby]="label() ? labelId() : null"
+  [attr.aria-label]="fallbackName()"
+  [attr.tabindex]="scrolls() ? 0 : null"
+>
+  <pre><code #content>{{ code() }}</code></pre>
+</div>
