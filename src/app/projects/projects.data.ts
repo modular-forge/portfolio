@@ -221,7 +221,15 @@ export const ENTRIES: readonly Entry[] = [
     },
     date: '2026-12',
     technologies: ['angular', 'typescript', 'blender'],
-    cover: { detail: 'Blender · Angular' },
+    cover: {
+      image: 'projects/forging-the-portfolio/cover.webp',
+      alt: {
+        en: 'The blacksmith of the home page intro lands the third blow on the glowing metal, beside the whole heading: "I build mobile and full-stack apps with Angular, from idea to store."',
+        es: 'El herrero de la intro de la página de inicio da el tercer golpe sobre el metal incandescente, junto al titular completo en inglés: «I build mobile and full-stack apps with Angular, from idea to store.»',
+      },
+      width: 1280,
+      height: 720,
+    },
     body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
 ];

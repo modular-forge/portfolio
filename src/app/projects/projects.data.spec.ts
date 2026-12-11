@@ -155,6 +155,16 @@ describe('ENTRIES', () => {
       expect(ARTICLES.length).toBeGreaterThan(0);
     });
 
+    it('shows the forge article with a screenshot cover on its card', () => {
+      const article = ARTICLES.find(({ slug }) => slug === 'forging-the-portfolio');
+
+      expect(article?.cover).toMatchObject({
+        image: 'projects/forging-the-portfolio/cover.webp',
+        width: 1280,
+        height: 720,
+      });
+    });
+
     it('writes the title, summary and cover description in English and Spanish', () => {
       for (const article of ARTICLES) {
         expectInBothLanguages(
