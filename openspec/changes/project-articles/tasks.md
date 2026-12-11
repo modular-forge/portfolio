@@ -10,7 +10,7 @@
       list (renamed from `PROJECTS`, every use updated). Add a placeholder article whose body module
       has one short section, so the code paths exist before the text is written. Done when the data
       spec and the existing specs pass.
-- [ ] 1.2 Update `CLAUDE.md` ("Projects section") for entries, articles, the body module and the
+- [x] 1.2 Update `CLAUDE.md` ("Projects section") for entries, articles, the body module and the
       figure convention. Done when it matches the code.
 
 ## 2. Cards and the row
