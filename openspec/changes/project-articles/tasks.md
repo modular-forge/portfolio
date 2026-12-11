@@ -64,7 +64,7 @@
 
 ## 5. Integration
 
-- [ ] 5.1 Run `npm start` and go through `/en/` and `/es/`:
+- [x] 5.1 Run `npm start` and go through `/en/` and `/es/`:
       - both themes, at 320, 390, 768, 1024, 1440 and 1920 px;
       - the row with four cards and their labels;
       - the article's card, page, figures and code blocks;
@@ -74,7 +74,7 @@
       - the home page's bundle not carrying the article's body.
 
       Fix what fails in the group that owns it.
-- [ ] 5.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass.
+- [x] 5.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass.
 
 ## Workflow follow-up
 
