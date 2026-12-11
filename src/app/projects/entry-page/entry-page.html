@@ -1,0 +1,28 @@
+@if (entry(); as entry) {
+  @if (entry.type === 'project') {
+    <app-project-detail [project]="entry" />
+  } @else {
+    <app-article-detail [article]="entry" [sections]="body() ?? []" />
+  }
+} @else {
+  <section class="not-found" aria-labelledby="not-found-title">
+    <h1
+      id="not-found-title"
+      i18n="project not found|Heading of a project page whose address matches no project"
+    >
+      Project not found
+    </h1>
+    <p
+      class="lead"
+      i18n="project not found|Explanation on a project page whose address matches no project"
+    >
+      There is no project at this address. It may have been renamed or the link may be mistyped.
+    </p>
+    <a
+      routerLink="/"
+      fragment="projects"
+      i18n="project not found|Link from the not-found page to the list of projects"
+      >See all projects</a
+    >
+  </section>
+}

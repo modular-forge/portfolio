@@ -13,8 +13,7 @@
   padding-inline: var(--page-gutter);
 }
 
-.intro,
-.not-found {
+.intro {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
@@ -28,7 +27,6 @@
 
 h1,
 .summary,
-.lead,
 .meta {
   margin: 0;
 }
@@ -61,8 +59,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.summary,
-.lead {
+.summary {
   max-inline-size: 34em;
   font-size: var(--text-lead);
   color: var(--color-ink-soft);

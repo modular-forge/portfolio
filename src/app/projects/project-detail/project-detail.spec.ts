@@ -1,4 +1,4 @@
-import { DOCUMENT, LOCALE_ID } from '@angular/core';
+import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Project } from '../project';
@@ -10,7 +10,7 @@ const PROJECTS = ENTRIES.filter(isProject);
 
 const [anvil, ciWeb, dianto] = PROJECTS;
 
-async function render(project: Project | null, locale = 'en'): Promise<HTMLElement> {
+async function render(project: Project, locale = 'en'): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     providers: [provideRouter([]), { provide: LOCALE_ID, useValue: locale }],
   });
@@ -24,16 +24,7 @@ function text(element: Element | null | undefined): string {
   return element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
 }
 
-function robots(): string | null {
-  return (
-    TestBed.inject(DOCUMENT).head.querySelector('meta[name="robots"]')?.getAttribute('content') ??
-    null
-  );
-}
-
 describe('ProjectDetail', () => {
-  afterEach(() => TestBed.inject(DOCUMENT).head.querySelector('meta[name="robots"]')?.remove());
-
   it('links back to the projects section', async () => {
     const back = (await render(ciWeb)).querySelector('a.back');
 
@@ -115,35 +106,5 @@ describe('ProjectDetail', () => {
     const page = await render(dianto);
 
     expect(text(page.querySelector('a.next'))).toBe('Next article: Forging the portfolio →');
-  });
-
-  it('lets search engines index a project page shown after a not-found one', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(ProjectDetail);
-    fixture.componentRef.setInput('project', null);
-    await fixture.whenStable();
-    fixture.componentRef.setInput('project', anvil);
-    await fixture.whenStable();
-
-    expect(robots()).toBeNull();
-  });
-
-  it('removes the noindex tag when the visitor leaves the not-found page', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(ProjectDetail);
-    fixture.componentRef.setInput('project', null);
-    await fixture.whenStable();
-    fixture.destroy();
-
-    expect(robots()).toBeNull();
-  });
-
-  it('says the project was not found, links to the list and asks not to be indexed', async () => {
-    const page = await render(null);
-
-    expect(text(page.querySelector('h1'))).toBe('Project not found');
-    expect(page.querySelector('.not-found a')?.getAttribute('href')).toBe('/#projects');
-    expect(page.querySelector('.summary')).toBeNull();
-    expect(robots()).toBe('noindex');
   });
 });

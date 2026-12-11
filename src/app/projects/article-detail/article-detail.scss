@@ -1,10 +1,14 @@
 // Article page, after the project page: intro, wide cover, then the body. Text keeps the reading
 // measure; figures and code take the content width.
 :host {
-  --cover-ratio: 21 / 9;
-
-  // Grows with the viewport so a title that wraps still fits the short phone cover.
+  // A title runs longer than a product's name and wraps on a phone: the cover is taller there so
+  // two lines of it fit, and as wide as the project page's from 48rem.
+  --cover-ratio: 16 / 10;
   --cover-name-size: clamp(var(--text-h3), 10vw, var(--text-h2));
+
+  @media (width >= 48rem) {
+    --cover-ratio: 21 / 9;
+  }
 
   display: block;
   max-inline-size: var(--content-max);

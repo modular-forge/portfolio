@@ -29,7 +29,7 @@
 
 ## 3. Detail pages
 
-- [ ] 3.1 Write the specs first, then implement `EntryPage` (`entry-page/`) and the route:
+- [x] 3.1 Write the specs first, then implement `EntryPage` (`entry-page/`) and the route:
       - the resolvers: `entry`, `body`, and the title and description for both kinds;
       - the three views (project, article, not found) and the `noindex` tag only when not found;
       - `app.routes.server.ts` prerendering `ENTRIES`.
@@ -40,7 +40,7 @@
       `ENTRIES`, with texts by the target's type. `ProjectDetail` uses it. Done when its spec passes
       and the two existing pager units keep their ids (no new Spanish target for them in
       `extract-i18n`).
-- [ ] 3.3 Write the spec first, then implement `ArticleDetail`:
+- [x] 3.3 Write the spec first, then implement `ArticleDetail`:
       - the meta row, the `h1`, the summary, the cover and the technologies;
       - one `section` per article section with its `h2`;
       - paragraphs, lists, figures (`srcset`, `sizes`, `width` and `height`, lazy, `alt`,

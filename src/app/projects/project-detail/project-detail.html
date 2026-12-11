@@ -1,106 +1,81 @@
-@if (project(); as project) {
-  <article class="project">
-    <header class="intro">
-      <a
-        class="back"
-        routerLink="/"
-        fragment="projects"
-        i18n="project page|Link from a project page back to the list of projects"
-        ><span aria-hidden="true">←</span> All projects</a
-      >
-
-      <p class="meta">
-        <span class="status" [class.published]="project.status === 'published'">{{
-          status()
-        }}</span>
-        <span>{{ project.date }} · {{ kind() }}</span>
-      </p>
-
-      <h1 class="text-rise">{{ project.name }}</h1>
-      <p class="summary">{{ summary() }}</p>
-
-      <app-store-badges [links]="project.links" />
-    </header>
-
-    @if (project.gallery; as gallery) {
-      <app-project-gallery [gallery]="gallery" [name]="project.name" />
-    } @else {
-      <app-project-cover [cover]="project.cover" [name]="project.name" loading="eager" />
-    }
-
-    <div class="body">
-      <div class="facts">
-        <h2 class="label" i18n="project page|Label above the list of technologies of a project">
-          Technologies
-        </h2>
-        <ul class="technologies">
-          @for (id of project.technologies; track id) {
-            <li><app-technology-badge [technology]="id" /></li>
-          }
-        </ul>
-
-        @if (hasLinks()) {
-          <h2 class="label" i18n="project page|Label above the list of links of a project">
-            Links
-          </h2>
-          <ul class="links">
-            @if (project.links.web; as web) {
-              <li>
-                <a
-                  class="web"
-                  appExternalLink
-                  [href]="web"
-                  i18n="project page|Link to the website of the project"
-                  >Project website</a
-                >
-              </li>
-            }
-            @if (project.links.code; as code) {
-              <li>
-                <a
-                  class="code"
-                  appExternalLink
-                  [href]="code"
-                  i18n="project page|Link to the public repository of the project"
-                  >Source code on GitHub</a
-                >
-              </li>
-            }
-          </ul>
-        }
-      </div>
-
-      <section class="description" aria-labelledby="about-title">
-        <h2 id="about-title" i18n="project page|Heading of the long description of a project">
-          About the project
-        </h2>
-        @for (paragraph of description(); track $index) {
-          <p>{{ paragraph }}</p>
-        }
-      </section>
-    </div>
-
-    <app-entry-pager [slug]="project.slug" />
-  </article>
-} @else {
-  <section class="not-found" aria-labelledby="not-found-title">
-    <h1
-      id="not-found-title"
-      i18n="project not found|Heading of a project page whose address matches no project"
-    >
-      Project not found
-    </h1>
-    <p
-      class="lead"
-      i18n="project not found|Explanation on a project page whose address matches no project"
-    >
-      There is no project at this address. It may have been renamed or the link may be mistyped.
-    </p>
+<article class="project">
+  <header class="intro">
     <a
+      class="back"
       routerLink="/"
       fragment="projects"
-      i18n="project not found|Link from the not-found page to the list of projects"
-      >See all projects</a
+      i18n="project page|Link from a project page back to the list of projects"
+      ><span aria-hidden="true">←</span> All projects</a
     >
-  </section>
-}
+
+    <p class="meta">
+      <span class="status" [class.published]="project().status === 'published'">{{
+        status()
+      }}</span>
+      <span>{{ project().date }} · {{ kind() }}</span>
+    </p>
+
+    <h1 class="text-rise">{{ project().name }}</h1>
+    <p class="summary">{{ summary() }}</p>
+
+    <app-store-badges [links]="project().links" />
+  </header>
+
+  @if (project().gallery; as gallery) {
+    <app-project-gallery [gallery]="gallery" [name]="project().name" />
+  } @else {
+    <app-project-cover [cover]="project().cover" [name]="project().name" loading="eager" />
+  }
+
+  <div class="body">
+    <div class="facts">
+      <h2 class="label" i18n="project page|Label above the list of technologies of a project">
+        Technologies
+      </h2>
+      <ul class="technologies">
+        @for (id of project().technologies; track id) {
+          <li><app-technology-badge [technology]="id" /></li>
+        }
+      </ul>
+
+      @if (hasLinks()) {
+        <h2 class="label" i18n="project page|Label above the list of links of a project">Links</h2>
+        <ul class="links">
+          @if (project().links.web; as web) {
+            <li>
+              <a
+                class="web"
+                appExternalLink
+                [href]="web"
+                i18n="project page|Link to the website of the project"
+                >Project website</a
+              >
+            </li>
+          }
+          @if (project().links.code; as code) {
+            <li>
+              <a
+                class="code"
+                appExternalLink
+                [href]="code"
+                i18n="project page|Link to the public repository of the project"
+                >Source code on GitHub</a
+              >
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <section class="description" aria-labelledby="about-title">
+      <h2 id="about-title" i18n="project page|Heading of the long description of a project">
+        About the project
+      </h2>
+      @for (paragraph of description(); track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </section>
+  </div>
+
+  <app-entry-pager [slug]="project().slug" />
+</article>
