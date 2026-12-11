@@ -26,9 +26,14 @@ describe('theme-init.js', () => {
   });
 
   it('applies a stored theme', () => {
-    localStorage.setItem('theme', 'dark');
+    localStorage.setItem('theme', 'light');
     run();
-    expect(root.getAttribute('data-theme')).toBe('dark');
+    expect(root.getAttribute('data-theme')).toBe('light');
+  });
+
+  it('leaves the dark default without a stored theme', () => {
+    run();
+    expect(root.hasAttribute('data-theme')).toBe(false);
   });
 
   it('ignores an unknown stored value', () => {
@@ -49,7 +54,7 @@ describe('theme-init.js', () => {
     expect(root.hasAttribute('data-motion')).toBe(false);
   });
 
-  it('keeps the system preference when storage is blocked', () => {
+  it('keeps the dark default when storage is blocked', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new DOMException('blocked', 'SecurityError');
     });

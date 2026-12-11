@@ -43,8 +43,8 @@
 // ---------------------------------------------------------------------------------------------
 // Themes: semantic colour roles built on the raw palette
 // ---------------------------------------------------------------------------------------------
-// Dark is the primary theme and the base; light applies when the system prefers it or the visitor
-// chooses it. Translucent rgb() values mirror the palette hexes (color-mix() is below the Baseline
+// Dark is the primary theme and the base; light applies only when the visitor picks it with the
+// theme toggle, never from the system preference. Translucent rgb() values mirror the palette hexes (color-mix() is below the Baseline
 // target). Peach Red, Amber and Green are never text on Ash (Peach Red on Ash is 2.8:1).
 @mixin dark-roles {
   --color-bg: var(--color-soot);
@@ -226,26 +226,14 @@
 
   @include dark-roles;
 
+  // Dark is the theme of every visit, whatever the system prefers; the light theme applies only
+  // when the visitor picks it with the theme toggle.
   color-scheme: dark;
-
-  @media (prefers-color-scheme: light) {
-    &:not([data-theme='dark']) {
-      @include light-roles;
-
-      color-scheme: light;
-    }
-  }
 
   &[data-theme='light'] {
     @include light-roles;
 
     color-scheme: light;
-  }
-
-  &[data-theme='dark'] {
-    @include dark-roles;
-
-    color-scheme: dark;
   }
 }
 
