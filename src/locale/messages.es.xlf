@@ -74,6 +74,15 @@
           <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1933768954761426289" datatype="html">
+        <source>Article <x id="POSITION" equiv-text="position"/> of <x id="COUNT" equiv-text="count"/></source>
+        <target state="translated">Artículo <x id="POSITION" equiv-text="position"/> de <x id="COUNT" equiv-text="count"/></target>
+        <note priority="1" from="description">Announcement after the row of cards stops on an article&apos;s card, as in Article 4 of 4</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1955701197908303878" datatype="html">
         <source>Studies</source>
         <target state="translated">Estudios</target>
@@ -227,6 +236,15 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3265813898701138204" datatype="html">
+        <source> Products of my own, published or on their way, and articles on how I build them. </source>
+        <target state="translated">Productos propios, publicados o en camino, y artículos sobre cómo los construyo.</target>
+        <note priority="1" from="description">Introduction under the projects heading; the section lists projects and articles</note>
+        <note priority="1" from="meaning">projects section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3529136224996597384" datatype="html">
         <source>Sections</source>
         <target state="translated">Secciones</target>
@@ -273,8 +291,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="4335877304306636530" datatype="html">
-        <source>Project <x id="POSITION" equiv-text="current + 1"/> of <x id="COUNT" equiv-text="starts.length"/></source>
-        <target state="translated">Proyecto <x id="POSITION" equiv-text="current + 1"/> de <x id="COUNT" equiv-text="starts.length"/></target>
+        <source>Project <x id="POSITION" equiv-text="position"/> of <x id="COUNT" equiv-text="count"/></source>
+        <target state="translated">Proyecto <x id="POSITION" equiv-text="position"/> de <x id="COUNT" equiv-text="count"/></target>
         <note priority="1" from="description">Announcement after the row of project cards stops on a card, as in Project 2 of 3</note>
         <note priority="1" from="meaning">projects carousel</note>
         <context-group purpose="location">
@@ -402,15 +420,6 @@
         <source> Projects </source>
         <target state="translated">Proyectos</target>
         <note priority="1" from="description">Heading of the home page section that lists the projects</note>
-        <note priority="1" from="meaning">projects section</note>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6016971630038677424" datatype="html">
-        <source> Products of my own, published or on their way. </source>
-        <target state="translated">Productos propios, publicados o en camino.</target>
-        <note priority="1" from="description">Introduction under the projects heading</note>
         <note priority="1" from="meaning">projects section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
@@ -684,6 +693,15 @@
         <note priority="1" from="meaning">contact section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="843363605864426397" datatype="html">
+        <source>Read article <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ title() }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <target state="translated">Leer el artículo <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ title() }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></target>
+        <note priority="1" from="description">Link from an article card to the article&apos;s page; the hidden part is the article title</note>
+        <note priority="1" from="meaning">article card</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/article-card/article-card.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8537166629456009668" datatype="html">

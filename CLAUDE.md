@@ -273,14 +273,15 @@ scripts/
   are `{ en, es }` (`.claude/rules/i18n.md`),
   read with `injectLocalized()`; status and kind labels are `$localize` texts in
   `project-labels.ts`.
-- Home section (`ProjectsSection`, one `ProjectCard` per project) and one detail page
-  (`ProjectDetail`) for every project; both show projects only for now
-  (`ENTRIES.filter(isProject)`).
-  `/en/projects/<slug>` and `/es/projects/<slug>` are
-  prerendered in their locale build with `getPrerenderParams` and
-  `fallback: PrerenderFallback.Client`; resolvers (`project.resolvers.ts`) give the page its
-  project, title and description, and an unknown slug shows a client-side "not found" with
-  `noindex`.
+- Home section (`ProjectsSection`): `ProjectsCarousel` shows every entry, a `ProjectCard` for a
+  project and an `ArticleCard` for an article. Each card starts with its type label ("Project" or
+  "Article", `typeLabel()` in `project-labels.ts`); a project's card adds its status, an article's
+  its date. The carousel announces where it rests by type ("Project 2 of 4", "Article 4 of 4").
+- One detail page (`ProjectDetail`) for every project; it shows projects only for now
+  (`ENTRIES.filter(isProject)`). `/en/projects/<slug>` and `/es/projects/<slug>` are prerendered
+  in their locale build with `getPrerenderParams` and `fallback: PrerenderFallback.Client`;
+  resolvers (`project.resolvers.ts`) give the page its project, title and description, and an
+  unknown slug shows a client-side "not found" with `noindex`.
 - `projects.data.spec.ts` checks: the order, unique and valid slugs across all entries, `date` as
   `YYYY-MM`, both languages in every text, at least one of `web`, `android`, `ios` or `code` in
   every `published` project, at most nine screenshots per gallery and every gallery image present

@@ -19,18 +19,20 @@ describe('ProjectsSection', () => {
     expect(section.getAttribute('aria-labelledby')).toBe(heading.id);
   });
 
-  it('introduces the projects', async () => {
+  it('introduces the projects and the articles', async () => {
     const intro = (await render()).querySelector('.section-intro');
 
-    expect(intro?.textContent.trim()).toBe('Products of my own, published or on their way.');
+    expect(intro?.textContent.trim()).toBe(
+      'Products of my own, published or on their way, and articles on how I build them.',
+    );
   });
 
-  it('shows one card per project in the order of the list, in the carousel', async () => {
-    const names = Array.from(
-      (await render()).querySelectorAll('app-projects-carousel app-project-card h3'),
+  it('shows one card per entry in the order of the list, the article last, in the carousel', async () => {
+    const headings = Array.from(
+      (await render()).querySelectorAll('app-projects-carousel .slide h3'),
       (h) => h.textContent.trim(),
     );
 
-    expect(names).toEqual(['anvil', 'ci-web', 'Dianto']);
+    expect(headings).toEqual(['anvil', 'ci-web', 'Dianto', 'Forging the portfolio']);
   });
 });

@@ -22,7 +22,7 @@
         no status, badges or external links.
 
       Add `typeLabel` to `project-labels.ts`. Done when both specs pass.
-- [ ] 2.2 `ProjectsCarousel` and `ProjectsSection` take `entries`. Write the spec first: the card
+- [x] 2.2 `ProjectsCarousel` and `ProjectsSection` take `entries`. Write the spec first: the card
       per type, slide labels "n of 4", and the resting announcement "Project n of m" or "Article n
       of m". Update the section's introduction text. Run `npm run extract-i18n` and translate the
       new units. Done when the specs and `npm run i18n:check` pass.

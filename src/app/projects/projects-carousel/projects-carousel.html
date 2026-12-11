@@ -53,13 +53,17 @@
     "
     aria-label="Project cards"
   >
-    @for (project of projects(); track project.slug; let position = $index, count = $count) {
+    @for (entry of entries(); track entry.slug; let position = $index, count = $count) {
       <li
         class="slide"
         aria-roledescription="slide"
         [attr.aria-label]="slideLabel(position + 1, count)"
       >
-        <app-project-card [project]="project" />
+        @if (entry.type === 'project') {
+          <app-project-card [project]="entry" />
+        } @else {
+          <app-article-card [article]="entry" />
+        }
       </li>
     }
   </ul>

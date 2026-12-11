@@ -221,7 +221,7 @@ export const ENTRIES: readonly Entry[] = [
     },
     date: '2026-12',
     technologies: ['angular', 'typescript'],
-    cover: { detail: 'forge redesign' },
+    cover: { detail: 'Blender · Angular' },
     body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
 ];

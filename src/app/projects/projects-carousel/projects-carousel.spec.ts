@@ -1,10 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { isProject } from '../entry';
+import { Entry } from '../entry';
 import { ENTRIES } from '../projects.data';
 import { ProjectsCarousel } from './projects-carousel';
 
-const PROJECTS = ENTRIES.filter(isProject);
+/** An entry's card heading in English: a project's name or an article's title. */
+function heading(entry: Entry): string {
+  return entry.type === 'project' ? entry.name : entry.title.en;
+}
 
 interface Rendered {
   fixture: ComponentFixture<ProjectsCarousel>;
@@ -14,7 +17,7 @@ interface Rendered {
 async function render(): Promise<Rendered> {
   TestBed.configureTestingModule({ providers: [provideRouter([])] });
   const fixture = TestBed.createComponent(ProjectsCarousel);
-  fixture.componentRef.setInput('projects', PROJECTS);
+  fixture.componentRef.setInput('entries', ENTRIES);
   await fixture.whenStable();
   return { fixture, element: fixture.nativeElement as HTMLElement };
 }
@@ -37,17 +40,28 @@ describe('ProjectsCarousel', () => {
     expect(track?.getAttribute('aria-label')).toBe('Project cards');
   });
 
-  it('shows one slide per project, in order, labelled with its position', async () => {
+  it('shows one slide per entry, in order, labelled with its position', async () => {
     const slides = Array.from((await render()).element.querySelector('ul')?.children ?? []);
 
     expect(slides.map((slide) => slide.querySelector('h3')?.textContent.trim())).toEqual(
-      PROJECTS.map((project) => project.name),
+      ENTRIES.map(heading),
     );
     expect(slides.map((slide) => slide.getAttribute('aria-roledescription'))).toEqual(
-      PROJECTS.map(() => 'slide'),
+      ENTRIES.map(() => 'slide'),
     );
-    expect(slides.map((slide) => slide.getAttribute('aria-label'))).toEqual(
-      PROJECTS.map((_, index) => `${index + 1} of ${PROJECTS.length}`),
+    expect(slides.map((slide) => slide.getAttribute('aria-label'))).toEqual([
+      '1 of 4',
+      '2 of 4',
+      '3 of 4',
+      '4 of 4',
+    ]);
+  });
+
+  it('shows a project card for a project and an article card for an article', async () => {
+    const slides = Array.from((await render()).element.querySelector('ul')?.children ?? []);
+
+    expect(slides.map((slide) => slide.firstElementChild?.localName)).toEqual(
+      ENTRIES.map(({ type }) => `app-${type}-card`),
     );
   });
 
@@ -85,10 +99,12 @@ describe('ProjectsCarousel', () => {
 
 /**
  * jsdom has no layout: these specs give the track and its slides a geometry of their own. Every
- * slide is `SLIDE` px wide with its start at `index * SLIDE`, so the three projects end at 900 px.
+ * slide is `SLIDE` px wide with its start at `index * SLIDE`, so the four entries end at 1200 px.
  */
 describe('ProjectsCarousel behaviour', () => {
   const SLIDE = 300;
+  /** Where the row ends while one card fits: the last card's start. */
+  const LAST = (ENTRIES.length - 1) * SLIDE;
   const geometry = { scrollLeft: 0, clientWidth: SLIDE };
   const scrollTo = vi.fn<(options: ScrollToOptions) => void>();
   const restorers: (() => void)[] = [];
@@ -186,7 +202,7 @@ describe('ProjectsCarousel behaviour', () => {
   }
 
   it('hides both buttons while every card fits', async () => {
-    geometry.clientWidth = 3 * SLIDE;
+    geometry.clientWidth = ENTRIES.length * SLIDE;
     const { previous, next } = parts((await render()).element);
 
     expect(previous.hidden).toBe(true);
@@ -203,7 +219,7 @@ describe('ProjectsCarousel behaviour', () => {
   });
 
   it('shows the buttons once the row becomes too narrow for every card', async () => {
-    geometry.clientWidth = 3 * SLIDE;
+    geometry.clientWidth = ENTRIES.length * SLIDE;
     const rendered = await render();
     const { next } = parts(rendered.element);
 
@@ -218,7 +234,7 @@ describe('ProjectsCarousel behaviour', () => {
     const rendered = await render();
     const { previous, next } = parts(rendered.element);
 
-    await settleAt(rendered, 2 * SLIDE);
+    await settleAt(rendered, LAST);
 
     expect(next.disabled).toBe(true);
     expect(previous.disabled).toBe(false);
@@ -262,11 +278,11 @@ describe('ProjectsCarousel behaviour', () => {
   it('moves focus to "Previous" when the focused "Next" reaches the end', async () => {
     const rendered = await render();
     const { previous, next } = parts(rendered.element);
-    await settleAt(rendered, SLIDE);
+    await settleAt(rendered, LAST - SLIDE);
     next.focus();
 
     next.click();
-    await settleAt(rendered, 2 * SLIDE);
+    await settleAt(rendered, LAST);
 
     expect(document.activeElement).toBe(previous);
   });
@@ -288,10 +304,21 @@ describe('ProjectsCarousel behaviour', () => {
     const { status } = parts(rendered.element);
 
     await settleAt(rendered, SLIDE);
-    expect(status.textContent.trim()).toBe('Project 2 of 3');
+    expect(status.textContent.trim()).toBe('Project 2 of 4');
 
     await settleAt(rendered, 0);
-    expect(status.textContent.trim()).toBe('Project 1 of 3');
+    expect(status.textContent.trim()).toBe('Project 1 of 4');
+  });
+
+  it('names the type of the card it rests on: a project, then the article', async () => {
+    const rendered = await render();
+    const { status } = parts(rendered.element);
+
+    await settleAt(rendered, LAST - SLIDE);
+    expect(status.textContent.trim()).toBe('Project 3 of 4');
+
+    await settleAt(rendered, LAST);
+    expect(status.textContent.trim()).toBe('Article 4 of 4');
   });
 
   it('does not announce a change of size', async () => {
@@ -318,7 +345,7 @@ describe('ProjectsCarousel behaviour', () => {
     vi.useRealTimers();
     await rendered.fixture.whenStable();
 
-    expect(status.textContent.trim()).toBe('Project 2 of 3');
+    expect(status.textContent.trim()).toBe('Project 2 of 4');
   });
 
   it('stops listening and observing when it is destroyed', async () => {
@@ -353,7 +380,7 @@ describe('ProjectsCarousel behaviour', () => {
     const { next, track } = parts(rendered.element);
     next.focus();
 
-    geometry.clientWidth = 3 * SLIDE;
+    geometry.clientWidth = ENTRIES.length * SLIDE;
     resize?.();
     await rendered.fixture.whenStable();
 
@@ -362,17 +389,18 @@ describe('ProjectsCarousel behaviour', () => {
   });
 
   describe('in a row wider than one card', () => {
-    // 1.5 cards fit: the row ends at 450 px, before the last card's start (600 px).
-    const END = 1.5 * SLIDE;
+    // 1.5 cards fit: the row scrolls at most to 750 px, before the last card's start (900 px).
+    const WIDTH = 1.5 * SLIDE;
+    const END = ENTRIES.length * SLIDE - WIDTH;
 
     beforeEach(() => {
-      geometry.clientWidth = END;
+      geometry.clientWidth = WIDTH;
     });
 
     it('goes no further than the end of the row', async () => {
       const rendered = await render();
       const { next } = parts(rendered.element);
-      await settleAt(rendered, SLIDE);
+      await settleAt(rendered, 2 * SLIDE);
 
       next.click();
       next.click();
@@ -380,14 +408,14 @@ describe('ProjectsCarousel behaviour', () => {
       expect(scrollTo.mock.calls.map(([options]) => options.left)).toEqual([END]);
     });
 
-    it('announces the last project at the end, where every last card is visible', async () => {
+    it('announces the last entry, the article, at the end, where every last card is visible', async () => {
       const rendered = await render();
       const { next, status } = parts(rendered.element);
 
       await settleAt(rendered, END);
 
       expect(next.disabled).toBe(true);
-      expect(status.textContent.trim()).toBe('Project 3 of 3');
+      expect(status.textContent.trim()).toBe('Article 4 of 4');
     });
 
     it('goes back from the end to the card before the ones in view', async () => {
@@ -396,7 +424,7 @@ describe('ProjectsCarousel behaviour', () => {
 
       parts(rendered.element).previous.click();
 
-      expect(scrollTo).toHaveBeenLastCalledWith({ left: SLIDE, behavior: 'smooth' });
+      expect(scrollTo).toHaveBeenLastCalledWith({ left: 2 * SLIDE, behavior: 'smooth' });
     });
   });
 });
