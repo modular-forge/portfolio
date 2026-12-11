@@ -194,7 +194,7 @@ src/
     ├── technology/                    # technology names, logos (Simple Icons) and badge
     ├── i18n/                          # locales, page metadata, language switcher
     ├── contact/                       # contact address, mailto helper, LinkedIn and GitHub links
-    └── projects/                      # projects data, home section, detail page
+    └── projects/                      # entries (projects and articles), home section, detail page
 public/                            # static assets copied as they are (project images in public/projects/)
 ├── theme-init.js                  # applies the stored theme before the first paint (loaded in <head>)
 ├── badges/                        # official Google Play and App Store badges (en, es)
@@ -232,18 +232,22 @@ scripts/
 ### Projects section
 
 - Content lives in the repository, not in a database or CMS: `src/app/projects/projects.data.ts`,
-  a typed list of `Project` (`project.ts`) in display order. Adding a product must be a PR that
-  only changes data (and images). Texts describe only public facts: nothing about the hosting or
-  the home server.
-- Fields: `slug`, `name`, `summary`, `description` (paragraphs), `technologies` (ids with a name
-  and, when Simple Icons has one, a logo in `src/app/technology/technology.ts`), `status`
+  `ENTRIES`, a typed list of `Entry` (`entry.ts`) in display order. An entry is a `Project`
+  (`project.ts`) or an `Article` (`article.ts`), told apart by `type`; narrow on `entry.type` (or
+  `isProject`), never on the presence of a field. Adding a product must be a PR that only changes
+  data (and images); adding an article also adds its body module. Texts describe only public
+  facts: nothing about the hosting or the home server.
+- Project fields: `type: 'project'`, `slug`, `name`, `summary`, `description` (paragraphs),
+  `technologies` (ids with a name and, when Simple Icons has one, a logo in
+  `src/app/technology/technology.ts`), `status`
   (`published` | `in-development` | `archived`), `kind` (`mobile-app` | `web-app` |
   `developer-tool`), `date` (`YYYY-MM`), `cover` and `links`: `web`
   (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`), `ios`
   (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories only).
   Link formats are TypeScript template literal types, so a malformed link fails to compile. If a
   product gets a web version of the app at another address, add `webApp`.
-- `cover` is `{ detail }` (a typographic cover: the name plus a short detail such as a command) or
+- `cover` is `{ detail }` (a typographic cover: the name, or an article's title, plus a short
+  detail such as a command) or
   `{ image, alt, width, height }` for a screenshot under `public/projects/`.
 - Optional `gallery` (detail page only, in place of the cover): up to nine `screenshots` and an
   optional `video`. Each screenshot and the video's `thumbnail` are
@@ -253,18 +257,39 @@ scripts/
   the video thumbnail too, has three committed WebP widths: the full file plus `-960` and `-320`
   beside it (`01-home.webp`, `01-home-960.webp`, `01-home-320.webp`, see `gallery.ts`), resized
   once by hand (no build step). The data names only the full file.
-- Visible text fields (`summary`, `description`, `alt`) are `{ en, es }` (`.claude/rules/i18n.md`),
+- Article fields: `type: 'article'`, `slug` (unique among all entries), `title` and `summary`
+  (both `{ en, es }`: unlike a project's name, a title is translated), `date` (`YYYY-MM`),
+  `technologies`, `cover` (as a project's) and `body`. The list holds only the card fields: the
+  body lives in its own module, `src/app/projects/articles/<slug>.article.ts`, which exports
+  `SECTIONS`. `body` loads it with a dynamic `import()`, so the bundler keeps it in its own chunk,
+  out of the home page.
+- An article's body is a list of sections, each a `heading` and its `blocks`: `paragraph`
+  (`text`), `list` (`items`), `figure` (`image`, a `GalleryImage`, and `caption`) or `code` (`code`,
+  shown as written and not translated, and an optional translated `label`). Texts are plain
+  `{ en, es }` strings, to be rendered with interpolation: no Markdown, no HTML, no `innerHTML`.
+  Figure images follow the gallery convention: WebP under `public/projects/<slug>/` in the three
+  widths.
+- Visible text fields (`summary`, `description`, `alt`, and an article's `title` and body texts)
+  are `{ en, es }` (`.claude/rules/i18n.md`),
   read with `injectLocalized()`; status and kind labels are `$localize` texts in
   `project-labels.ts`.
-- Home section (`ProjectsSection`, one `ProjectCard` per project) and one detail page
-  (`ProjectDetail`) for every project. `/en/projects/<slug>` and `/es/projects/<slug>` are
-  prerendered in their locale build with `getPrerenderParams` and
-  `fallback: PrerenderFallback.Client`; resolvers (`project.resolvers.ts`) give the page its
-  project, title and description, and an unknown slug shows a client-side "not found" with
-  `noindex`.
-- `projects.data.spec.ts` checks: unique and valid slugs, `date` as `YYYY-MM`, both languages in
-  every text, at least one of `web`, `android`, `ios` or `code` in every `published` project, at
-  most nine screenshots per gallery and every gallery image present in its three widths.
+- Home section (`ProjectsSection`): `ProjectsCarousel` shows every entry, a `ProjectCard` for a
+  project and an `ArticleCard` for an article. Each card starts with its type label ("Project" or
+  "Article", `typeLabel()` in `project-labels.ts`); a project's card adds its status, an article's
+  its date. The carousel announces where it rests by type ("Project 2 of 4", "Article 4 of 4").
+- One page per entry at `projects/<slug>` (`EntryPage`): `ProjectDetail` for a project,
+  `ArticleDetail` for an article. Both end with `EntryPager`: the previous and next entries of
+  `ENTRIES`, each link saying whether it leads to a project or an article ("Next article: …").
+  `/en/projects/<slug>` and `/es/projects/<slug>` are prerendered in their locale build with
+  `getPrerenderParams` and `fallback: PrerenderFallback.Client`; resolvers (`entry.resolvers.ts`)
+  give the page its entry, an article's body (awaited, so the prerendered HTML holds it), title and
+  description, and an unknown slug shows a client-side "not found" with `noindex`.
+- `projects.data.spec.ts` checks: the order, unique and valid slugs across all entries, `date` as
+  `YYYY-MM`, both languages in every text, at least one of `web`, `android`, `ios` or `code` in
+  every `published` project, at most nine screenshots per gallery and every gallery image present
+  in its three widths. For articles it loads each body and checks that every section has blocks,
+  every list has items, every code block has code, every text is in both languages and every
+  figure is a WebP present in its three widths.
 - Technology logos: Simple Icons path data at a pinned version (CC0), drawn in the text colour; a
   new technology adds its entry to `technology.ts` with the same version, or only its name when
   the icon set has no logo. Projects and the education section share the list and the badge.

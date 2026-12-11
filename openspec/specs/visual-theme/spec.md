@@ -49,6 +49,24 @@ such as scrollbars and the page canvas SHALL follow the active theme.
 - **WHEN** the visitor switches the system colour scheme with the page open
 - **THEN** the page switches theme without a reload
 
+### Requirement: Themed scrollbars
+
+Every scrollbar of the site, the page's and those of scrolling boxes such as the projects row, the
+gallery strip and code blocks, SHALL be thin and take the forge palette of the active theme: in the
+dark theme a Peach Red thumb on a Hearth track, in the light theme a dark Soot thumb on a pale
+track, with the thumb at least 3:1 against its track and against the page. When the visitor asks for
+more contrast, the thumb SHALL be the text colour on the page colour.
+
+#### Scenario: Dark theme
+
+- **WHEN** a visitor scrolls the page or the projects row in the dark theme
+- **THEN** each thin scrollbar has a Peach Red thumb on a Hearth track
+
+#### Scenario: More contrast
+
+- **WHEN** a visitor whose system asks for more contrast opens a page
+- **THEN** the scrollbar thumb has the text colour and the track the page colour
+
 ### Requirement: Theme can be forced from the root element
 
 The site SHALL let the theme toggle force either theme, overriding the system preference, by setting

@@ -61,6 +61,10 @@
   --color-accent: var(--color-peach);
   --color-eyebrow: var(--color-amber);
   --color-focus: var(--color-lemon);
+
+  // Scrollbars: a Peach Red thumb on a Hearth track (5.1:1).
+  --scrollbar-thumb: var(--color-peach);
+  --scrollbar-track: var(--color-hearth);
   --color-spark-1: var(--color-amber);
   --color-spark-2: var(--color-lemon);
   --color-spark-3: var(--color-peach);
@@ -98,6 +102,11 @@
   --color-accent: var(--color-peach);
   --color-eyebrow: var(--color-soot);
   --color-focus: var(--color-soot);
+
+  // Scrollbars: Soot at 60% on Soot at 7%, both over Ash and written opaque so the track does not
+  // blend with what is behind it (4.0:1; Peach Red on Ash would be 2.8:1).
+  --scrollbar-thumb: rgb(111 104 94);
+  --scrollbar-track: rgb(229 219 202);
   --color-spark-1: var(--color-peach);
   --color-spark-2: var(--color-amber);
   --color-spark-3: var(--color-peach);
@@ -206,10 +215,9 @@
   --intro-scroll-length: 400svh;
   --intro-heading-share: 48%; // wide intro: the heading ends before the middle, where the scene is
   --intro-edge-fade: 6%; // intro frames: how far in from each side the lit floor fades out
-  // Intro frames: how much larger than the whole frame they may be drawn, cropping empty sky
-  // (design.md §3), in the wide framing (landscape) and the tall one (portrait tablets).
-  --intro-zoom-wide: 1.08;
-  --intro-zoom-tall: 1.12;
+
+  // Thickness of the thin scrollbar where it is drawn with the legacy pseudo-elements.
+  --scrollbar-size: 8px;
 
   // Motion
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -254,6 +262,51 @@ html {
   background: var(--color-bg);
   color: var(--color-ink);
   font-size-adjust: from-font;
+
+  // Inherited, so every scrollbar of the site, the page's and any scrolling box's, follows it.
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  @media (prefers-contrast: more) {
+    scrollbar-color: var(--color-ink) var(--color-bg);
+  }
+}
+
+// Every scrollbar of the site is thin; scrollbar-width is not inherited, so it goes on every
+// element.
+* {
+  scrollbar-width: thin;
+}
+
+// scrollbar-color is only Newly available: where it is missing, the legacy pseudo-elements draw
+// the same colours. scrollbar-width must be auto there, or it turns those pseudo-elements off.
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+
+  // Physical on purpose: here width is the vertical bar's thickness and height the horizontal's.
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  @media (prefers-contrast: more) {
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-ink);
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--color-bg);
+    }
+  }
 }
 
 // The header's bar over a backdrop that is dark in both themes (the home intro): the dark theme's

@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  justify-content: space-between;
+  padding-block: var(--space-8);
+  border-block-start: var(--hairline) solid var(--color-rule);
+}
+
+// The links to the neighbouring entries are display type, as in the canvas.
+.previous,
+.next {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+
+  @media (width >= 48rem) {
+    font-size: var(--text-h3);
+  }
+}
+
+.next {
+  margin-inline-start: auto;
+  text-align: end;
+}

@@ -62,7 +62,7 @@
         <note priority="1" from="description">Link from the not-found page to the list of projects</note>
         <note priority="1" from="meaning">project not found</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-page/entry-page.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1839315707518933281" datatype="html">
@@ -74,6 +74,15 @@
           <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1933768954761426289" datatype="html">
+        <source>Article <x id="POSITION" equiv-text="position"/> of <x id="COUNT" equiv-text="count"/></source>
+        <target state="translated">Artículo <x id="POSITION" equiv-text="position"/> de <x id="COUNT" equiv-text="count"/></target>
+        <note priority="1" from="description">Announcement after the row of cards stops on an article&apos;s card, as in Article 4 of 4</note>
+        <note priority="1" from="meaning">projects carousel</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1955701197908303878" datatype="html">
         <source>Studies</source>
         <target state="translated">Estudios</target>
@@ -81,6 +90,15 @@
         <note priority="1" from="meaning">education section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/education/education-section/education-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2064980259033925819" datatype="html">
+        <source>Code excerpt</source>
+        <target state="translated">Fragmento de código</target>
+        <note priority="1" from="description">Accessible name of a code excerpt in an article when it has no label of its own</note>
+        <note priority="1" from="meaning">article page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/article-code/article-code.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2119037747800780175" datatype="html">
@@ -98,7 +116,7 @@
         <note priority="1" from="description">Name of the navigation to the previous and next projects</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2126095114636516000" datatype="html">
@@ -152,16 +170,7 @@
         <note priority="1" from="description">Browser tab title of a project page whose address matches no project</note>
         <note priority="1" from="meaning">project not found title</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project.resolvers.ts</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2621284045906099451" datatype="html">
-        <source> Links </source>
-        <target state="translated">Enlaces</target>
-        <note priority="1" from="description">Label above the list of links of a project</note>
-        <note priority="1" from="meaning">project page</note>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry.resolvers.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2680447592097587136" datatype="html">
@@ -209,13 +218,40 @@
           <context context-type="sourcefile">src/app/projects/projects-carousel/projects-carousel.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2986209096501019353" datatype="html">
+        <source>Next article: <x id="INTERPOLATION" equiv-text="{{ title(next) }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <target state="translated">Siguiente artículo: <x id="INTERPOLATION" equiv-text="{{ title(next) }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>→<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></target>
+        <note priority="1" from="description">Link to the next entry in the list, an article; its title follows</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3132569670707803646" datatype="html">
         <source> Project not found </source>
         <target state="translated">Proyecto no encontrado</target>
         <note priority="1" from="description">Heading of a project page whose address matches no project</note>
         <note priority="1" from="meaning">project not found</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-page/entry-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3144744001599114549" datatype="html">
+        <source>Project</source>
+        <target state="translated">Proyecto</target>
+        <note priority="1" from="description">Label on a card or page that tells it is about a project, not an article</note>
+        <note priority="1" from="meaning">entry type</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3265813898701138204" datatype="html">
+        <source> Products of my own, published or on their way, and articles on how I build them. </source>
+        <target state="translated">Productos propios, publicados o en camino, y artículos sobre cómo los construyo.</target>
+        <note priority="1" from="description">Introduction under the projects heading; the section lists projects and articles</note>
+        <note priority="1" from="meaning">projects section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3529136224996597384" datatype="html">
@@ -236,13 +272,22 @@
           <context context-type="sourcefile">src/app/layout/section-nav/section-links.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3616476158839862651" datatype="html">
+        <source>Links</source>
+        <target state="translated">Enlaces</target>
+        <note priority="1" from="description">Label above the list of links of a project</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3850547546132936250" datatype="html">
         <source> There is no project at this address. It may have been renamed or the link may be mistyped. </source>
         <target state="translated">No hay ningún proyecto en esta dirección. Puede que haya cambiado de nombre o que el enlace esté mal escrito.</target>
         <note priority="1" from="description">Explanation on a project page whose address matches no project</note>
         <note priority="1" from="meaning">project not found</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-page/entry-page.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4087982804883613494" datatype="html">
@@ -263,9 +308,18 @@
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4226487665746814437" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Previous article: <x id="INTERPOLATION" equiv-text="{{ title(previous) }}"/></source>
+        <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>←<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Artículo anterior: <x id="INTERPOLATION" equiv-text="{{ title(previous) }}"/></target>
+        <note priority="1" from="description">Link to the previous entry in the list, an article; its title follows</note>
+        <note priority="1" from="meaning">project page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4335877304306636530" datatype="html">
-        <source>Project <x id="POSITION" equiv-text="current + 1"/> of <x id="COUNT" equiv-text="starts.length"/></source>
-        <target state="translated">Proyecto <x id="POSITION" equiv-text="current + 1"/> de <x id="COUNT" equiv-text="starts.length"/></target>
+        <source>Project <x id="POSITION" equiv-text="position"/> of <x id="COUNT" equiv-text="count"/></source>
+        <target state="translated">Proyecto <x id="POSITION" equiv-text="position"/> de <x id="COUNT" equiv-text="count"/></target>
         <note priority="1" from="description">Announcement after the row of project cards stops on a card, as in Project 2 of 3</note>
         <note priority="1" from="meaning">projects carousel</note>
         <context-group purpose="location">
@@ -398,15 +452,6 @@
           <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6016971630038677424" datatype="html">
-        <source> Products of my own, published or on their way. </source>
-        <target state="translated">Productos propios, publicados o en camino.</target>
-        <note priority="1" from="description">Introduction under the projects heading</note>
-        <note priority="1" from="meaning">projects section</note>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/projects-section/projects-section.html</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="6047451618746698771" datatype="html">
         <source>with Angular,</source>
         <target state="translated">con Angular,</target>
@@ -458,7 +503,7 @@
         <note priority="1" from="description">Link to the next project in the list; the name follows</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6471239988506044146" datatype="html">
@@ -602,6 +647,9 @@
         <note priority="1" from="description">Link from a project page back to the list of projects</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/article-detail/article-detail.html</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
         </context-group>
       </trans-unit>
@@ -611,7 +659,7 @@
         <note priority="1" from="description">Link to the previous project in the list; the name follows</note>
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+          <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8023357068523884073" datatype="html">
@@ -659,6 +707,15 @@
           <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8323494285715179082" datatype="html">
+        <source>Article</source>
+        <target state="translated">Artículo</target>
+        <note priority="1" from="description">Label on a card or page that tells it is an article, not a project</note>
+        <note priority="1" from="meaning">entry type</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="8340951558846364045" datatype="html">
         <source> Shall we talk? </source>
         <target state="translated">¿Hablamos?</target>
@@ -666,6 +723,15 @@
         <note priority="1" from="meaning">contact section</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/contact/contact-section/contact-section.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="843363605864426397" datatype="html">
+        <source>Read article <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ title() }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <target state="translated">Leer el artículo <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;visually-hidden&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ title() }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></target>
+        <note priority="1" from="description">Link from an article card to the article&apos;s page; the hidden part is the article title</note>
+        <note priority="1" from="meaning">article card</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/article-card/article-card.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8537166629456009668" datatype="html">

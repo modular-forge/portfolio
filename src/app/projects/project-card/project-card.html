@@ -9,7 +9,9 @@
     <app-project-cover [cover]="project().cover" [name]="project().name" />
   </a>
 
-  <p class="status">{{ status() }}</p>
+  <p class="meta">
+    <span class="type">{{ type }}</span>&ngsp;<span class="status">{{ status() }}</span>
+  </p>
   <h3>{{ project().name }}</h3>
   <p class="summary">{{ summary() }}</p>
 

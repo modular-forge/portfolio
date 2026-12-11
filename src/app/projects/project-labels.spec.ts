@@ -1,4 +1,4 @@
-import { kindLabel, statusLabel } from './project-labels';
+import { kindLabel, statusLabel, typeLabel } from './project-labels';
 
 describe('project labels', () => {
   it('names every status', () => {
@@ -11,5 +11,10 @@ describe('project labels', () => {
     expect(kindLabel('mobile-app')).toBe('Mobile app');
     expect(kindLabel('web-app')).toBe('Web app');
     expect(kindLabel('developer-tool')).toBe('Developer tool');
+  });
+
+  it('names every type of entry', () => {
+    expect(typeLabel('project')).toBe('Project');
+    expect(typeLabel('article')).toBe('Article');
   });
 });

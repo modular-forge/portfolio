@@ -2,8 +2,11 @@ import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Project } from '../project';
-import { PROJECTS } from '../projects.data';
+import { isProject } from '../entry';
+import { ENTRIES } from '../projects.data';
 import { ProjectCard } from './project-card';
+
+const PROJECTS = ENTRIES.filter(isProject);
 
 const anvil = PROJECTS.find(({ slug }) => slug === 'anvil')!;
 const dianto = PROJECTS.find(({ slug }) => slug === 'dianto')!;
@@ -29,6 +32,18 @@ describe('ProjectCard', () => {
     expect(text(card.querySelector('h3'))).toBe('anvil');
     expect(text(card.querySelector('.status'))).toBe('In development');
     expect(text(card.querySelector('.summary'))).toBe(anvil.summary.en);
+  });
+
+  it('labels the card as a project, then its status, before the heading', async () => {
+    const card = await render(anvil);
+    const meta = card.querySelector('.meta')!;
+
+    expect(text(meta.querySelector('.type'))).toBe('Project');
+    expect(text(meta.querySelector('.status'))).toBe('In development');
+    expect(text(meta)).toBe('Project In development');
+    expect(meta.compareDocumentPosition(card.querySelector('h3')!)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
   it('shows the summary in the build language', async () => {

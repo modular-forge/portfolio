@@ -1,0 +1,74 @@
+<article class="article">
+  <header class="intro">
+    <a
+      class="back"
+      routerLink="/"
+      fragment="projects"
+      i18n="project page|Link from a project page back to the list of projects"
+      ><span aria-hidden="true">←</span> All projects</a
+    >
+
+    <p class="meta">
+      <span class="type">{{ type }}</span>&ngsp;<time [attr.datetime]="article().date">{{
+        article().date
+      }}</time>
+    </p>
+
+    <h1 class="text-rise">{{ title() }}</h1>
+    <p class="summary">{{ summary() }}</p>
+
+    <ul class="technologies">
+      @for (id of article().technologies; track id) {
+        <li><app-technology-badge [technology]="id" /></li>
+      }
+    </ul>
+  </header>
+
+  <app-project-cover [cover]="article().cover" [name]="title()" loading="eager" />
+
+  <div class="body">
+    @for (section of body(); track section.id) {
+      <section [attr.aria-labelledby]="section.id">
+        <h2 [id]="section.id">{{ section.heading }}</h2>
+        @for (block of section.blocks; track $index) {
+          @switch (block.type) {
+            @case ('paragraph') {
+              <p>{{ block.text }}</p>
+            }
+            @case ('list') {
+              <ul>
+                @for (item of block.items; track $index) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+            @case ('figure') {
+              <figure>
+                <img
+                  [src]="block.src"
+                  [srcset]="block.srcset"
+                  sizes="(min-width: 75rem) 69rem, 100vw"
+                  [alt]="block.alt"
+                  [width]="block.width"
+                  [height]="block.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{{ block.caption }}</figcaption>
+              </figure>
+            }
+            @case ('code') {
+              <app-article-code
+                [code]="block.code"
+                [label]="block.label"
+                [labelId]="block.labelId"
+              />
+            }
+          }
+        }
+      </section>
+    }
+  </div>
+
+  <app-entry-pager [slug]="article().slug" />
+</article>

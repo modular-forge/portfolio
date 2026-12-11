@@ -3,9 +3,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Home } from '../../home/home';
 import { ProjectDetail } from '../../projects/project-detail/project-detail';
-import { PROJECTS } from '../../projects/projects.data';
+import { isProject } from '../../projects/entry';
+import { ENTRIES } from '../../projects/projects.data';
 import { SiteFooter } from '../site-footer/site-footer';
 import { NEW_TAB_NOTE_ID } from './external-link';
+
+const PROJECTS = ENTRIES.filter(isProject);
 
 /** A project with every kind of external link, so the detail page shows them all. */
 const EVERY_LINK = {

@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
 import {
-  projectDescriptionResolver,
-  projectResolver,
-  projectTitleResolver,
-} from './projects/project.resolvers';
+  entryBodyResolver,
+  entryDescriptionResolver,
+  entryResolver,
+  entryTitleResolver,
+} from './projects/entry.resolvers';
 
 /** Route `data.title` and `data.description` feed the page metadata (`PageMetadata`). */
 export const routes: Routes = [
@@ -17,12 +18,12 @@ export const routes: Routes = [
   },
   {
     path: 'projects/:slug',
-    loadComponent: () =>
-      import('./projects/project-detail/project-detail').then((m) => m.ProjectDetail),
+    loadComponent: () => import('./projects/entry-page/entry-page').then((m) => m.EntryPage),
     resolve: {
-      project: projectResolver,
-      title: projectTitleResolver,
-      description: projectDescriptionResolver,
+      entry: entryResolver,
+      body: entryBodyResolver,
+      title: entryTitleResolver,
+      description: entryDescriptionResolver,
     },
   },
 ];

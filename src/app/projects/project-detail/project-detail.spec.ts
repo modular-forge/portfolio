@@ -1,13 +1,16 @@
-import { DOCUMENT, LOCALE_ID } from '@angular/core';
+import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Project } from '../project';
-import { PROJECTS } from '../projects.data';
+import { isProject } from '../entry';
+import { ENTRIES } from '../projects.data';
 import { ProjectDetail } from './project-detail';
+
+const PROJECTS = ENTRIES.filter(isProject);
 
 const [anvil, ciWeb, dianto] = PROJECTS;
 
-async function render(project: Project | null, locale = 'en'): Promise<HTMLElement> {
+async function render(project: Project, locale = 'en'): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     providers: [provideRouter([]), { provide: LOCALE_ID, useValue: locale }],
   });
@@ -21,16 +24,7 @@ function text(element: Element | null | undefined): string {
   return element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
 }
 
-function robots(): string | null {
-  return (
-    TestBed.inject(DOCUMENT).head.querySelector('meta[name="robots"]')?.getAttribute('content') ??
-    null
-  );
-}
-
 describe('ProjectDetail', () => {
-  afterEach(() => TestBed.inject(DOCUMENT).head.querySelector('meta[name="robots"]')?.remove());
-
   it('links back to the projects section', async () => {
     const back = (await render(ciWeb)).querySelector('a.back');
 
@@ -100,47 +94,17 @@ describe('ProjectDetail', () => {
     expect(page.querySelectorAll('app-store-badges img')).toHaveLength(1);
   });
 
-  it('links to the previous and the next project', async () => {
+  it('ends with the links to the previous and the next entry', async () => {
     const page = await render(ciWeb);
 
+    expect(page.querySelector('article > app-entry-pager:last-child')).not.toBeNull();
     expect(page.querySelector('a.previous')?.getAttribute('href')).toBe('/projects/anvil');
-    expect(text(page.querySelector('a.previous'))).toContain('anvil');
     expect(page.querySelector('a.next')?.getAttribute('href')).toBe('/projects/dianto');
   });
 
-  it('has no previous link on the first project and no next link on the last', async () => {
-    expect((await render(anvil)).querySelector('a.previous')).toBeNull();
-    TestBed.resetTestingModule();
-    expect((await render(dianto)).querySelector('a.next')).toBeNull();
-  });
+  it('leads from the last project to the article', async () => {
+    const page = await render(dianto);
 
-  it('lets search engines index a project page shown after a not-found one', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(ProjectDetail);
-    fixture.componentRef.setInput('project', null);
-    await fixture.whenStable();
-    fixture.componentRef.setInput('project', anvil);
-    await fixture.whenStable();
-
-    expect(robots()).toBeNull();
-  });
-
-  it('removes the noindex tag when the visitor leaves the not-found page', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(ProjectDetail);
-    fixture.componentRef.setInput('project', null);
-    await fixture.whenStable();
-    fixture.destroy();
-
-    expect(robots()).toBeNull();
-  });
-
-  it('says the project was not found, links to the list and asks not to be indexed', async () => {
-    const page = await render(null);
-
-    expect(text(page.querySelector('h1'))).toBe('Project not found');
-    expect(page.querySelector('.not-found a')?.getAttribute('href')).toBe('/#projects');
-    expect(page.querySelector('.summary')).toBeNull();
-    expect(robots()).toBe('noindex');
+    expect(text(page.querySelector('a.next'))).toBe('Next article: Forging the portfolio →');
   });
 });

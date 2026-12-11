@@ -1,4 +1,5 @@
-// Project page from the canvas: intro, wide cover, technologies and links | description, pager.
+// Project page from the canvas: intro, wide cover, technologies and links | description, then the
+// pager (`EntryPager`).
 :host {
   --badge-height: 3rem;
   --cover-ratio: 21 / 9;
@@ -12,8 +13,7 @@
   padding-inline: var(--page-gutter);
 }
 
-.intro,
-.not-found {
+.intro {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
@@ -27,7 +27,6 @@
 
 h1,
 .summary,
-.lead,
 .meta {
   margin: 0;
 }
@@ -60,8 +59,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.summary,
-.lead {
+.summary {
   max-inline-size: 34em;
   font-size: var(--text-lead);
   color: var(--color-ink-soft);
@@ -132,32 +130,4 @@ h1 {
     max-inline-size: var(--measure);
     color: var(--color-ink-soft);
   }
-}
-
-.pager {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-6);
-  justify-content: space-between;
-  padding-block: var(--space-8);
-  border-block-start: var(--hairline) solid var(--color-rule);
-}
-
-// The links to the neighbouring projects are display type, as in the canvas.
-.previous,
-.next {
-  font-family: var(--font-display);
-  font-size: var(--text-h4);
-  font-weight: 800;
-  line-height: var(--leading-tight);
-  overflow-wrap: anywhere;
-
-  @media (width >= 48rem) {
-    font-size: var(--text-h3);
-  }
-}
-
-.next {
-  margin-inline-start: auto;
-  text-align: end;
 }

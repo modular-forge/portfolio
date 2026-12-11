@@ -1,12 +1,14 @@
-import { Project } from './project';
+import { Entry } from './entry';
 
 /**
- * The projects shown on the site, in display order. Adding or editing a project changes only this
- * file (and images under `public/projects/` if it has a screenshot or a gallery). Rules checked by
+ * The entries of the projects section, projects and articles, in display order. Adding or editing
+ * a project changes only this file (and images under `public/projects/` if it has a screenshot or a
+ * gallery); an article also has its body module under `articles/`. Rules checked by
  * `projects.data.spec.ts`; texts describe only public facts.
  */
-export const PROJECTS: readonly Project[] = [
+export const ENTRIES: readonly Entry[] = [
   {
+    type: 'project',
     slug: 'anvil',
     name: 'anvil',
     summary: {
@@ -144,6 +146,7 @@ export const PROJECTS: readonly Project[] = [
     },
   },
   {
+    type: 'project',
     slug: 'ci-web',
     name: 'ci-web',
     summary: {
@@ -172,6 +175,7 @@ export const PROJECTS: readonly Project[] = [
     cover: { detail: 'uses: modular-forge/ci-web' },
   },
   {
+    type: 'project',
     slug: 'dianto',
     name: 'Dianto',
     summary: {
@@ -206,5 +210,26 @@ export const PROJECTS: readonly Project[] = [
     date: '2025-10',
     links: {},
     cover: { detail: 'Android · iOS' },
+  },
+  {
+    type: 'article',
+    slug: 'forging-the-portfolio',
+    title: { en: 'Forging the portfolio', es: 'Forjando el portfolio' },
+    summary: {
+      en: 'How this site was redesigned as a forge: the blacksmith intro rendered in Blender, the footer scene and the final polish.',
+      es: 'Cómo se rediseñó este sitio como una forja: la intro del herrero renderizada en Blender, la escena del pie y el pulido final.',
+    },
+    date: '2026-12',
+    technologies: ['angular', 'typescript', 'blender'],
+    cover: {
+      image: 'projects/forging-the-portfolio/cover.webp',
+      alt: {
+        en: 'The blacksmith of the home page intro lands the third blow on the glowing metal, beside the whole heading: "I build mobile and full-stack apps with Angular, from idea to store."',
+        es: 'El herrero de la intro de la página de inicio da el tercer golpe sobre el metal incandescente, junto al titular completo en inglés: «I build mobile and full-stack apps with Angular, from idea to store.»',
+      },
+      width: 1280,
+      height: 720,
+    },
+    body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
 ];

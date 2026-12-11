@@ -1,78 +1,52 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { injectLocalized } from '../localized';
 import { Project } from '../project';
 import { kindLabel, statusLabel } from '../project-labels';
+import { EntryPager } from '../entry-pager/entry-pager';
 import { ProjectCover } from '../project-cover/project-cover';
 import { ProjectGallery } from '../project-gallery/project-gallery';
-import { PROJECTS } from '../projects.data';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
 import { ExternalLink } from '../../layout/external-link/external-link';
 
 /**
- * Detail page of one project (`projects/:slug`). The project comes from `projectResolver` through
- * component input binding; `null` means the slug matches no project and the page says so.
+ * A project's page (`projects/:slug`, shown by `EntryPage`): back link, status, date and kind, the
+ * name as the only `h1`, summary and store badges, the gallery or cover, technologies and links,
+ * the description, and the links to the previous and next entry.
  */
 @Component({
   selector: 'app-project-detail',
-  imports: [ExternalLink, RouterLink, ProjectCover, ProjectGallery, StoreBadges, TechnologyBadge],
+  imports: [
+    EntryPager,
+    ExternalLink,
+    RouterLink,
+    ProjectCover,
+    ProjectGallery,
+    StoreBadges,
+    TechnologyBadge,
+  ],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })
 export class ProjectDetail {
-  readonly project = input<Project | null>(null);
+  readonly project = input.required<Project>();
 
   private readonly localized = injectLocalized();
 
-  protected readonly summary = computed(() => {
-    const project = this.project();
-    return project ? this.localized(project.summary) : '';
-  });
+  protected readonly summary = computed(() => this.localized(this.project().summary));
 
-  protected readonly description = computed(
-    () => this.project()?.description.map((paragraph) => this.localized(paragraph)) ?? [],
+  protected readonly description = computed(() =>
+    this.project().description.map((paragraph) => this.localized(paragraph)),
   );
 
-  protected readonly status = computed(() => {
-    const project = this.project();
-    return project ? statusLabel(project.status) : '';
-  });
+  protected readonly status = computed(() => statusLabel(this.project().status));
 
-  protected readonly kind = computed(() => {
-    const project = this.project();
-    return project ? kindLabel(project.kind) : '';
-  });
+  protected readonly kind = computed(() => kindLabel(this.project().kind));
 
   /** Whether the "Links" list has anything; store links are shown as badges instead. */
   protected readonly hasLinks = computed(() => {
-    const links = this.project()?.links;
-    return Boolean(links?.web ?? links?.code);
+    const { links } = this.project();
+    return Boolean(links.web ?? links.code);
   });
-
-  private readonly index = computed(() =>
-    PROJECTS.findIndex(({ slug }) => slug === this.project()?.slug),
-  );
-
-  protected readonly previous = computed(() => {
-    const index = this.index();
-    return index > 0 ? PROJECTS[index - 1] : null;
-  });
-
-  protected readonly next = computed(() => {
-    const index = this.index();
-    return index >= 0 && index < PROJECTS.length - 1 ? PROJECTS[index + 1] : null;
-  });
-
-  constructor() {
-    // A "not found" page must not be indexed. The tag goes away as soon as the page shows a
-    // project or the visitor leaves it.
-    const meta = inject(Meta);
-    effect((onCleanup) => {
-      if (this.project()) return;
-      meta.updateTag({ name: 'robots', content: 'noindex' });
-      onCleanup(() => meta.removeTag('name="robots"'));
-    });
-  }
 }

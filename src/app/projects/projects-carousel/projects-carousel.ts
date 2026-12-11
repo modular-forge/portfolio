@@ -9,8 +9,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ArticleCard } from '../article-card/article-card';
+import { Entry } from '../entry';
 import { ProjectCard } from '../project-card/project-card';
-import { Project } from '../project';
 
 /** Quiet time after the last `scroll` event that counts as settled where `scrollend` is missing. */
 const SETTLE_DELAY_MS = 120;
@@ -19,20 +20,20 @@ const SETTLE_DELAY_MS = 120;
 const EDGE_TOLERANCE = 1;
 
 /**
- * The projects in one horizontal row that scrolls sideways and snaps to a card, with previous and
- * next buttons and a polite status for assistive technology. Native scrolling works on its own
- * (also before the app starts); the buttons only add a way to move one card at a time, and stay
- * hidden until the browser has measured that the row overflows.
+ * The entries, projects and articles, in one horizontal row that scrolls sideways and snaps to a
+ * card, with previous and next buttons and a polite status for assistive technology. Native
+ * scrolling works on its own (also before the app starts); the buttons only add a way to move one
+ * card at a time, and stay hidden until the browser has measured that the row overflows.
  */
 @Component({
   selector: 'app-projects-carousel',
-  imports: [ProjectCard],
+  imports: [ArticleCard, ProjectCard],
   templateUrl: './projects-carousel.html',
   styleUrl: './projects-carousel.scss',
 })
 export class ProjectsCarousel {
-  /** The projects to show, in display order. */
-  readonly projects = input.required<readonly Project[]>();
+  /** The entries to show, in display order. */
+  readonly entries = input.required<readonly Entry[]>();
 
   private readonly view = inject(DOCUMENT).defaultView;
   private readonly destroyRef = inject(DestroyRef);
@@ -135,10 +136,16 @@ export class ProjectsCarousel {
     const current = this.currentCard(starts);
     if (current !== this.settled) {
       this.settled = current;
-      this.status.set(
-        $localize`:projects carousel|Announcement after the row of project cards stops on a card, as in Project 2 of 3:Project ${current + 1}:POSITION: of ${starts.length}:COUNT:`,
-      );
+      this.status.set(this.restingAnnouncement(current, starts.length));
     }
+  }
+
+  /** What to announce when the row rests on a card: its type and position ("Article 4 of 4"). */
+  private restingAnnouncement(index: number, count: number): string {
+    const position = index + 1;
+    return this.entries()[index]?.type === 'article'
+      ? $localize`:projects carousel|Announcement after the row of cards stops on an article's card, as in Article 4 of 4:Article ${position}:POSITION: of ${count}:COUNT:`
+      : $localize`:projects carousel|Announcement after the row of project cards stops on a card, as in Project 2 of 3:Project ${position}:POSITION: of ${count}:COUNT:`;
   }
 
   /** Reads the row's size and position: whether it overflows and whether it is at an end. */

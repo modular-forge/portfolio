@@ -1,0 +1,30 @@
+// The "not found" view keeps the detail pages' column and intro spacing; the project and article
+// views bring their own layout.
+.not-found {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: start;
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-gutter) var(--space-7);
+
+  @media (width >= 64rem) {
+    padding-block: var(--space-7) var(--space-8);
+  }
+}
+
+h1,
+.lead {
+  margin: 0;
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-inline-size: 34em;
+  font-size: var(--text-lead);
+  color: var(--color-ink-soft);
+}

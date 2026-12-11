@@ -61,8 +61,9 @@ export interface ProjectMedia {
   readonly screenshots: readonly GalleryImage[];
 }
 
-/** One entry of the projects list (`projects.data.ts`). */
+/** A project of the projects list (`projects.data.ts`). */
 export interface Project {
+  readonly type: 'project';
   /** URL segment of the detail page: lowercase letters, digits and hyphens. */
   readonly slug: string;
   /** Product name; not translated. */
