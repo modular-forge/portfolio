@@ -215,10 +215,6 @@
   --intro-scroll-length: 400svh;
   --intro-heading-share: 48%; // wide intro: the heading ends before the middle, where the scene is
   --intro-edge-fade: 6%; // intro frames: how far in from each side the lit floor fades out
-  // Intro frames: how much larger than the whole frame they may be drawn, cropping empty sky
-  // (design.md §3), in the wide framing (landscape) and the tall one (portrait tablets).
-  --intro-zoom-wide: 1.08;
-  --intro-zoom-tall: 1.12;
 
   // Thickness of the thin scrollbar where it is drawn with the legacy pseudo-elements.
   --scrollbar-size: 8px;
