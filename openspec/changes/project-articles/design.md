@@ -186,10 +186,11 @@ The project-only rules (links and private repositories) apply to projects only.
   4. The footer in 3D: one transparent render per piece and per theme, and the shadow drawn by the
      page. The hydration bug it uncovered (PF-23) and its build check.
   5. The final polish: the footer order, the sticky header that turns dark over the intro, the
-     shorter run-up, the framing zoom capped by the heading, and the intro's sparks.
+     shorter run-up and the intro's sparks. (The larger framing on tablets and desktops was
+     reverted before the article was published, so the article leaves it out.)
   6. What it taught: limits measured in the browser, budgets, and checks that fail the build.
-- **Code blocks:** a few short excerpts, such as the hydration provider line, the piecewise
-  `frameAt` and the frame's container-unit width, quoted from the repository.
+- **Code blocks:** a few short excerpts, such as the hydration provider line and the piecewise
+  `frameAt`, quoted from the repository.
 - **Honesty and public facts:** see the `articles` requirements. Tools are named as the licence
   record names them (`public/forge-intro/README.md`).
 - **Review:** the English text and the figures go to the owner first, then the Spanish text. This is

@@ -56,10 +56,10 @@
       widths under `public/projects/forging-the-portfolio/`. Add Blender to `technology.ts` with its
       Simple Icons path at the pinned version. Done when the data spec finds every file and the
       owner approves the figures.
-- [ ] 4.2 Write the English article in its body module, following design.md §8. It must follow the
+- [x] 4.2 Write the English article in its body module, following design.md §8. It must follow the
       honesty and public-facts requirements of the `articles` spec. Show it to the owner on the
       built page. Done when the owner approves the English text.
-- [ ] 4.3 Write the Spanish text of every block, then show it to the owner. Done when the owner
+- [x] 4.3 Write the Spanish text of every block, then show it to the owner. Done when the owner
       approves it and the data spec passes.
 
 ## 5. Integration
