@@ -63,7 +63,7 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Run `npm start` and go through `/en/` and `/es/`:
+- [x] 4.1 Run `npm start` and go through `/en/` and `/es/`:
       - both themes, at 320, 390, 768, 1024, 1440 and 1920 px;
       - the footer's order and steps;
       - the header's two looks, its contrast over the intro and its transition, a section link from
@@ -73,7 +73,7 @@
       - no layout shift on load, no horizontal scroll, no CSP error.
 
       Fix what fails in the group that owns it.
-- [ ] 4.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass.
+- [x] 4.2 Run `npm run check`, `npm run test:ci` and `npm run build`. All three must pass.
 
 ## Workflow follow-up
 
