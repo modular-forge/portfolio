@@ -52,7 +52,7 @@
 
 ## 4. The article
 
-- [ ] 4.1 Capture the figures from the production build (design.md §5) and save each in the three
+- [x] 4.1 Capture the figures from the production build (design.md §5) and save each in the three
       widths under `public/projects/forging-the-portfolio/`. Add Blender to `technology.ts` with its
       Simple Icons path at the pinned version. Done when the data spec finds every file and the
       owner approves the figures.

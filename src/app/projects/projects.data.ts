@@ -220,7 +220,7 @@ export const ENTRIES: readonly Entry[] = [
       es: 'Cómo se rediseñó este sitio como una forja: la intro del herrero renderizada en Blender, la escena del pie y el pulido final.',
     },
     date: '2026-12',
-    technologies: ['angular', 'typescript'],
+    technologies: ['angular', 'typescript', 'blender'],
     cover: { detail: 'Blender · Angular' },
     body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
