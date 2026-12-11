@@ -9,7 +9,7 @@ async function render(): Promise<{ host: HTMLElement; settle: () => Promise<void
 
 /** The inline style of every spark in one band, in document order. */
 function styles(host: HTMLElement, band: 'start' | 'end'): (string | null)[] {
-  return [...host.querySelectorAll(`.band-${band} .spark`)].map((spark) =>
+  return [...host.querySelectorAll(`.spark-band-${band} .spark`)].map((spark) =>
     spark.getAttribute('style'),
   );
 }

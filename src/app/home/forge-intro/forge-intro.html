@@ -1,4 +1,4 @@
-<section #section class="intro" aria-labelledby="intro-title">
+<section #section class="intro" aria-labelledby="intro-title" data-dark-backdrop>
   <div class="stage">
     <div class="scene" aria-hidden="true">
       <!-- The first frame: the still intro, the first paint and the LCP image. -->
@@ -20,6 +20,20 @@
       @if (playing()) {
         <canvas #canvas></canvas>
       }
+    </div>
+
+    <!-- Decorative sparks in the stage's side margins: the page's margin sparks sit under the stage. -->
+    <div class="sparks" aria-hidden="true">
+      <div class="spark-band spark-band-start">
+        @for (style of sparks.start; track $index) {
+          <span class="spark" [style]="style"></span>
+        }
+      </div>
+      <div class="spark-band spark-band-end">
+        @for (style of sparks.end; track $index) {
+          <span class="spark" [style]="style"></span>
+        }
+      </div>
     </div>
 
     <h1 id="intro-title" [class.waiting]="!ready()">

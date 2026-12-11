@@ -1,5 +1,5 @@
 /**
- * Inline style of spark `i` (a margin spark or a footer ember): its position as percentages of its
+ * Inline style of spark `i` (a margin spark, an intro spark or a footer ember): its position as percentages of its
  * layer, size (3–6 px), timing (2.8–5.6 s, staggered so no spark flashes more than once in 2.8 s)
  * and one of the theme's three spark colours. The values depend only on `i`, so the prerendered
  * HTML and the browser agree. Styles: `.spark` in `styles.scss`.

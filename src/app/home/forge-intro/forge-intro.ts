@@ -9,6 +9,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { injectPageHidden } from '../../layout/page-hidden';
+import { sparkStyle } from '../../layout/sparks';
 import { FORGE_INTRO_FRAMES } from './forge-intro.frames';
 import { FramePlayer } from './forge-intro.player';
 
@@ -25,6 +27,21 @@ const HEADLINE = [
   $localize`:home headline|Closing phrase of the home page heading, shown with emphasis on the third hammer blow:from idea to store.`,
 ];
 
+/** Sparks in each side margin of the stage. */
+const SPARKS_PER_BAND = 10;
+
+/**
+ * One side band of the stage's sparks, spread evenly over its height (the stage is one screen).
+ * Offset past the margin sparks and the footer embers, so their timing differs from both.
+ */
+function sparkBand(offset: number): readonly string[] {
+  return Array.from({ length: SPARKS_PER_BAND }, (_, k) => {
+    const i = k + offset;
+    const spread = (((k * 7) % SPARKS_PER_BAND) + 0.5) / SPARKS_PER_BAND;
+    return sparkStyle(i, 10 + ((i * 37) % 80), spread * 97);
+  });
+}
+
 /**
  * The home page's opening scene: a blacksmith strikes the anvil three times as the visitor scrolls,
  * and the page heading is forged one phrase per blow (design.md §4 and §5). The prerendered page
@@ -39,6 +56,8 @@ const HEADLINE = [
   host: {
     // Present only while the player runs: the tall section and the phrases waiting for their blow.
     '[attr.data-blow]': 'playing() ? blow() : null',
+    // The stage's sparks rest while nobody sees the page (the global `.spark` rules).
+    '[class.resting]': 'resting()',
     // Each framing's proportions, from the rendered frames: the styles fit the scene's overlay to
     // the frame as drawn.
     '[style.--frame-ratio-wide]': 'framings.wide.width / framings.wide.height',
@@ -51,6 +70,9 @@ export class ForgeIntro {
     text,
     emphasis: i === HEADLINE.length - 1,
   }));
+
+  protected readonly sparks = { start: sparkBand(46), end: sparkBand(46 + SPARKS_PER_BAND) };
+  protected readonly resting = injectPageHidden();
 
   protected readonly playing = signal(false);
   protected readonly blow = signal(0);

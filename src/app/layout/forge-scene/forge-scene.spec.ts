@@ -38,13 +38,13 @@ describe('ForgeScene', () => {
     }
   });
 
-  it('shows the forge, coal, anvil, tool cabinet, quench tub and workbench in page order', async () => {
+  it('shows the workbench, forge, anvil, coal, quench tub and tool cabinet in page order', async () => {
     const { host } = await render();
     const pieces = [...host.querySelectorAll('[data-piece]')].map((element) =>
       element.getAttribute('data-piece'),
     );
 
-    expect(pieces).toEqual(['cabinet', 'coal', 'forge', 'anvil', 'workbench', 'tub']);
+    expect(pieces).toEqual(['workbench', 'forge', 'anvil', 'coal', 'tub', 'cabinet']);
   });
 
   it('shows each piece as rendered images; the only drawing is the steam over the tub', async () => {

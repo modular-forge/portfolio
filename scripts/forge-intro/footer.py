@@ -43,7 +43,7 @@ ANVIL_HEIGHT = 0.295  # the anvil's height in the intro's render, where the hamm
 # Most bytes one theme's 2x set may weigh together (design.md §4).
 BUDGET = 150_000
 WEBP_QUALITY = 80
-ORDER = ('cabinet', 'coal', 'forge', 'anvil', 'workbench', 'tub')
+ORDER = ('workbench', 'forge', 'anvil', 'coal', 'tub', 'cabinet')
 THEMES = {
     # Background the sheet is laid on, and the exposure of each lighting.
     'dark': {'bg': 'soot', 'exposure': 0.4},

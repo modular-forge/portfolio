@@ -31,27 +31,31 @@
   overflow: hidden;
 }
 
-// The whole frame is always shown (contain), sitting on the bottom of the stage, so the empty part
-// the heading uses is never cropped away and the anvil is never cut: tall, centred with the heading
-// in its empty top; wide, on the right with the heading in its empty left half (and, on screens
-// wider than the frame, in the dark beside it). The frames are rendered on Soot, so the stage
-// around them reads as more of the same dark.
+// The frame sits on the bottom of the stage, never cut at the bottom or where the scene is: tall,
+// centred with the heading in its empty top; wide, on the right with the heading in its empty left
+// half (and, on screens wider than the frame, in the dark beside it). Where the whole frame
+// (`contain`) would leave empty stage, it is drawn up to a zoom larger, cropping only its empty
+// sky and, wide, its empty left side (design.md §3). Phones, whose screen the tall frame already
+// fills across, are unchanged. The frames are rendered on Soot, so the stage around them reads as
+// more of the same dark.
 .scene {
   --frame-ratio: var(--frame-ratio-tall); // set on the host from FORGE_INTRO_FRAMES
+  // The frame's drawn width, in the units of this container (resolved on the frame and overlay).
+  --frame-width: min(100cqw, var(--intro-zoom-tall) * 100cqh * var(--frame-ratio));
 
   position: absolute;
   inset: 0;
   overflow: hidden;
-  container-type: size; // sizes the overlay below to the drawn frame
+  container-type: size; // sizes the frame and the overlay below
 
   img,
   canvas {
     position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: contain;
-    object-position: center bottom;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    inline-size: var(--frame-width);
+    block-size: calc(var(--frame-width) / var(--frame-ratio));
+    translate: -50% 0;
   }
 
   // Over the drawn frame only: its lit floor fades into the stage at the edges instead of ending
@@ -60,8 +64,8 @@
     position: absolute;
     inset-block-end: 0;
     inset-inline-start: 50%;
-    inline-size: min(100cqw, 100cqh * var(--frame-ratio));
-    block-size: min(100cqh, 100cqw / var(--frame-ratio));
+    inline-size: var(--frame-width);
+    block-size: calc(var(--frame-width) / var(--frame-ratio));
     background:
       linear-gradient(
         to right,
@@ -76,6 +80,22 @@
   }
 }
 
+// Sparks in the stage's side margins, over the scene and under the heading: the margin sparks'
+// layer is under the intro's opaque stage, so the intro has its own. The bands (which end before
+// the heading starts) and the sparks are the global `.spark-band` and `.spark` rules.
+.sparks {
+  // The stage is dark in both themes, so its sparks are the dark theme's (styles.scss) in both.
+  --color-spark-1: var(--color-amber);
+  --color-spark-2: var(--color-lemon);
+  --color-spark-3: var(--color-peach);
+  --spark-glow: 10px 2px;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 h1 {
   z-index: 1;
   max-inline-size: var(--measure);
@@ -83,6 +103,15 @@ h1 {
   padding-block-start: var(--space-6);
   font-size: var(--text-intro-tall);
   color: var(--color-lemon);
+}
+
+// Where the scene will play, the stage is pinned under the header, which stays on top with scripts
+// (site-header.scss): in the tall framing the heading starts below the header's bar. From the
+// first paint, under the same conditions as the waiting heading below.
+@media (prefers-reduced-motion: no-preference) and (aspect-ratio <= 1) {
+  :host-context(html.js:not([data-motion='paused'])) h1 {
+    padding-block-start: calc(var(--header-height) + var(--space-6));
+  }
 }
 
 .emphasis {
@@ -97,11 +126,14 @@ h1 {
   .scene {
     --frame-ratio: var(--frame-ratio-wide);
 
-    img,
-    canvas {
-      object-position: right bottom;
-    }
+    // Up to covering the stage's height, at most the zoom times the whole frame.
+    --frame-width: min(
+      max(100cqw, 100cqh * var(--frame-ratio)),
+      var(--intro-zoom-wide) * min(100cqw, 100cqh * var(--frame-ratio))
+    );
 
+    img,
+    canvas,
     &::after {
       inset-inline: auto 0;
       translate: none;

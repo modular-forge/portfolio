@@ -6,6 +6,44 @@
   max-inline-size: var(--content-max);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
+  isolation: isolate;
+
+  // The scrolled bar: behind the header's content, a little wider than it, hidden at the top of the
+  // page. Only opacity and scale change, so nothing moves and the header keeps its height.
+  &::before {
+    position: absolute;
+    inset: var(--space-2) calc(var(--page-gutter) - var(--space-3));
+    z-index: -1;
+    border: var(--hairline) solid var(--header-bar-edge);
+    border-radius: var(--radius-pill);
+    background: linear-gradient(var(--header-bar-top), var(--header-bar-bottom));
+    box-shadow: var(--header-bar-shadow);
+    content: '';
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+// With scripts the header stays at the top of the screen, over the page (SiteHeader sets
+// .scrolled once the page has scrolled). Without them it scrolls away: the bar that keeps it
+// readable over the content needs the script.
+:host-context(html.js) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+:host(.scrolled)::before {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :host::before {
+    transition:
+      opacity var(--header-bar-duration) var(--ease-out),
+      scale var(--header-bar-duration) var(--ease-out);
+  }
 }
 
 .header {

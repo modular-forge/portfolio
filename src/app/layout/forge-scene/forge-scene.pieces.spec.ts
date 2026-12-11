@@ -33,12 +33,12 @@ function webpCanvas(bytes: Buffer): { width: number; height: number; alpha: bool
 describe('FORGE_SCENE_PIECES', () => {
   it('lists the six pieces in page order', () => {
     expect(FORGE_SCENE_PIECES.map((piece) => piece.name)).toEqual([
-      'cabinet',
-      'coal',
+      'workbench',
       'forge',
       'anvil',
-      'workbench',
+      'coal',
       'tub',
+      'cabinet',
     ]);
   });
 
@@ -56,7 +56,7 @@ describe('FORGE_SCENE_PIECES', () => {
     expect(readdirSync(ROOT).sort()).toEqual([...THEMES]);
   });
 
-  it('hides pieces at container widths where the rest still fit, down to the forge and anvil', () => {
+  it('hides pieces from the last, at widths where the rest still fit, down to three pieces', () => {
     // The row in forge-scene.scss: pieces 1rem apart, between the widest page gutters (3rem each,
     // --page-gutter in styles.scss), at 16px per rem.
     const rem = 16;
@@ -70,7 +70,7 @@ describe('FORGE_SCENE_PIECES', () => {
       }),
     );
 
-    expect(steps.map((step) => step.hides)).toEqual([['workbench'], ['cabinet', 'tub'], ['coal']]);
+    expect(steps.map((step) => step.hides)).toEqual([['cabinet'], ['tub'], ['coal']]);
     let shown = [...FORGE_SCENE_PIECES];
     for (const step of steps) {
       const row =
@@ -78,7 +78,7 @@ describe('FORGE_SCENE_PIECES', () => {
       expect(row, `row above ${step.width}px`).toBeLessThanOrEqual(step.width);
       shown = shown.filter((piece) => !step.hides.includes(piece.name));
     }
-    expect(shown.map((piece) => piece.name)).toEqual(['forge', 'anvil']);
+    expect(shown.map((piece) => piece.name)).toEqual(['workbench', 'forge', 'anvil']);
   });
 
   describe.each(THEMES)('%s theme', (theme) => {
