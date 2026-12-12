@@ -1,7 +1,7 @@
 <p class="eyebrow">
   @for (item of items(); track item.key; let first = $first) {
     @if (!first) {
-      &ngsp;<span class="separator" aria-hidden="true">·</span>&ngsp;
+      &ngsp;<span class="separator" aria-hidden="true">·&ngsp;</span>
     }
     <span
       [class.type]="item.isType"

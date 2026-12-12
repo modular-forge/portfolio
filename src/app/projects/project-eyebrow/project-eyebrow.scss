@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+// Inline flow, so the eyebrow wraps like text. A separator holds its own trailing space (nowrap), so
+// the only break opportunity is before it: it always travels with the item that follows and never
+// ends a line.
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-eyebrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  white-space: nowrap;
+}
+
+// The card's type tag, framed so a project and an article tell apart at a glance.
+.type {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border: var(--hairline) solid currentcolor;
+  border-radius: var(--radius-tag);
+}
+
+// Decorative: the word "Published" carries the status (the dot is ~2.7:1 on the light theme, fine
+// only because of the word).
+.published::before {
+  content: '';
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  margin-inline-end: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-published);
+  vertical-align: 0.1em;
+}
