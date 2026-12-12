@@ -180,11 +180,12 @@ the visitor asks for reduced motion, and a browser without support SHALL show th
 
 ### Requirement: Project card
 
-Each card SHALL show the project's cover, its status, its name as a level-three heading, its summary
-in the page's language, its technologies, a link to its detail page and, when the project has
-them, links to its website, its stores and its public source code. The cover SHALL also lead to the
-detail page when clicked or tapped, without adding a second link for assistive technology or a
-second stop for the keyboard. A link that leaves the site SHALL say where it goes.
+Each card SHALL show the project's cover, its eyebrow, its name as a level-three heading, its
+summary in the page's language, its facts strip, its technologies, a link to its detail page and,
+when the project has them, links to its website, its stores and its public source code. The cover
+SHALL also lead to the detail page when clicked or tapped, without adding a second link for
+assistive technology or a second stop for the keyboard. A link that leaves the site SHALL say where
+it goes.
 
 #### Scenario: Card of a project with public code
 
@@ -254,9 +255,9 @@ SHALL show the screenshot with a description in the page's language.
 ### Requirement: Project detail page
 
 Each project SHALL have a detail page at `/en/projects/<slug>` and `/es/projects/<slug>`,
-prerendered in both languages. It SHALL show a link back to the projects section, the status, the
-date and the kind of project, the name as the only level-one heading, the summary, the cover (or
-the media gallery in its place when the project has one), the technologies, the project's links, a
+prerendered in both languages. It SHALL show a link back to the projects section, the project's
+eyebrow, the name as the only level-one heading, the summary, the facts strip, the cover (or the
+media gallery in its place when the project has one), the technologies, the project's links, a
 longer description and links to the previous and the next entry in the list, when they exist.
 
 #### Scenario: Prerendered page
@@ -278,6 +279,12 @@ longer description and links to the previous and the next entry in the list, whe
 
 - **WHEN** a visitor on `/es/projects/dianto` follows the back link
 - **THEN** the browser shows the projects section of `/es/`
+
+#### Scenario: Date and kind
+
+- **WHEN** a visitor reads `/en/projects/dianto`
+- **THEN** the kind "Mobile app" is shown in the eyebrow and the date "2025-10" in the facts strip,
+  each once
 
 ### Requirement: Media gallery on the detail page
 
@@ -559,6 +566,17 @@ public source code). A project whose source code is private SHALL have no source
 - **WHEN** someone reads the Dianto entry and its pages
 - **THEN** there is no link to its source code
 
+### Requirement: Project platforms
+
+Every project entry SHALL name at least one platform it runs on, each at most once, and SHALL name
+Android when it has a Google Play link and iOS when it has an App Store link.
+
+#### Scenario: Platforms that break a rule
+
+- **WHEN** a contributor adds a project with no platform, a platform named twice, or a Google Play
+  link without Android among its platforms
+- **THEN** the project's automated checks fail before the change can be merged
+
 ### Requirement: Public facts only
 
 Project texts SHALL describe only what is public: they SHALL NOT name the hosting, the home server,
@@ -638,3 +656,49 @@ an article, and name it.
 - **WHEN** a visitor on the article's page in `/es/` follows the link to the previous entry
 - **THEN** the Dianto detail page is shown, and the link said "Proyecto anterior:" followed by
   "Dianto"
+
+### Requirement: Project eyebrow
+
+Every project card and project detail page SHALL show an eyebrow, in the monospaced label style,
+reading the project's kind, its status and each of its platforms, in that order and in the page's
+language. Platform names SHALL be shown as they are named by their makers and are not translated.
+On a card the eyebrow SHALL follow the "Project" type label.
+
+#### Scenario: Card eyebrow in English
+
+- **WHEN** a visitor reads the Dianto card on `/en/`
+- **THEN** its eyebrow reads "Project", then "Mobile app", "In development", "Android" and "iOS"
+
+#### Scenario: Detail eyebrow in Spanish
+
+- **WHEN** a visitor reads `/es/projects/ci-web`
+- **THEN** its eyebrow reads "Herramienta de desarrollo", "Publicado" and "GitHub Actions"
+
+#### Scenario: Screen reader
+
+- **WHEN** a screen reader reads a project's eyebrow
+- **THEN** it reads the kind, the status and the platforms as words, without reading the visual
+  separators between them
+
+### Requirement: Project facts strip
+
+Every project card and project detail page SHALL show, after the summary, a strip of two facts
+taken only from the project's data, each with its label in the page's language: "Since" with the
+project's date in `YYYY-MM` form, and "Code" reading "Open source" when the project has a public
+source code link or "Private" when it has none. The strip SHALL be readable as label and value
+pairs by assistive technology.
+
+#### Scenario: Open source project
+
+- **WHEN** a visitor reads the anvil card on `/en/`
+- **THEN** its facts read "Since 2026-11" and "Code Open source"
+
+#### Scenario: Private project in Spanish
+
+- **WHEN** a visitor reads `/es/projects/dianto`
+- **THEN** its facts read "Desde 2025-10" and "Código Privado"
+
+#### Scenario: Before scripts run
+
+- **WHEN** a crawler requests `/en/projects/anvil` without running scripts
+- **THEN** the response contains the eyebrow and the facts strip
