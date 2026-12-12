@@ -32,13 +32,54 @@ describe('ProjectDetail', () => {
     expect(text(back)).toBe('← All projects');
   });
 
-  it('shows status, date and kind above the name, the only level-one heading', async () => {
+  it('shows the published status in the eyebrow and one h1', async () => {
     const page = await render(ciWeb);
 
-    expect(text(page.querySelector('.status'))).toBe('Published');
-    expect(text(page.querySelector('.meta'))).toContain('2026-10 · Developer tool');
+    const status = page.querySelector('header app-project-eyebrow .status');
+    expect(text(status)).toBe('Published');
+    expect(status?.classList.contains('published')).toBe(true);
     expect(page.querySelectorAll('h1')).toHaveLength(1);
     expect(text(page.querySelector('h1'))).toBe('ci-web');
+  });
+
+  it('opens the header with an eyebrow of kind, status and platforms, with no type tag', async () => {
+    const page = await render(dianto);
+
+    const eyebrow = page.querySelector('header app-project-eyebrow p.eyebrow');
+    expect(text(eyebrow).replace(/ · /g, '|')).toBe('Mobile app|In development|Android|iOS');
+    expect(text(eyebrow)).not.toContain('Project');
+    const heading = page.querySelector('h1');
+    expect(
+      eyebrow!.compareDocumentPosition(heading!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(page.querySelector('p.meta')).toBeNull();
+  });
+
+  it('shows the facts after the summary and before the store badges', async () => {
+    const page = await render(dianto);
+
+    const facts = page.querySelector('app-project-facts dl.facts');
+    const pairs = Array.from(facts!.querySelectorAll(':scope > div'), (group) => [
+      text(group.querySelector('dt')),
+      text(group.querySelector('dd')),
+    ]);
+    expect(pairs).toEqual([
+      ['Since', '2025-10'],
+      ['Code', 'Private'],
+    ]);
+    const summary = page.querySelector('.summary')!;
+    const badges = page.querySelector('app-store-badges')!;
+    const host = facts!.closest('app-project-facts')!;
+    expect(summary.compareDocumentPosition(host) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(host.compareDocumentPosition(badges) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows the date and the kind once each on the page', async () => {
+    const page = await render(dianto);
+
+    const content = text(page);
+    expect(content.split('2025-10')).toHaveLength(2);
+    expect(content.split('Mobile app')).toHaveLength(2);
   });
 
   it('shows the summary, the cover and the description in the build language', async () => {

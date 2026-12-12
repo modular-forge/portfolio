@@ -255,7 +255,9 @@ agent's purpose: analysis or finding bugs `opus`/`high`, implementing `sonnet`/`
   `technologies` (ids with a name and, when Simple Icons has one, a logo in
   `src/app/technology/technology.ts`), `status`
   (`published` | `in-development` | `archived`), `kind` (`mobile-app` | `web-app` |
-  `developer-tool`), `date` (`YYYY-MM`), `cover` and `links`: `web`
+  `developer-tool`), `platforms` (display order, at least one, none twice: `android` | `ios` |
+  `web` | `cli` | `github-actions` | `claude-code`; `android` with a Google Play link, `ios` with an
+  App Store link; product names, not translated), `date` (`YYYY-MM`), `cover` and `links`: `web`
   (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`), `ios`
   (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories only).
   Link formats are TypeScript template literal types, so a malformed link fails to compile. If a
@@ -289,19 +291,23 @@ agent's purpose: analysis or finding bugs `opus`/`high`, implementing `sonnet`/`
   `project-labels.ts`.
 - Home section (`ProjectsSection`): `ProjectsCarousel` shows every entry, a `ProjectCard` for a
   project and an `ArticleCard` for an article. Each card starts with its type label ("Project" or
-  "Article", `typeLabel()` in `project-labels.ts`); a project's card adds its status, an article's
-  its date. The carousel announces where it rests by type ("Project 2 of 4", "Article 4 of 4").
-- One page per entry at `projects/<slug>` (`EntryPage`): `ProjectDetail` for a project,
-  `ArticleDetail` for an article. Both end with `EntryPager`: the previous and next entries of
-  `ENTRIES`, each link saying whether it leads to a project or an article ("Next article: …").
+  "Article", `typeLabel()` in `project-labels.ts`). A project's card shows that label inside its
+  eyebrow (`ProjectEyebrow`, through its optional `type` input), followed by kind, status and
+  platforms, then a facts strip (`ProjectFacts`: since, code). An article's card adds its date.
+  The carousel announces where it rests by type ("Project 2 of 4", "Article 4 of 4").
+- One page per entry at `projects/<slug>` (`EntryPage`): `ProjectDetail` for a project (eyebrow and
+  facts strip as on the card), `ArticleDetail` for an article. Both end with `EntryPager`: the
+  previous and next entries of `ENTRIES`, each link saying whether it leads to a project or an
+  article ("Next article: …").
   `/en/projects/<slug>` and `/es/projects/<slug>` are prerendered in their locale build with
   `getPrerenderParams` and `fallback: PrerenderFallback.Client`; resolvers (`entry.resolvers.ts`)
   give the page its entry, an article's body (awaited, so the prerendered HTML holds it), title and
   description, and an unknown slug shows a client-side "not found" with `noindex`.
 - `projects.data.spec.ts` checks: the order, unique and valid slugs across all entries, `date` as
   `YYYY-MM`, both languages in every text, at least one of `web`, `android`, `ios` or `code` in
-  every `published` project, at most nine screenshots per gallery and every gallery image present
-  in its three widths. For articles it loads each body and checks that every section has blocks,
+  every `published` project, platforms (at least one, none twice, `android` and `ios` with their
+  store links), at most nine screenshots per gallery and every gallery image present in its three
+  widths. For articles it loads each body and checks that every section has blocks,
   every list has items, every code block has code, every text is in both languages and every
   figure is a WebP present in its three widths.
 - Technology logos: Simple Icons path data at a pinned version (CC0), drawn in the text colour; a

@@ -8,15 +8,12 @@
       ><span aria-hidden="true">←</span> All projects</a
     >
 
-    <p class="meta">
-      <span class="status" [class.published]="project().status === 'published'">{{
-        status()
-      }}</span>
-      <span>{{ project().date }} · {{ kind() }}</span>
-    </p>
+    <app-project-eyebrow [project]="project()" />
 
     <h1 class="text-rise">{{ project().name }}</h1>
     <p class="summary">{{ summary() }}</p>
+
+    <app-project-facts [project]="project()" />
 
     <app-store-badges [links]="project().links" />
   </header>

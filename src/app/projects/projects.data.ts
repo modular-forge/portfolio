@@ -36,6 +36,7 @@ export const ENTRIES: readonly Entry[] = [
     technologies: ['typescript', 'nodejs', 'angular', 'claude'],
     status: 'in-development',
     kind: 'developer-tool',
+    platforms: ['cli', 'claude-code'],
     date: '2026-11',
     links: { code: 'https://github.com/modular-forge/anvil-hq' },
     cover: {
@@ -170,6 +171,7 @@ export const ENTRIES: readonly Entry[] = [
     technologies: ['github-actions', 'nodejs'],
     status: 'published',
     kind: 'developer-tool',
+    platforms: ['github-actions'],
     date: '2026-10',
     links: { code: 'https://github.com/modular-forge/ci-web' },
     cover: { detail: 'uses: modular-forge/ci-web' },
@@ -207,6 +209,7 @@ export const ENTRIES: readonly Entry[] = [
     technologies: ['angular', 'ionic', 'capacitor', 'typescript', 'supabase'],
     status: 'in-development',
     kind: 'mobile-app',
+    platforms: ['android', 'ios'],
     date: '2025-10',
     links: {},
     cover: { detail: 'Android · iOS' },

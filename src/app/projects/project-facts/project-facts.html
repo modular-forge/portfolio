@@ -1,0 +1,28 @@
+<dl class="facts">
+  <div>
+    <dt
+      i18n="project facts|Label of the fact that gives the month a project started or was released"
+    >
+      Since
+    </dt>
+    <dd>{{ project().date }}</dd>
+  </div>
+  <div>
+    <dt i18n="project facts|Label of the fact that says whether the code of a project is public">
+      Code
+    </dt>
+    <dd>
+      @if (project().links.code) {
+        <ng-container
+          i18n="project facts|Value of the code fact for a project whose repository is public"
+          >Open source</ng-container
+        >
+      } @else {
+        <ng-container
+          i18n="project facts|Value of the code fact for a project whose repository is private"
+          >Private</ng-container
+        >
+      }
+    </dd>
+  </div>
+</dl>

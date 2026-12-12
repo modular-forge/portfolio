@@ -4,7 +4,7 @@
     <body>
       <trans-unit id="1083474081158870863" datatype="html">
         <source>Web app</source>
-        <note priority="1" from="description">Kind of project shown on its detail page</note>
+        <note priority="1" from="description">Kind of project shown in its eyebrow, on its card and its detail page</note>
         <note priority="1" from="meaning">project kind</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
@@ -92,7 +92,7 @@
       </trans-unit>
       <trans-unit id="2119037747800780175" datatype="html">
         <source>Developer tool</source>
-        <note priority="1" from="description">Kind of project shown on its detail page</note>
+        <note priority="1" from="description">Kind of project shown in its eyebrow, on its card and its detail page</note>
         <note priority="1" from="meaning">project kind</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
@@ -128,6 +128,14 @@
         <note priority="1" from="meaning">project gallery</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-gallery/project-gallery.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2288325859903838155" datatype="html">
+        <source>Private</source>
+        <note priority="1" from="description">Value of the code fact for a project whose repository is private</note>
+        <note priority="1" from="meaning">project facts</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-facts/project-facts.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2410004263777766143" datatype="html">
@@ -202,6 +210,14 @@
           <context context-type="sourcefile">src/app/projects/entry-pager/entry-pager.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3115068326033833651" datatype="html">
+        <source> Code </source>
+        <note priority="1" from="description">Label of the fact that says whether the code of a project is public</note>
+        <note priority="1" from="meaning">project facts</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-facts/project-facts.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3132569670707803646" datatype="html">
         <source> Project not found </source>
         <note priority="1" from="description">Heading of a project page whose address matches no project</note>
@@ -268,7 +284,7 @@
       </trans-unit>
       <trans-unit id="4159235800156349391" datatype="html">
         <source>Mobile app</source>
-        <note priority="1" from="description">Kind of project shown on its detail page</note>
+        <note priority="1" from="description">Kind of project shown in its eyebrow, on its card and its detail page</note>
         <note priority="1" from="meaning">project kind</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-labels.ts</context>
@@ -530,6 +546,14 @@
           <context context-type="sourcefile">src/app/experience/experience-section/experience-section.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7379816188662847407" datatype="html">
+        <source> Since </source>
+        <note priority="1" from="description">Label of the fact that gives the month a project started or was released</note>
+        <note priority="1" from="meaning">project facts</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-facts/project-facts.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7387975101777574433" datatype="html">
         <source>In development</source>
         <note priority="1" from="description">Label of a project that is still being built</note>
@@ -659,6 +683,14 @@
         <note priority="1" from="meaning">project page</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-detail/project-detail.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="870657516255409647" datatype="html">
+        <source>Open source</source>
+        <note priority="1" from="description">Value of the code fact for a project whose repository is public</note>
+        <note priority="1" from="meaning">project facts</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-facts/project-facts.html</context>
         </context-group>
       </trans-unit>
       <trans-unit id="886084593669381059" datatype="html">

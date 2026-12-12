@@ -126,6 +126,28 @@ describe('ENTRIES', () => {
       }
     });
 
+    it('names at least one platform per project, without repeats', () => {
+      for (const { slug, platforms } of PROJECTS) {
+        expect(platforms.length, slug).toBeGreaterThan(0);
+        expect(new Set(platforms).size, slug).toBe(platforms.length);
+      }
+    });
+
+    it('names Android for a Google Play link and iOS for an App Store link', () => {
+      for (const { slug, links, platforms } of PROJECTS) {
+        if (links.android) expect(platforms, slug).toContain('android');
+        if (links.ios) expect(platforms, slug).toContain('ios');
+      }
+    });
+
+    it('names the platforms of anvil, ci-web and Dianto, in display order', () => {
+      const platformsOf = (id: string) => PROJECTS.find(({ slug }) => slug === id)?.platforms;
+
+      expect(platformsOf('anvil')).toEqual(['cli', 'claude-code']);
+      expect(platformsOf('ci-web')).toEqual(['github-actions']);
+      expect(platformsOf('dianto')).toEqual(['android', 'ios']);
+    });
+
     it('gives a gallery at most nine screenshots', () => {
       for (const { slug, gallery } of PROJECTS) {
         if (gallery) expect(gallery.screenshots.length, slug).toBeLessThanOrEqual(MAX_SCREENSHOTS);

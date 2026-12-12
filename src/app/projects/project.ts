@@ -6,11 +6,14 @@ export interface Localized {
   readonly es: string;
 }
 
-/** Where a project stands; shown as a label on its card and detail page. */
+/** Where a project stands; shown in the project's eyebrow. */
 export type ProjectStatus = 'published' | 'in-development' | 'archived';
 
-/** What kind of product a project is; shown in the detail page's meta row. */
+/** What kind of product a project is; shown in the project's eyebrow. */
 export type ProjectKind = 'mobile-app' | 'web-app' | 'developer-tool';
+
+/** Where a project runs; shown after its kind and status in the eyebrow. */
+export type ProjectPlatform = 'android' | 'ios' | 'web' | 'cli' | 'github-actions' | 'claude-code';
 
 /** A project's public links. The formats are checked by the compiler. */
 export interface ProjectLinks {
@@ -75,6 +78,8 @@ export interface Project {
   readonly technologies: readonly TechnologyId[];
   readonly status: ProjectStatus;
   readonly kind: ProjectKind;
+  /** Where it runs, in display order. */
+  readonly platforms: readonly ProjectPlatform[];
   /** Start or release month, `YYYY-MM`. */
   readonly date: string;
   readonly links: ProjectLinks;
