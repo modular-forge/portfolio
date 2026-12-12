@@ -18,7 +18,7 @@ export const CASES: readonly ExperienceCase[] = [
     client: CLIENT,
     title: {
       en: 'End-to-end expense compensation',
-      es: 'Compensación de gastos de punta a punta',
+      es: 'Compensación de gastos de punto a punto',
     },
     context: {
       en: 'Two hybrid apps (Angular, Ionic and Cordova) and a .NET web application where patients and companies follow their cases, with more than 43,000 downloads on iOS and Android.',
