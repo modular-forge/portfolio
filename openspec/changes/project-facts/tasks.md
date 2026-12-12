@@ -72,7 +72,7 @@ APIs are fixed in design.md §3 and §4, so specs and code can be written in par
 
 ## 6. Styles and browser check
 
-- [ ] 6.1 Style the eyebrow and the facts strip in `project-eyebrow.scss` and `project-facts.scss`
+- [x] 6.1 Style the eyebrow and the facts strip in `project-eyebrow.scss` and `project-facts.scss`
       with the existing tokens (mono label style, eyebrow colour), and remove the now unused `.meta`
       and `.status` rules from `project-card.scss` and `project-detail.scss`, keeping the card's
       `.type` tag. With `npm start`, check the card and the detail page of anvil, ci-web and Dianto
@@ -84,7 +84,7 @@ APIs are fixed in design.md §3 and §4, so specs and code can be written in par
 
 ## 7. Definition of done
 
-- [ ] 7.1 In the main session (no agent): `npm run check`, `npm run test:ci` and `npm run build`
+- [x] 7.1 In the main session (no agent): `npm run check`, `npm run test:ci` and `npm run build`
       all pass.
 
 ## Workflow follow-up
