@@ -36,12 +36,76 @@ describe('ProjectCard', () => {
 
   it('labels the card as a project, then its status, before the heading', async () => {
     const card = await render(anvil);
-    const meta = card.querySelector('.meta')!;
+    const eyebrow = card.querySelector('app-project-eyebrow p.eyebrow')!;
 
-    expect(text(meta.querySelector('.type'))).toBe('Project');
-    expect(text(meta.querySelector('.status'))).toBe('In development');
-    expect(text(meta)).toBe('Project In development');
-    expect(meta.compareDocumentPosition(card.querySelector('h3')!)).toBe(
+    expect(text(eyebrow.querySelector('.type'))).toBe('Project');
+    expect(text(eyebrow.querySelector('.status'))).toBe('In development');
+    expect(eyebrow.compareDocumentPosition(card.querySelector('h3')!)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
+  it('replaces the old meta line with the eyebrow', async () => {
+    const card = await render(anvil);
+
+    expect(card.querySelector('p.meta')).toBeNull();
+    expect(card.querySelector('app-project-eyebrow p.eyebrow')).not.toBeNull();
+  });
+
+  it.each([
+    ['Dianto', dianto, ['Project', 'Mobile app', 'In development', 'Android', 'iOS']],
+    ['anvil', anvil, ['Project', 'Developer tool', 'In development', 'CLI', 'Claude Code']],
+  ])(
+    'reads the type tag, kind, status and platforms in the eyebrow of %s',
+    async (_name, project, expected) => {
+      const card = await render(project);
+      const eyebrow = card.querySelector('app-project-eyebrow p.eyebrow')!;
+      const items = Array.from(eyebrow.children)
+        .filter((item) => item.getAttribute('aria-hidden') !== 'true')
+        .map((item) => text(item));
+
+      expect(items).toEqual(expected);
+      expect(text(eyebrow.firstElementChild)).toBe('Project');
+      expect(eyebrow.firstElementChild?.classList.contains('type')).toBe(true);
+    },
+  );
+
+  it.each([
+    [
+      'anvil',
+      anvil,
+      [
+        ['Since', '2026-11'],
+        ['Code', 'Open source'],
+      ],
+    ],
+    [
+      'Dianto',
+      dianto,
+      [
+        ['Since', '2025-10'],
+        ['Code', 'Private'],
+      ],
+    ],
+  ])('shows the facts strip of %s', async (_name, project, expected) => {
+    const card = await render(project);
+    const groups = card.querySelectorAll('app-project-facts dl.facts > div');
+    const pairs = Array.from(groups, (group) => [
+      text(group.querySelector('dt')),
+      text(group.querySelector('dd')),
+    ]);
+
+    expect(pairs).toEqual(expected);
+  });
+
+  it('places the facts after the summary and before the technologies', async () => {
+    const card = await render(anvil);
+    const facts = card.querySelector('app-project-facts')!;
+
+    expect(card.querySelector('.summary')!.compareDocumentPosition(facts)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(facts.compareDocumentPosition(card.querySelector('.technologies')!)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
   });

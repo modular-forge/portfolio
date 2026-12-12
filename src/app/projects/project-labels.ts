@@ -1,5 +1,5 @@
 import { Entry } from './entry';
-import { ProjectKind, ProjectStatus } from './project';
+import { ProjectKind, ProjectPlatform, ProjectStatus } from './project';
 
 const TYPE_LABELS: Record<Entry['type'], string> = {
   project: $localize`:entry type|Label on a card or page that tells it is about a project, not an article:Project`,
@@ -13,9 +13,19 @@ const STATUS_LABELS: Record<ProjectStatus, string> = {
 };
 
 const KIND_LABELS: Record<ProjectKind, string> = {
-  'mobile-app': $localize`:project kind|Kind of project shown on its detail page:Mobile app`,
-  'web-app': $localize`:project kind|Kind of project shown on its detail page:Web app`,
-  'developer-tool': $localize`:project kind|Kind of project shown on its detail page:Developer tool`,
+  'mobile-app': $localize`:project kind|Kind of project shown in its eyebrow, on its card and its detail page:Mobile app`,
+  'web-app': $localize`:project kind|Kind of project shown in its eyebrow, on its card and its detail page:Web app`,
+  'developer-tool': $localize`:project kind|Kind of project shown in its eyebrow, on its card and its detail page:Developer tool`,
+};
+
+// Product names: they read the same in every language, so they are not translated.
+const PLATFORM_LABELS: Record<ProjectPlatform, string> = {
+  android: 'Android',
+  ios: 'iOS',
+  web: 'Web',
+  cli: 'CLI',
+  'github-actions': 'GitHub Actions',
+  'claude-code': 'Claude Code',
 };
 
 /** The label of an entry's type, "Project" or "Article", in the build's language. */
@@ -31,4 +41,9 @@ export function statusLabel(status: ProjectStatus): string {
 /** A project kind's label in the build's language. */
 export function kindLabel(kind: ProjectKind): string {
   return KIND_LABELS[kind];
+}
+
+/** A platform's name, the same in every language. */
+export function platformLabel(platform: ProjectPlatform): string {
+  return PLATFORM_LABELS[platform];
 }

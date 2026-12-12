@@ -25,34 +25,13 @@
   }
 }
 
+app-project-facts {
+  align-self: stretch;
+}
+
 h1,
-.summary,
-.meta {
+.summary {
   margin: 0;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--color-ink-soft);
-  text-transform: uppercase;
-}
-
-// A mono pill outlined in the eyebrow colour; a published project's pill is also filled.
-.status {
-  padding: var(--space-1) var(--space-3);
-  border: var(--hairline) solid var(--color-eyebrow);
-  border-radius: var(--radius-pill);
-  color: var(--color-eyebrow);
-  letter-spacing: 0.08em;
-
-  &.published {
-    background: var(--color-tag-bg);
-  }
 }
 
 h1 {
@@ -82,7 +61,7 @@ h1 {
   }
 }
 
-.facts {
+.aside {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

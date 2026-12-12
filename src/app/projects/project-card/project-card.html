@@ -9,11 +9,10 @@
     <app-project-cover [cover]="project().cover" [name]="project().name" />
   </a>
 
-  <p class="meta">
-    <span class="type">{{ type }}</span>&ngsp;<span class="status">{{ status() }}</span>
-  </p>
+  <app-project-eyebrow [project]="project()" [type]="type" />
   <h3>{{ project().name }}</h3>
   <p class="summary">{{ summary() }}</p>
+  <app-project-facts [project]="project()" />
 
   <ul class="technologies">
     @for (id of project().technologies; track id) {

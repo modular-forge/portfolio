@@ -2,18 +2,19 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { injectLocalized } from '../localized';
 import { Project } from '../project';
-import { kindLabel, statusLabel } from '../project-labels';
 import { EntryPager } from '../entry-pager/entry-pager';
 import { ProjectCover } from '../project-cover/project-cover';
+import { ProjectEyebrow } from '../project-eyebrow/project-eyebrow';
+import { ProjectFacts } from '../project-facts/project-facts';
 import { ProjectGallery } from '../project-gallery/project-gallery';
 import { StoreBadges } from '../store-badges/store-badges';
 import { TechnologyBadge } from '../../technology/technology-badge/technology-badge';
 import { ExternalLink } from '../../layout/external-link/external-link';
 
 /**
- * A project's page (`projects/:slug`, shown by `EntryPage`): back link, status, date and kind, the
- * name as the only `h1`, summary and store badges, the gallery or cover, technologies and links,
- * the description, and the links to the previous and next entry.
+ * A project's page (`projects/:slug`, shown by `EntryPage`): back link, the eyebrow, the name as the
+ * only `h1`, summary, facts and store badges, the gallery or cover, technologies and links, the
+ * description, and the links to the previous and next entry.
  */
 @Component({
   selector: 'app-project-detail',
@@ -22,6 +23,8 @@ import { ExternalLink } from '../../layout/external-link/external-link';
     ExternalLink,
     RouterLink,
     ProjectCover,
+    ProjectEyebrow,
+    ProjectFacts,
     ProjectGallery,
     StoreBadges,
     TechnologyBadge,
@@ -39,10 +42,6 @@ export class ProjectDetail {
   protected readonly description = computed(() =>
     this.project().description.map((paragraph) => this.localized(paragraph)),
   );
-
-  protected readonly status = computed(() => statusLabel(this.project().status));
-
-  protected readonly kind = computed(() => kindLabel(this.project().kind));
 
   /** Whether the "Links" list has anything; store links are shown as badges instead. */
   protected readonly hasLinks = computed(() => {

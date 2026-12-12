@@ -1,0 +1,13 @@
+<p class="eyebrow">
+  @for (item of items(); track item.key; let first = $first) {
+    @if (!first) {
+      &ngsp;<span class="separator" aria-hidden="true">·&ngsp;</span>
+    }
+    <span
+      [class.type]="item.isType"
+      [class.status]="item.isStatus"
+      [class.published]="item.isPublished"
+      >{{ item.label }}</span
+    >
+  }
+</p>

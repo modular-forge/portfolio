@@ -35,8 +35,8 @@
   background: none;
 }
 
-// The type label and the status (or the date) read as the card's eyebrow. The type is framed as a
-// tag, so a project and an article tell apart at a glance and no separator is needed.
+// The article card's eyebrow (it shares this stylesheet): a framed type tag, then the date. The
+// project card uses `app-project-eyebrow` instead.
 .meta {
   margin: 0;
   font-family: var(--font-mono);
