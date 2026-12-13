@@ -1,6 +1,6 @@
 schema: spec-driven
 
-# Based on the web-angular template (modular-forge/claude-harness). `openspec init` keeps this file.
+# Based on the claude-harness base layer and the web-angular template. `openspec init` keeps this file.
 # Constraints an agent cannot infer from the code. CLAUDE.md and .claude/rules/ hold the rest.
 context: |
   Write every artifact (proposal, specs, design, tasks) in English, even when the user writes in Spanish.
@@ -9,9 +9,28 @@ context: |
 
 rules:
   proposal:
-    - State what is out of scope.
-    - Name any new dependency and why Angular cannot cover it.
+    - >-
+      Open the proposal with the user's request, quoted word for word under `## Request`. Add no
+      requirement, constraint or justification the user did not give: where something is
+      missing or unclear, ask instead of filling it in.
+    - >-
+      State what is out of scope, so the change stops where the request stops.
+    - >-
+      Justify every new dependency: what it does that Angular, the platform and the existing code
+      cannot, who maintains it and what it adds to the install. No dependency is the default.
+  specs:
+    - >-
+      Scenarios describe behaviour a user or caller can observe, error cases included; no
+      implementation details.
+    - >-
+      One intention per change. A request that needs two becomes two changes.
+    - >-
+      When a requirement changes, edit only that requirement, its scenarios and the task that
+      implements it.
   tasks:
+    - >-
+      Each task is a vertical step that leaves the project working and can be verified on its
+      own: about 50 changed lines and 3 files at most. Split anything bigger.
     - >-
       End every task with the agent that carries it out, as `→ agent-name`, taken from the Agents
       table in CLAUDE.md (the project may have added its own agents); only the last task, the
@@ -23,9 +42,10 @@ rules:
       failed earlier attempt; `(model: opus)` for a task whose purpose is analysis or finding
       bugs. Never lower an analysis agent below `opus`.
     - >-
-      Test first where Vitest can exercise the change. A task it cannot exercise (CSS only, for
-      example) is verified in a real browser instead, with emulated colour scheme and reduced
-      motion where they matter, and the result is recorded in the PR.
+      Test first where Vitest can exercise the change: one failing test for each rule the request
+      asks for, and no tests it does not need. A task it cannot exercise (CSS only, for example)
+      is verified in a real browser instead, with emulated colour scheme and reduced motion where
+      they matter, and the result is recorded in the PR.
     - >-
       One agent per task. Split work that needs two, for example the failing spec first
       (→ testing), then the code that makes it pass (→ angular-dev).
@@ -41,7 +61,15 @@ rules:
       group after every task that adds `$localize` or `i18n` text, because they all share that
       file.
     - >-
-      Review is not a task: the review loop in CLAUDE.md runs code-reviewer after each group.
+      Review is not a task: the review loop in .claude/rules/commits.md runs code-reviewer after
+      each group. Review depth follows risk, not size: a task exposed to the Internet, or that
+      handles authentication, personal data, processes or files from user input, goes in a
+      group of its own so its review can go deeper.
+    - >-
+      If the change alters the project's structure (a new folder or module boundary, an external
+      service, a new data flow), the last group before the definition of done has a task that
+      updates docs/architecture.md (→ docs): it describes the structure as it is now, so the
+      task rewrites the affected sections and never appends a history.
     - The last task runs npm run check, npm run test:ci and npm run build, and all three must pass.
 
 operations:
@@ -62,13 +90,18 @@ operations:
         the branch's working tree (no worktree isolation: a worktree starts from main, not from
         this branch). If two tasks in a group touch the same file, run them one after the other.
       - >-
+        Tell every agent: do only its task; never change a test, or loosen a check, only to make
+        it pass; and stop with a question when the task needs a decision that the proposal and
+        design do not make.
+      - >-
         Agents do not edit tasks.md, run the definition of done or commit. When an agent returns,
         read its summary and its files in the diff; mark the task done only if it is fully
         implemented and its checks passed. Otherwise send it back to the same agent with what is
-        missing, or ask the user.
+        missing, or ask the user. After two attempts at a task without its checks passing, stop
+        and ask the user, with what was tried.
       - >-
         When the group is done, run the definition of done once and follow the review loop in
-        CLAUDE.md ("Commits and review") for the whole group. After the user's OK, commit each
+        .claude/rules/commits.md for the whole group. After the user's OK, commit each
         task on its own, staging only its files.
       - >-
         The last task (the definition of done) is yours: run it in the main session, never in an

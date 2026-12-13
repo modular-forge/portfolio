@@ -9,8 +9,8 @@ Where code goes and what may import what. The tree is in CLAUDE.md, "Project str
 both in step.
 
 - **App shell** (`app.ts`, `app.routes.ts`, `app.routes.server.ts`): wires the folders together
-  and stays thin; pages load lazily from their own folder. `app.config*.ts` is read-only for
-  Claude (CLAUDE.md).
+  and stays thin; pages load lazily from their own folder. Editing `app.config*.ts` asks the
+  user (CLAUDE.md).
 - **Section features** (`experience/`, `education/`, `projects/`, `contact/`): one per home
   section, with its components, typed data, labels and specs together. A section never imports
   another section's components. Data that the site shows lives in the typed data file of the
