@@ -586,6 +586,14 @@
           <context context-type="sourcefile">src/app/i18n/language-switcher/language-switcher.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7739279582864811846" datatype="html">
+        <source>Source available</source>
+        <note priority="1" from="description">Value of the code fact for a project whose code is public without an open source licence</note>
+        <note priority="1" from="meaning">project facts</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/projects/project-facts/project-facts.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7782859272935078346" datatype="html">
         <source>Previous projects</source>
         <note priority="1" from="description">Button that scrolls the row of project cards back by one card</note>
@@ -687,7 +695,7 @@
       </trans-unit>
       <trans-unit id="870657516255409647" datatype="html">
         <source>Open source</source>
-        <note priority="1" from="description">Value of the code fact for a project whose repository is public</note>
+        <note priority="1" from="description">Value of the code fact for a project whose code is under an open source licence</note>
         <note priority="1" from="meaning">project facts</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/projects/project-facts/project-facts.html</context>

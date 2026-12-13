@@ -12,14 +12,14 @@ every project entry follows so that adding one is a change to data only.
 The home page SHALL include a "Projects" section, reachable at the `#projects` fragment in both
 languages, with a level-two heading, a short introduction and one card per listed entry, project or
 article, in the order the list defines, laid out in a single horizontal row that scrolls sideways.
-The first projects SHALL be anvil, ci-web and Dianto, in that order, and the article about the forge
-redesign SHALL come after them, last.
+The row SHALL show anvil, ci-web, claude-harness, the article about the forge redesign and Dianto,
+in that order: Dianto comes last while the app is not published.
 
 #### Scenario: Spanish section
 
 - **WHEN** a visitor scrolls past the hero on `/es/`
-- **THEN** a section titled "Proyectos" shows four cards, first anvil, then ci-web, then Dianto, then
-  the article, with every visible text in Spanish
+- **THEN** a section titled "Proyectos" shows five cards, first anvil, then ci-web, then
+  claude-harness, then the article, then Dianto, with every visible text in Spanish
 
 #### Scenario: Fragment link
 
@@ -107,7 +107,7 @@ own between the heading and the cards.
 
 #### Scenario: Everything fits
 
-- **WHEN** a visitor reads the three current projects on a 1280 px wide screen
+- **WHEN** the row holds no more cards than fit at once, three on a 1280 px wide screen
 - **THEN** no previous or next button is shown
 
 #### Scenario: Spanish names
@@ -119,7 +119,7 @@ own between the heading and the cards.
 ### Requirement: Slide positions for assistive technology
 
 The row SHALL be announced as a carousel of projects, and each card as a slide with its position
-in the list ("2 of 4" in English, "2 de 4" in Spanish). When the row comes to rest on a different
+in the list ("2 of 5" in English, "2 de 5" in Spanish). When the row comes to rest on a different
 card after the visitor scrolls or uses the controls, the new position SHALL be announced politely,
 naming whether that card is a project or an article, and nothing SHALL be announced when the page
 loads.
@@ -127,18 +127,18 @@ loads.
 #### Scenario: Slide label
 
 - **WHEN** a screen reader reaches the ci-web card on `/en/`
-- **THEN** it is announced as slide "2 of 4"
+- **THEN** it is announced as slide "2 of 5"
 
 #### Scenario: Position after moving
 
 - **WHEN** a screen reader user on `/es/` presses "Siguiente" with the first card in place on a
   phone
-- **THEN** the new position, project 2 of 4, is announced in Spanish once the row stops
+- **THEN** the new position, project 2 of 5, is announced in Spanish once the row stops
 
 #### Scenario: Resting on the article
 
 - **WHEN** the row comes to rest on the article's card on `/en/`
-- **THEN** "Article 4 of 4" is announced
+- **THEN** "Article 4 of 5" is announced
 
 #### Scenario: Page load
 
@@ -190,7 +190,7 @@ it goes.
 #### Scenario: Card of a project with public code
 
 - **WHEN** a visitor reads the anvil card on `/en/`
-- **THEN** it shows the status "In development", the summary in English, a link to `/en/projects/anvil`
+- **THEN** it shows the status "Published", the summary in English, a link to `/en/projects/anvil`
   and a link to its source code on GitHub
 
 #### Scenario: Card of a project without links
@@ -216,7 +216,8 @@ development or archived.
 #### Scenario: Labels in Spanish
 
 - **WHEN** a visitor reads the cards on `/es/`
-- **THEN** ci-web is labelled "Publicado" and anvil and Dianto are labelled "En desarrollo"
+- **THEN** anvil, ci-web and claude-harness are labelled "Publicado" and Dianto is labelled
+  "En desarrollo"
 
 ### Requirement: Technologies with logos
 
@@ -268,7 +269,7 @@ longer description and links to the previous and the next entry in the list, whe
 #### Scenario: Previous and next
 
 - **WHEN** a visitor on the ci-web detail page follows the link to the next project
-- **THEN** the Dianto detail page is shown in the same language
+- **THEN** the claude-harness detail page is shown in the same language
 
 #### Scenario: First project
 
@@ -602,7 +603,7 @@ SHALL show no badge.
 
 #### Scenario: Project without store links
 
-- **WHEN** a visitor reads the anvil, ci-web or Dianto card or detail page
+- **WHEN** a visitor reads the anvil, ci-web, claude-harness or Dianto card or detail page
 - **THEN** no store badge is shown
 
 ### Requirement: Type label on every card
@@ -613,8 +614,8 @@ page's language, before its title. A project's card SHALL keep its status as wel
 #### Scenario: Labels in Spanish
 
 - **WHEN** a visitor reads the cards on `/es/`
-- **THEN** the anvil, ci-web and Dianto cards are labelled "Proyecto" and the last card is labelled
-  "Artículo"
+- **THEN** the anvil, ci-web, claude-harness and Dianto cards are labelled "Proyecto" and the
+  article's card is labelled "Artículo"
 
 #### Scenario: Screen reader
 
@@ -646,16 +647,16 @@ The previous and next links at the end of a project's page or an article's page 
 whole list, projects and articles, in its order. Each link SHALL say whether it leads to a project or
 an article, and name it.
 
-#### Scenario: From the last project to the article
+#### Scenario: From a project to the article
 
-- **WHEN** a visitor on the Dianto detail page in `/en/` reads the link to the next entry
+- **WHEN** a visitor on the claude-harness detail page in `/en/` reads the link to the next entry
 - **THEN** it says "Next article:" followed by the article's title, and leads to the article's page
 
 #### Scenario: From the article back
 
 - **WHEN** a visitor on the article's page in `/es/` follows the link to the previous entry
-- **THEN** the Dianto detail page is shown, and the link said "Proyecto anterior:" followed by
-  "Dianto"
+- **THEN** the claude-harness detail page is shown, and the link said "Proyecto anterior:" followed
+  by "claude-harness"
 
 ### Requirement: Project eyebrow
 
@@ -683,15 +684,25 @@ On a card the eyebrow SHALL follow the "Project" type label.
 ### Requirement: Project facts strip
 
 Every project card and project detail page SHALL show, after the summary, a strip of two facts
-taken only from the project's data, each with its label in the page's language: "Since" with the
-project's date in `YYYY-MM` form, and "Code" reading "Open source" when the project has a public
-source code link or "Private" when it has none. The strip SHALL be readable as label and value
-pairs by assistive technology.
+from the project's data, labelled in the page's language: "Since" with its date (`YYYY-MM`), and
+"Code": "Open source" for public code under an open source licence, "Source available" for public
+code without one, and "Private" without public code. Assistive technology SHALL read the strip as
+label and value pairs.
 
 #### Scenario: Open source project
 
 - **WHEN** a visitor reads the anvil card on `/en/`
 - **THEN** its facts read "Since 2026-11" and "Code Open source"
+
+#### Scenario: Source-available project
+
+- **WHEN** a visitor reads the claude-harness card on `/en/`
+- **THEN** its facts read "Since 2026-10" and "Code Source available"
+
+#### Scenario: Source-available project in Spanish
+
+- **WHEN** a visitor reads `/es/projects/ci-web`
+- **THEN** its "Code" fact reads "Código disponible"
 
 #### Scenario: Private project in Spanish
 

@@ -34,11 +34,12 @@ export const ENTRIES: readonly Entry[] = [
       },
     ],
     technologies: ['typescript', 'nodejs', 'angular', 'claude'],
-    status: 'in-development',
+    status: 'published',
     kind: 'developer-tool',
     platforms: ['cli', 'claude-code'],
     date: '2026-11',
     links: { code: 'https://github.com/modular-forge/anvil-hq' },
+    licence: 'open-source',
     cover: {
       image: 'projects/anvil/03-panel-960.webp',
       alt: {
@@ -174,7 +175,60 @@ export const ENTRIES: readonly Entry[] = [
     platforms: ['github-actions'],
     date: '2026-10',
     links: { code: 'https://github.com/modular-forge/ci-web' },
+    licence: 'source-available',
     cover: { detail: 'uses: modular-forge/ci-web' },
+  },
+  {
+    type: 'project',
+    slug: 'claude-harness',
+    name: 'claude-harness',
+    summary: {
+      en: 'Claude Code harness templates for my projects: instructions, rules, subagents, skills, hooks, permissions and MCP servers that each project copies and adapts when it starts.',
+      es: 'Plantillas de configuración (harness) de Claude Code para mis proyectos: instrucciones, reglas, subagentes, skills, hooks, permisos y servidores MCP que cada proyecto copia y adapta al empezar.',
+    },
+    description: [
+      {
+        en: "The adapted copy lives in each project's own repository; claude-harness only keeps the generic base. There are two templates: web-angular, for Angular websites, and node-tooling, for dependency-free Node and TypeScript tools.",
+        es: 'La copia adaptada vive en el repositorio de cada proyecto; claude-harness solo guarda la base genérica. Hay dos plantillas: web-angular, para webs Angular, y node-tooling, para herramientas de Node y TypeScript sin dependencias.',
+      },
+      {
+        en: 'Every template works with the same flow: anvil tracks the work and OpenSpec holds the decisions. Work is classified as trivial, small, normal or risky; in normal and risky work each task goes to the subagent it names, and Claude stops for a review before every commit.',
+        es: 'Todas las plantillas siguen el mismo flujo: anvil registra el trabajo y OpenSpec guarda las decisiones. El trabajo se clasifica como trivial, pequeño, normal o arriesgado; en el trabajo normal y arriesgado cada tarea va al subagente que tiene asignado, y Claude se detiene para una revisión antes de cada commit.',
+      },
+      {
+        en: 'Git hooks scan every commit for secrets with gitleaks and refuse pushes to main. It is shared as is, as a reference, and follows my own preferences. This portfolio is developed with its web-angular template.',
+        es: 'Unos hooks de git revisan cada commit en busca de secretos con gitleaks y rechazan los push a main. Se comparte como referencia, tal cual, y sigue mis propias preferencias. Este portfolio se desarrolla con su plantilla web-angular.',
+      },
+    ],
+    technologies: ['claude', 'openspec', 'angular', 'nodejs', 'typescript'],
+    status: 'published',
+    kind: 'developer-tool',
+    platforms: ['claude-code'],
+    date: '2026-10',
+    links: { code: 'https://github.com/modular-forge/claude-harness' },
+    licence: 'source-available',
+    cover: { detail: 'templates/web-angular' },
+  },
+  {
+    type: 'article',
+    slug: 'forging-the-portfolio',
+    title: { en: 'Forging the portfolio', es: 'Forjando el portfolio' },
+    summary: {
+      en: 'How this site was redesigned as a forge: the blacksmith intro rendered in Blender, the footer scene and the final polish.',
+      es: 'Cómo se rediseñó este sitio como una forja: la intro del herrero renderizada en Blender, la escena del pie y el pulido final.',
+    },
+    date: '2026-12',
+    technologies: ['angular', 'typescript', 'blender'],
+    cover: {
+      image: 'projects/forging-the-portfolio/cover.webp',
+      alt: {
+        en: 'The blacksmith of the home page intro lands the third blow on the glowing metal, beside the whole heading: "I build mobile and full-stack apps with Angular, from idea to store."',
+        es: 'El herrero de la intro de la página de inicio da el tercer golpe sobre el metal incandescente, junto al titular completo en inglés: «I build mobile and full-stack apps with Angular, from idea to store.»',
+      },
+      width: 1280,
+      height: 720,
+    },
+    body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
   {
     type: 'project',
@@ -213,26 +267,5 @@ export const ENTRIES: readonly Entry[] = [
     date: '2025-10',
     links: {},
     cover: { detail: 'Android · iOS' },
-  },
-  {
-    type: 'article',
-    slug: 'forging-the-portfolio',
-    title: { en: 'Forging the portfolio', es: 'Forjando el portfolio' },
-    summary: {
-      en: 'How this site was redesigned as a forge: the blacksmith intro rendered in Blender, the footer scene and the final polish.',
-      es: 'Cómo se rediseñó este sitio como una forja: la intro del herrero renderizada en Blender, la escena del pie y el pulido final.',
-    },
-    date: '2026-12',
-    technologies: ['angular', 'typescript', 'blender'],
-    cover: {
-      image: 'projects/forging-the-portfolio/cover.webp',
-      alt: {
-        en: 'The blacksmith of the home page intro lands the third blow on the glowing metal, beside the whole heading: "I build mobile and full-stack apps with Angular, from idea to store."',
-        es: 'El herrero de la intro de la página de inicio da el tercer golpe sobre el metal incandescente, junto al titular completo en inglés: «I build mobile and full-stack apps with Angular, from idea to store.»',
-      },
-      width: 1280,
-      height: 720,
-    },
-    body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
 ];

@@ -26,12 +26,14 @@ function text(element: Element | null | undefined): string {
 
 describe('EntryPager', () => {
   it('is a named navigation with the previous and the next project', async () => {
-    const pager = await render('ci-web');
+    const pager = await render('forging-the-portfolio');
     const nav = pager.querySelector('nav');
 
     expect(nav?.getAttribute('aria-label')).toBe('Other projects');
-    expect(pager.querySelector('a.previous')?.getAttribute('href')).toBe('/projects/anvil');
-    expect(text(pager.querySelector('a.previous'))).toBe('← Previous project: anvil');
+    expect(pager.querySelector('a.previous')?.getAttribute('href')).toBe(
+      '/projects/claude-harness',
+    );
+    expect(text(pager.querySelector('a.previous'))).toBe('← Previous project: claude-harness');
     expect(pager.querySelector('a.next')?.getAttribute('href')).toBe('/projects/dianto');
     expect(text(pager.querySelector('a.next'))).toBe('Next project: Dianto →');
   });
@@ -44,8 +46,8 @@ describe('EntryPager', () => {
     ).toEqual(['true', 'true']);
   });
 
-  it('says the next entry after the last project is an article and names it', async () => {
-    const pager = await render('dianto');
+  it('says the next entry is an article and names it', async () => {
+    const pager = await render('claude-harness');
     const next = pager.querySelector('a.next');
 
     expect(next?.getAttribute('href')).toBe('/projects/forging-the-portfolio');
@@ -53,20 +55,24 @@ describe('EntryPager', () => {
   });
 
   it('names an article by its title in the build language', async () => {
-    const pager = await render('dianto', 'es');
+    const pager = await render('claude-harness', 'es');
 
     expect(text(pager.querySelector('a.next'))).toContain('Forjando el portfolio');
   });
 
-  it('leads from the article back to the last project, with no next link at the end', async () => {
-    const pager = await render('forging-the-portfolio');
+  it('leads from the last entry back to the article, with no next link at the end', async () => {
+    const pager = await render('dianto');
 
-    expect(pager.querySelector('a.previous')?.getAttribute('href')).toBe('/projects/dianto');
-    expect(text(pager.querySelector('a.previous'))).toBe('← Previous project: Dianto');
+    expect(pager.querySelector('a.previous')?.getAttribute('href')).toBe(
+      '/projects/forging-the-portfolio',
+    );
+    expect(text(pager.querySelector('a.previous'))).toBe(
+      '← Previous article: Forging the portfolio',
+    );
     expect(pager.querySelector('a.next')).toBeNull();
   });
 
-  it('says the previous entry is an article and names it', async () => {
+  it('says the previous entry is an article in a list passed as input', async () => {
     const bySlug = (slug: string) => ENTRIES.filter((entry) => entry.slug === slug);
     const pager = await render('anvil', 'en', [
       ...bySlug('forging-the-portfolio'),

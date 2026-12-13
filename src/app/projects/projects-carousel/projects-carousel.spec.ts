@@ -49,12 +49,9 @@ describe('ProjectsCarousel', () => {
     expect(slides.map((slide) => slide.getAttribute('aria-roledescription'))).toEqual(
       ENTRIES.map(() => 'slide'),
     );
-    expect(slides.map((slide) => slide.getAttribute('aria-label'))).toEqual([
-      '1 of 4',
-      '2 of 4',
-      '3 of 4',
-      '4 of 4',
-    ]);
+    expect(slides.map((slide) => slide.getAttribute('aria-label'))).toEqual(
+      ENTRIES.map((_, index) => `${index + 1} of ${ENTRIES.length}`),
+    );
   });
 
   it('shows a project card for a project and an article card for an article', async () => {
@@ -99,7 +96,7 @@ describe('ProjectsCarousel', () => {
 
 /**
  * jsdom has no layout: these specs give the track and its slides a geometry of their own. Every
- * slide is `SLIDE` px wide with its start at `index * SLIDE`, so the four entries end at 1200 px.
+ * slide is `SLIDE` px wide with its start at `index * SLIDE`, so the entries end at `ENTRIES.length * SLIDE`.
  */
 describe('ProjectsCarousel behaviour', () => {
   const SLIDE = 300;
@@ -304,21 +301,21 @@ describe('ProjectsCarousel behaviour', () => {
     const { status } = parts(rendered.element);
 
     await settleAt(rendered, SLIDE);
-    expect(status.textContent.trim()).toBe('Project 2 of 4');
+    expect(status.textContent.trim()).toBe(`Project 2 of ${ENTRIES.length}`);
 
     await settleAt(rendered, 0);
-    expect(status.textContent.trim()).toBe('Project 1 of 4');
+    expect(status.textContent.trim()).toBe(`Project 1 of ${ENTRIES.length}`);
   });
 
-  it('names the type of the card it rests on: a project, then the article', async () => {
+  it('names the type of the card it rests on: the article, then a project', async () => {
     const rendered = await render();
     const { status } = parts(rendered.element);
 
     await settleAt(rendered, LAST - SLIDE);
-    expect(status.textContent.trim()).toBe('Project 3 of 4');
+    expect(status.textContent.trim()).toBe('Article 4 of 5');
 
     await settleAt(rendered, LAST);
-    expect(status.textContent.trim()).toBe('Article 4 of 4');
+    expect(status.textContent.trim()).toBe(`Project ${ENTRIES.length} of ${ENTRIES.length}`);
   });
 
   it('does not announce a change of size', async () => {
@@ -345,7 +342,7 @@ describe('ProjectsCarousel behaviour', () => {
     vi.useRealTimers();
     await rendered.fixture.whenStable();
 
-    expect(status.textContent.trim()).toBe('Project 2 of 4');
+    expect(status.textContent.trim()).toBe(`Project 2 of ${ENTRIES.length}`);
   });
 
   it('stops listening and observing when it is destroyed', async () => {
@@ -389,7 +386,7 @@ describe('ProjectsCarousel behaviour', () => {
   });
 
   describe('in a row wider than one card', () => {
-    // 1.5 cards fit: the row scrolls at most to 750 px, before the last card's start (900 px).
+    // 1.5 cards fit: the row scrolls at most to 1050 px, before the last card's start (1200 px).
     const WIDTH = 1.5 * SLIDE;
     const END = ENTRIES.length * SLIDE - WIDTH;
 
@@ -400,7 +397,7 @@ describe('ProjectsCarousel behaviour', () => {
     it('goes no further than the end of the row', async () => {
       const rendered = await render();
       const { next } = parts(rendered.element);
-      await settleAt(rendered, 2 * SLIDE);
+      await settleAt(rendered, (ENTRIES.length - 2) * SLIDE);
 
       next.click();
       next.click();
@@ -408,14 +405,14 @@ describe('ProjectsCarousel behaviour', () => {
       expect(scrollTo.mock.calls.map(([options]) => options.left)).toEqual([END]);
     });
 
-    it('announces the last entry, the article, at the end, where every last card is visible', async () => {
+    it('announces the last entry, a project, at the end, where every last card is visible', async () => {
       const rendered = await render();
       const { next, status } = parts(rendered.element);
 
       await settleAt(rendered, END);
 
       expect(next.disabled).toBe(true);
-      expect(status.textContent.trim()).toBe('Article 4 of 4');
+      expect(status.textContent.trim()).toBe(`Project ${ENTRIES.length} of ${ENTRIES.length}`);
     });
 
     it('goes back from the end to the card before the ones in view', async () => {
@@ -424,7 +421,10 @@ describe('ProjectsCarousel behaviour', () => {
 
       parts(rendered.element).previous.click();
 
-      expect(scrollTo).toHaveBeenLastCalledWith({ left: 2 * SLIDE, behavior: 'smooth' });
+      expect(scrollTo).toHaveBeenLastCalledWith({
+        left: (ENTRIES.length - 2) * SLIDE,
+        behavior: 'smooth',
+      });
     });
   });
 });
