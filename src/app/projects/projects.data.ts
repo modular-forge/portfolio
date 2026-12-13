@@ -39,6 +39,7 @@ export const ENTRIES: readonly Entry[] = [
     platforms: ['cli', 'claude-code'],
     date: '2026-11',
     links: { code: 'https://github.com/modular-forge/anvil-hq' },
+    licence: 'open-source',
     cover: {
       image: 'projects/anvil/03-panel-960.webp',
       alt: {
@@ -174,6 +175,7 @@ export const ENTRIES: readonly Entry[] = [
     platforms: ['github-actions'],
     date: '2026-10',
     links: { code: 'https://github.com/modular-forge/ci-web' },
+    licence: 'source-available',
     cover: { detail: 'uses: modular-forge/ci-web' },
   },
   {
@@ -204,6 +206,7 @@ export const ENTRIES: readonly Entry[] = [
     platforms: ['claude-code'],
     date: '2026-10',
     links: { code: 'https://github.com/modular-forge/claude-harness' },
+    licence: 'source-available',
     cover: { detail: 'templates/web-angular' },
   },
   {

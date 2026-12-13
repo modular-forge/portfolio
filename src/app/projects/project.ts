@@ -15,6 +15,12 @@ export type ProjectKind = 'mobile-app' | 'web-app' | 'developer-tool';
 /** Where a project runs; shown after its kind and status in the eyebrow. */
 export type ProjectPlatform = 'android' | 'ios' | 'web' | 'cli' | 'github-actions' | 'claude-code';
 
+/**
+ * The kind of public code a project has: `open-source` is code under an open source licence;
+ * `source-available` is code that is public but has no open source licence, or no licence at all.
+ */
+type ProjectLicence = 'open-source' | 'source-available';
+
 /** A project's public links. The formats are checked by the compiler. */
 export interface ProjectLinks {
   readonly web?: `https://${string}`;
@@ -83,6 +89,8 @@ export interface Project {
   /** Start or release month, `YYYY-MM`. */
   readonly date: string;
   readonly links: ProjectLinks;
+  /** The kind of public code, set exactly when `links.code` is. */
+  readonly licence?: ProjectLicence;
   /** Cover of the card, and of the detail page when the project has no gallery. */
   readonly cover: ProjectCover;
   /** Replaces the cover on the detail page. */
