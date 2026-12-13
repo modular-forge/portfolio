@@ -7,6 +7,7 @@ import { ProjectFacts } from './project-facts';
 const PROJECTS = ENTRIES.filter(isProject);
 
 const anvil = PROJECTS.find(({ slug }) => slug === 'anvil')!;
+const claudeHarness = PROJECTS.find(({ slug }) => slug === 'claude-harness')!;
 const dianto = PROJECTS.find(({ slug }) => slug === 'dianto')!;
 
 async function render(project: Project): Promise<HTMLElement> {
@@ -35,6 +36,16 @@ describe('ProjectFacts', () => {
     expect(pairs(facts)).toEqual([
       ['Since', anvil.date],
       ['Code', 'Open source'],
+    ]);
+  });
+
+  it('shows that the code of a source available project is source available', async () => {
+    const facts = await render(claudeHarness);
+
+    expect(claudeHarness.date).toBe('2026-10');
+    expect(pairs(facts)).toEqual([
+      ['Since', claudeHarness.date],
+      ['Code', 'Source available'],
     ]);
   });
 

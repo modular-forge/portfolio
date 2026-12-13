@@ -141,6 +141,21 @@ describe('ENTRIES', () => {
       }
     });
 
+    it('gives a project a licence if and only if it has a code link', () => {
+      for (const { slug, links, licence } of PROJECTS) {
+        expect(licence !== undefined, slug).toBe(links.code !== undefined);
+      }
+    });
+
+    it('says anvil is open source, ci-web and claude-harness source available, Dianto neither', () => {
+      const licenceOf = (id: string) => PROJECTS.find(({ slug }) => slug === id)?.licence;
+
+      expect(licenceOf('anvil')).toBe('open-source');
+      expect(licenceOf('ci-web')).toBe('source-available');
+      expect(licenceOf('claude-harness')).toBe('source-available');
+      expect(licenceOf('dianto')).toBeUndefined();
+    });
+
     it('names the platforms of anvil, ci-web, claude-harness and Dianto, in display order', () => {
       const platformsOf = (id: string) => PROJECTS.find(({ slug }) => slug === id)?.platforms;
 
