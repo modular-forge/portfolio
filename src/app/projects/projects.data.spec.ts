@@ -70,10 +70,11 @@ function expectInEveryWidth({ image }: GalleryImage): void {
 }
 
 describe('ENTRIES', () => {
-  it('lists anvil, ci-web, the article and Dianto, last until it is published', () => {
+  it('lists anvil, ci-web, claude-harness, the article and Dianto, last until it is published', () => {
     expect(ENTRIES.map(({ type, slug }) => `${type}:${slug}`)).toEqual([
       'project:anvil',
       'project:ci-web',
+      'project:claude-harness',
       'article:forging-the-portfolio',
       'project:dianto',
     ]);
@@ -140,11 +141,12 @@ describe('ENTRIES', () => {
       }
     });
 
-    it('names the platforms of anvil, ci-web and Dianto, in display order', () => {
+    it('names the platforms of anvil, ci-web, claude-harness and Dianto, in display order', () => {
       const platformsOf = (id: string) => PROJECTS.find(({ slug }) => slug === id)?.platforms;
 
       expect(platformsOf('anvil')).toEqual(['cli', 'claude-code']);
       expect(platformsOf('ci-web')).toEqual(['github-actions']);
+      expect(platformsOf('claude-harness')).toEqual(['claude-code']);
       expect(platformsOf('dianto')).toEqual(['android', 'ios']);
     });
 

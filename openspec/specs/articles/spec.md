@@ -112,7 +112,7 @@ SHALL include figures captured from the site.
 #### Scenario: In the row
 
 - **WHEN** a visitor scrolls the Projects row
-- **THEN** the third card is the article, labelled "Article", between ci-web and Dianto
+- **THEN** the fourth card is the article, labelled "Article", between claude-harness and Dianto
 
 ### Requirement: Honest about generative tools
 

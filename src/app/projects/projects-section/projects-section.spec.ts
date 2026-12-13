@@ -33,6 +33,12 @@ describe('ProjectsSection', () => {
       (h) => h.textContent.trim(),
     );
 
-    expect(headings).toEqual(['anvil', 'ci-web', 'Forging the portfolio', 'Dianto']);
+    expect(headings).toEqual([
+      'anvil',
+      'ci-web',
+      'claude-harness',
+      'Forging the portfolio',
+      'Dianto',
+    ]);
   });
 });

@@ -177,6 +177,36 @@ export const ENTRIES: readonly Entry[] = [
     cover: { detail: 'uses: modular-forge/ci-web' },
   },
   {
+    type: 'project',
+    slug: 'claude-harness',
+    name: 'claude-harness',
+    summary: {
+      en: 'Claude Code harness templates for my projects: instructions, rules, subagents, skills, hooks, permissions and MCP servers that each project copies and adapts when it starts.',
+      es: 'Plantillas de configuración (harness) de Claude Code para mis proyectos: instrucciones, reglas, subagentes, skills, hooks, permisos y servidores MCP que cada proyecto copia y adapta al empezar.',
+    },
+    description: [
+      {
+        en: "The adapted copy lives in each project's own repository; claude-harness only keeps the generic base. There are two templates: web-angular, for Angular websites, and node-tooling, for dependency-free Node and TypeScript tools.",
+        es: 'La copia adaptada vive en el repositorio de cada proyecto; claude-harness solo guarda la base genérica. Hay dos plantillas: web-angular, para webs Angular, y node-tooling, para herramientas de Node y TypeScript sin dependencias.',
+      },
+      {
+        en: 'Every template works with the same flow: anvil tracks the work and OpenSpec holds the decisions. Work is classified as trivial, small, normal or risky; in normal and risky work each task goes to the subagent it names, and Claude stops for a review before every commit.',
+        es: 'Todas las plantillas siguen el mismo flujo: anvil registra el trabajo y OpenSpec guarda las decisiones. El trabajo se clasifica como trivial, pequeño, normal o arriesgado; en el trabajo normal y arriesgado cada tarea va al subagente que tiene asignado, y Claude se detiene para una revisión antes de cada commit.',
+      },
+      {
+        en: 'Git hooks scan every commit for secrets with gitleaks and refuse pushes to main. It is shared as is, as a reference, and follows my own preferences. This portfolio is developed with its web-angular template.',
+        es: 'Unos hooks de git revisan cada commit en busca de secretos con gitleaks y rechazan los push a main. Se comparte como referencia, tal cual, y sigue mis propias preferencias. Este portfolio se desarrolla con su plantilla web-angular.',
+      },
+    ],
+    technologies: ['claude', 'openspec', 'angular', 'nodejs', 'typescript'],
+    status: 'published',
+    kind: 'developer-tool',
+    platforms: ['claude-code'],
+    date: '2026-10',
+    links: { code: 'https://github.com/modular-forge/claude-harness' },
+    cover: { detail: 'templates/web-angular' },
+  },
+  {
     type: 'article',
     slug: 'forging-the-portfolio',
     title: { en: 'Forging the portfolio', es: 'Forjando el portfolio' },

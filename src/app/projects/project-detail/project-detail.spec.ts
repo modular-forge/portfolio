@@ -8,7 +8,11 @@ import { ProjectDetail } from './project-detail';
 
 const PROJECTS = ENTRIES.filter(isProject);
 
-const [anvil, ciWeb, dianto] = PROJECTS;
+const bySlug = (slug: string) => PROJECTS.find((project) => project.slug === slug)!;
+const anvil = bySlug('anvil');
+const ciWeb = bySlug('ci-web');
+const claudeHarness = bySlug('claude-harness');
+const dianto = bySlug('dianto');
 
 async function render(project: Project, locale = 'en'): Promise<HTMLElement> {
   TestBed.configureTestingModule({
@@ -146,7 +150,7 @@ describe('ProjectDetail', () => {
   });
 
   it('says the next entry is an article and names it', async () => {
-    const page = await render(ciWeb);
+    const page = await render(claudeHarness);
 
     expect(text(page.querySelector('a.next'))).toBe('Next article: Forging the portfolio →');
   });

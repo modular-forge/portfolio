@@ -189,7 +189,7 @@ agent's purpose: analysis or finding bugs `opus`/`high`, implementing `sonnet`/`
   "Article", `typeLabel()` in `project-labels.ts`). A project's card shows that label inside its
   eyebrow (`ProjectEyebrow`, through its optional `type` input), followed by kind, status and
   platforms, then a facts strip (`ProjectFacts`: since, code). An article's card adds its date.
-  The carousel announces where it rests by type ("Project 2 of 4", "Article 3 of 4").
+  The carousel announces where it rests by type ("Project 2 of 5", "Article 4 of 5").
 - One page per entry at `projects/<slug>` (`EntryPage`): `ProjectDetail` for a project (eyebrow and
   facts strip as on the card), `ArticleDetail` for an article. Both end with `EntryPager`: the
   previous and next entries of `ENTRIES`, each link saying whether it leads to a project or an
