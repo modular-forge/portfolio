@@ -152,11 +152,12 @@ agent's purpose: analysis or finding bugs `opus`/`high`, implementing `sonnet`/`
   (`published` | `in-development` | `archived`), `kind` (`mobile-app` | `web-app` |
   `developer-tool`), `platforms` (display order, at least one, none twice: `android` | `ios` |
   `web` | `cli` | `github-actions` | `claude-code`; `android` with a Google Play link, `ios` with an
-  App Store link; product names, not translated), `date` (`YYYY-MM`), `cover` and `links`: `web`
-  (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`), `ios`
-  (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories only).
-  Link formats are TypeScript template literal types, so a malformed link fails to compile. If a
-  product gets a web version of the app at another address, add `webApp`.
+  App Store link; product names, not translated), `date` (`YYYY-MM`), `licence`
+  (`open-source` | `source-available`, required exactly when there is a `code` link), `cover` and
+  `links`: `web` (`https://…`), `android` (`https://play.google.com/store/apps/details?id=…`),
+  `ios` (`https://apps.apple.com/…`) and `code` (`https://github.com/…`, public repositories
+  only). Link formats are TypeScript template literal types, so a malformed link fails to
+  compile. If a product gets a web version of the app at another address, add `webApp`.
 - `cover` is `{ detail }` (a typographic cover: the name, or an article's title, plus a short
   detail such as a command) or
   `{ image, alt, width, height }` for a screenshot under `public/projects/`.
@@ -188,7 +189,8 @@ agent's purpose: analysis or finding bugs `opus`/`high`, implementing `sonnet`/`
   project and an `ArticleCard` for an article. Each card starts with its type label ("Project" or
   "Article", `typeLabel()` in `project-labels.ts`). A project's card shows that label inside its
   eyebrow (`ProjectEyebrow`, through its optional `type` input), followed by kind, status and
-  platforms, then a facts strip (`ProjectFacts`: since, code). An article's card adds its date.
+  platforms, then a facts strip (`ProjectFacts`: since, and code as open source, source
+  available or private). An article's card adds its date.
   The carousel announces where it rests by type ("Project 2 of 5", "Article 4 of 5").
 - One page per entry at `projects/<slug>` (`EntryPage`): `ProjectDetail` for a project (eyebrow and
   facts strip as on the card), `ArticleDetail` for an article. Both end with `EntryPager`: the
@@ -199,12 +201,12 @@ agent's purpose: analysis or finding bugs `opus`/`high`, implementing `sonnet`/`
   give the page its entry, an article's body (awaited, so the prerendered HTML holds it), title and
   description, and an unknown slug shows a client-side "not found" with `noindex`.
 - `projects.data.spec.ts` checks: the order, unique and valid slugs across all entries, `date` as
-  `YYYY-MM`, both languages in every text, at least one of `web`, `android`, `ios` or `code` in
-  every `published` project, platforms (at least one, none twice, `android` and `ios` with their
-  store links), at most nine screenshots per gallery and every gallery image present in its three
-  widths. For articles it loads each body and checks that every section has blocks,
-  every list has items, every code block has code, every text is in both languages and every
-  figure is a WebP present in its three widths.
+  `YYYY-MM`, `licence` exactly when there is a `code` link, both languages in every text, at least
+  one of `web`, `android`, `ios` or `code` in every `published` project, platforms (at least one,
+  none twice, `android` and `ios` with their store links), at most nine screenshots per gallery and
+  every gallery image present in its three widths. For articles it loads each body and checks that
+  every section has blocks, every list has items, every code block has code, every text is in both
+  languages and every figure is a WebP present in its three widths.
 - Technology logos: Simple Icons path data at a pinned version (CC0), drawn in the text colour; a
   new technology adds its entry to `technology.ts` with the same version, or only its name when
   the icon set has no logo. Projects and the education section share the list and the badge.
