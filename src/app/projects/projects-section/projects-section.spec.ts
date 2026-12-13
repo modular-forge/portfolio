@@ -27,12 +27,12 @@ describe('ProjectsSection', () => {
     );
   });
 
-  it('shows one card per entry in the order of the list, the article last, in the carousel', async () => {
+  it('shows one card per entry in the order of the list, Dianto last, in the carousel', async () => {
     const headings = Array.from(
       (await render()).querySelectorAll('app-projects-carousel .slide h3'),
       (h) => h.textContent.trim(),
     );
 
-    expect(headings).toEqual(['anvil', 'ci-web', 'Dianto', 'Forging the portfolio']);
+    expect(headings).toEqual(['anvil', 'ci-web', 'Forging the portfolio', 'Dianto']);
   });
 });

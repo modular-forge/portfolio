@@ -70,12 +70,12 @@ function expectInEveryWidth({ image }: GalleryImage): void {
 }
 
 describe('ENTRIES', () => {
-  it('lists anvil, ci-web and Dianto in that order, then the article', () => {
+  it('lists anvil, ci-web, the article and Dianto, last until it is published', () => {
     expect(ENTRIES.map(({ type, slug }) => `${type}:${slug}`)).toEqual([
       'project:anvil',
       'project:ci-web',
-      'project:dianto',
       'article:forging-the-portfolio',
+      'project:dianto',
     ]);
   });
 

@@ -310,15 +310,15 @@ describe('ProjectsCarousel behaviour', () => {
     expect(status.textContent.trim()).toBe('Project 1 of 4');
   });
 
-  it('names the type of the card it rests on: a project, then the article', async () => {
+  it('names the type of the card it rests on: the article, then a project', async () => {
     const rendered = await render();
     const { status } = parts(rendered.element);
 
     await settleAt(rendered, LAST - SLIDE);
-    expect(status.textContent.trim()).toBe('Project 3 of 4');
+    expect(status.textContent.trim()).toBe('Article 3 of 4');
 
     await settleAt(rendered, LAST);
-    expect(status.textContent.trim()).toBe('Article 4 of 4');
+    expect(status.textContent.trim()).toBe('Project 4 of 4');
   });
 
   it('does not announce a change of size', async () => {
@@ -408,14 +408,14 @@ describe('ProjectsCarousel behaviour', () => {
       expect(scrollTo.mock.calls.map(([options]) => options.left)).toEqual([END]);
     });
 
-    it('announces the last entry, the article, at the end, where every last card is visible', async () => {
+    it('announces the last entry, a project, at the end, where every last card is visible', async () => {
       const rendered = await render();
       const { next, status } = parts(rendered.element);
 
       await settleAt(rendered, END);
 
       expect(next.disabled).toBe(true);
-      expect(status.textContent.trim()).toBe('Article 4 of 4');
+      expect(status.textContent.trim()).toBe('Project 4 of 4');
     });
 
     it('goes back from the end to the card before the ones in view', async () => {

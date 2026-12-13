@@ -97,7 +97,7 @@ repository in the three gallery widths.
 
 ### Requirement: Article about the forge redesign
 
-The site SHALL publish an article, last in the Projects row, about the portfolio's forge redesign. It
+The site SHALL publish an article, in the Projects row, about the portfolio's forge redesign. It
 SHALL tell why the site was redesigned as a forge, then the blacksmith intro, the rendered footer
 scene and the final polish. For each it SHALL give the decisions taken and the problems met. It
 SHALL include figures captured from the site.
@@ -109,10 +109,10 @@ SHALL include figures captured from the site.
   pieces rendered for each theme and the sticky header, the shorter run-up and the intro's sparks,
   with at least one figure of the intro and one of the footer scene
 
-#### Scenario: Last in the row
+#### Scenario: In the row
 
-- **WHEN** a visitor scrolls the Projects row to its end
-- **THEN** the last card is the article, labelled "Article"
+- **WHEN** a visitor scrolls the Projects row
+- **THEN** the third card is the article, labelled "Article", between ci-web and Dianto
 
 ### Requirement: Honest about generative tools
 

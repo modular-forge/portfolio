@@ -135,16 +135,18 @@ describe('ProjectDetail', () => {
     expect(page.querySelectorAll('app-store-badges img')).toHaveLength(1);
   });
 
-  it('ends with the links to the previous and the next entry', async () => {
-    const page = await render(ciWeb);
+  it('ends with the link to the previous entry, and no next link on the last one', async () => {
+    const page = await render(dianto);
 
     expect(page.querySelector('article > app-entry-pager:last-child')).not.toBeNull();
-    expect(page.querySelector('a.previous')?.getAttribute('href')).toBe('/projects/anvil');
-    expect(page.querySelector('a.next')?.getAttribute('href')).toBe('/projects/dianto');
+    expect(page.querySelector('a.previous')?.getAttribute('href')).toBe(
+      '/projects/forging-the-portfolio',
+    );
+    expect(page.querySelector('a.next')).toBeNull();
   });
 
-  it('leads from the last project to the article', async () => {
-    const page = await render(dianto);
+  it('says the next entry is an article and names it', async () => {
+    const page = await render(ciWeb);
 
     expect(text(page.querySelector('a.next'))).toBe('Next article: Forging the portfolio →');
   });

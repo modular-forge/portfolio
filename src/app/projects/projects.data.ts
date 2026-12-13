@@ -34,7 +34,7 @@ export const ENTRIES: readonly Entry[] = [
       },
     ],
     technologies: ['typescript', 'nodejs', 'angular', 'claude'],
-    status: 'in-development',
+    status: 'published',
     kind: 'developer-tool',
     platforms: ['cli', 'claude-code'],
     date: '2026-11',
@@ -177,6 +177,27 @@ export const ENTRIES: readonly Entry[] = [
     cover: { detail: 'uses: modular-forge/ci-web' },
   },
   {
+    type: 'article',
+    slug: 'forging-the-portfolio',
+    title: { en: 'Forging the portfolio', es: 'Forjando el portfolio' },
+    summary: {
+      en: 'How this site was redesigned as a forge: the blacksmith intro rendered in Blender, the footer scene and the final polish.',
+      es: 'Cómo se rediseñó este sitio como una forja: la intro del herrero renderizada en Blender, la escena del pie y el pulido final.',
+    },
+    date: '2026-12',
+    technologies: ['angular', 'typescript', 'blender'],
+    cover: {
+      image: 'projects/forging-the-portfolio/cover.webp',
+      alt: {
+        en: 'The blacksmith of the home page intro lands the third blow on the glowing metal, beside the whole heading: "I build mobile and full-stack apps with Angular, from idea to store."',
+        es: 'El herrero de la intro de la página de inicio da el tercer golpe sobre el metal incandescente, junto al titular completo en inglés: «I build mobile and full-stack apps with Angular, from idea to store.»',
+      },
+      width: 1280,
+      height: 720,
+    },
+    body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
+  },
+  {
     type: 'project',
     slug: 'dianto',
     name: 'Dianto',
@@ -213,26 +234,5 @@ export const ENTRIES: readonly Entry[] = [
     date: '2025-10',
     links: {},
     cover: { detail: 'Android · iOS' },
-  },
-  {
-    type: 'article',
-    slug: 'forging-the-portfolio',
-    title: { en: 'Forging the portfolio', es: 'Forjando el portfolio' },
-    summary: {
-      en: 'How this site was redesigned as a forge: the blacksmith intro rendered in Blender, the footer scene and the final polish.',
-      es: 'Cómo se rediseñó este sitio como una forja: la intro del herrero renderizada en Blender, la escena del pie y el pulido final.',
-    },
-    date: '2026-12',
-    technologies: ['angular', 'typescript', 'blender'],
-    cover: {
-      image: 'projects/forging-the-portfolio/cover.webp',
-      alt: {
-        en: 'The blacksmith of the home page intro lands the third blow on the glowing metal, beside the whole heading: "I build mobile and full-stack apps with Angular, from idea to store."',
-        es: 'El herrero de la intro de la página de inicio da el tercer golpe sobre el metal incandescente, junto al titular completo en inglés: «I build mobile and full-stack apps with Angular, from idea to store.»',
-      },
-      width: 1280,
-      height: 720,
-    },
-    body: () => import('./articles/forging-the-portfolio.article').then(({ SECTIONS }) => SECTIONS),
   },
 ];

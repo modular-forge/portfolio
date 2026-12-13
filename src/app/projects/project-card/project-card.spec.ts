@@ -30,7 +30,7 @@ describe('ProjectCard', () => {
     const card = await render(anvil);
 
     expect(text(card.querySelector('h3'))).toBe('anvil');
-    expect(text(card.querySelector('.status'))).toBe('In development');
+    expect(text(card.querySelector('.status'))).toBe('Published');
     expect(text(card.querySelector('.summary'))).toBe(anvil.summary.en);
   });
 
@@ -39,7 +39,7 @@ describe('ProjectCard', () => {
     const eyebrow = card.querySelector('app-project-eyebrow p.eyebrow')!;
 
     expect(text(eyebrow.querySelector('.type'))).toBe('Project');
-    expect(text(eyebrow.querySelector('.status'))).toBe('In development');
+    expect(text(eyebrow.querySelector('.status'))).toBe('Published');
     expect(eyebrow.compareDocumentPosition(card.querySelector('h3')!)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
@@ -54,7 +54,7 @@ describe('ProjectCard', () => {
 
   it.each([
     ['Dianto', dianto, ['Project', 'Mobile app', 'In development', 'Android', 'iOS']],
-    ['anvil', anvil, ['Project', 'Developer tool', 'In development', 'CLI', 'Claude Code']],
+    ['anvil', anvil, ['Project', 'Developer tool', 'Published', 'CLI', 'Claude Code']],
   ])(
     'reads the type tag, kind, status and platforms in the eyebrow of %s',
     async (_name, project, expected) => {

@@ -12,14 +12,14 @@ every project entry follows so that adding one is a change to data only.
 The home page SHALL include a "Projects" section, reachable at the `#projects` fragment in both
 languages, with a level-two heading, a short introduction and one card per listed entry, project or
 article, in the order the list defines, laid out in a single horizontal row that scrolls sideways.
-The first projects SHALL be anvil, ci-web and Dianto, in that order, and the article about the forge
-redesign SHALL come after them, last.
+The row SHALL show anvil, ci-web, the article about the forge redesign and Dianto, in that order:
+Dianto comes last while the app is not published.
 
 #### Scenario: Spanish section
 
 - **WHEN** a visitor scrolls past the hero on `/es/`
-- **THEN** a section titled "Proyectos" shows four cards, first anvil, then ci-web, then Dianto, then
-  the article, with every visible text in Spanish
+- **THEN** a section titled "Proyectos" shows four cards, first anvil, then ci-web, then the article,
+  then Dianto, with every visible text in Spanish
 
 #### Scenario: Fragment link
 
@@ -107,7 +107,7 @@ own between the heading and the cards.
 
 #### Scenario: Everything fits
 
-- **WHEN** a visitor reads the three current projects on a 1280 px wide screen
+- **WHEN** a visitor reads the four current entries on a 1280 px wide screen
 - **THEN** no previous or next button is shown
 
 #### Scenario: Spanish names
@@ -138,7 +138,7 @@ loads.
 #### Scenario: Resting on the article
 
 - **WHEN** the row comes to rest on the article's card on `/en/`
-- **THEN** "Article 4 of 4" is announced
+- **THEN** "Article 3 of 4" is announced
 
 #### Scenario: Page load
 
@@ -190,7 +190,7 @@ it goes.
 #### Scenario: Card of a project with public code
 
 - **WHEN** a visitor reads the anvil card on `/en/`
-- **THEN** it shows the status "In development", the summary in English, a link to `/en/projects/anvil`
+- **THEN** it shows the status "Published", the summary in English, a link to `/en/projects/anvil`
   and a link to its source code on GitHub
 
 #### Scenario: Card of a project without links
@@ -216,7 +216,7 @@ development or archived.
 #### Scenario: Labels in Spanish
 
 - **WHEN** a visitor reads the cards on `/es/`
-- **THEN** ci-web is labelled "Publicado" and anvil and Dianto are labelled "En desarrollo"
+- **THEN** anvil and ci-web are labelled "Publicado" and Dianto is labelled "En desarrollo"
 
 ### Requirement: Technologies with logos
 
@@ -613,8 +613,8 @@ page's language, before its title. A project's card SHALL keep its status as wel
 #### Scenario: Labels in Spanish
 
 - **WHEN** a visitor reads the cards on `/es/`
-- **THEN** the anvil, ci-web and Dianto cards are labelled "Proyecto" and the last card is labelled
-  "Artículo"
+- **THEN** the anvil, ci-web and Dianto cards are labelled "Proyecto" and the article's card is
+  labelled "Artículo"
 
 #### Scenario: Screen reader
 
@@ -646,16 +646,16 @@ The previous and next links at the end of a project's page or an article's page 
 whole list, projects and articles, in its order. Each link SHALL say whether it leads to a project or
 an article, and name it.
 
-#### Scenario: From the last project to the article
+#### Scenario: From a project to the article
 
-- **WHEN** a visitor on the Dianto detail page in `/en/` reads the link to the next entry
+- **WHEN** a visitor on the ci-web detail page in `/en/` reads the link to the next entry
 - **THEN** it says "Next article:" followed by the article's title, and leads to the article's page
 
 #### Scenario: From the article back
 
 - **WHEN** a visitor on the article's page in `/es/` follows the link to the previous entry
-- **THEN** the Dianto detail page is shown, and the link said "Proyecto anterior:" followed by
-  "Dianto"
+- **THEN** the ci-web detail page is shown, and the link said "Proyecto anterior:" followed by
+  "ci-web"
 
 ### Requirement: Project eyebrow
 
