@@ -12,16 +12,31 @@
       Code
     </dt>
     <dd>
-      @if (project().links.code) {
-        <ng-container
-          i18n="project facts|Value of the code fact for a project whose repository is public"
-          >Open source</ng-container
-        >
-      } @else {
-        <ng-container
-          i18n="project facts|Value of the code fact for a project whose repository is private"
-          >Private</ng-container
-        >
+      @switch (project().licence) {
+        @case ('open-source') {
+          <ng-container
+            i18n="
+              project facts|Value of the code fact for a project whose code is under an open source
+              licence
+            "
+            >Open source</ng-container
+          >
+        }
+        @case ('source-available') {
+          <ng-container
+            i18n="
+              project facts|Value of the code fact for a project whose code is public without an
+              open source licence
+            "
+            >Source available</ng-container
+          >
+        }
+        @default {
+          <ng-container
+            i18n="project facts|Value of the code fact for a project whose repository is private"
+            >Private</ng-container
+          >
+        }
       }
     </dd>
   </div>
