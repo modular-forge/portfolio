@@ -5,11 +5,10 @@
 ### Requirement: Project facts strip
 
 Every project card and project detail page SHALL show, after the summary, a strip of two facts
-taken only from the project's data, each with its label in the page's language: "Since" with the
-project's date in `YYYY-MM` form, and "Code" reading "Open source" when the project has a public
-source code link under an open source licence, "Source available" when it has a public source code
-link without an open source licence, or "Private" when it has none. The strip SHALL be readable as
-label and value pairs by assistive technology.
+from the project's data, labelled in the page's language: "Since" with its date (`YYYY-MM`), and
+"Code": "Open source" for public code under an open source licence, "Source available" for public
+code without one, and "Private" without public code. Assistive technology SHALL read the strip as
+label and value pairs.
 
 #### Scenario: Open source project
 

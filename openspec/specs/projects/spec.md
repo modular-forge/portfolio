@@ -684,15 +684,25 @@ On a card the eyebrow SHALL follow the "Project" type label.
 ### Requirement: Project facts strip
 
 Every project card and project detail page SHALL show, after the summary, a strip of two facts
-taken only from the project's data, each with its label in the page's language: "Since" with the
-project's date in `YYYY-MM` form, and "Code" reading "Open source" when the project has a public
-source code link or "Private" when it has none. The strip SHALL be readable as label and value
-pairs by assistive technology.
+from the project's data, labelled in the page's language: "Since" with its date (`YYYY-MM`), and
+"Code": "Open source" for public code under an open source licence, "Source available" for public
+code without one, and "Private" without public code. Assistive technology SHALL read the strip as
+label and value pairs.
 
 #### Scenario: Open source project
 
 - **WHEN** a visitor reads the anvil card on `/en/`
 - **THEN** its facts read "Since 2026-11" and "Code Open source"
+
+#### Scenario: Source-available project
+
+- **WHEN** a visitor reads the claude-harness card on `/en/`
+- **THEN** its facts read "Since 2026-10" and "Code Source available"
+
+#### Scenario: Source-available project in Spanish
+
+- **WHEN** a visitor reads `/es/projects/ci-web`
+- **THEN** its "Code" fact reads "Código disponible"
 
 #### Scenario: Private project in Spanish
 
